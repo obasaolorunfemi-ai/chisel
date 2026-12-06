@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0 (not yet released)
+## 0.1.0 (2026-12-06)
 
-First version. Rules, judge, fix, profile and pack checks. A command line (`chisel lint`, `chisel pack`). A bundled pack of 29 rules built from the Wikipedia field guide
+First version. Rules, judge, fix, profile and pack checks. A command line (`chisel lint`, `chisel pack`). A bundled pack of 31 rules (one is a candidate, not applied unless asked) built from the Wikipedia field guide
 *Signs of AI writing* (revision 1389877657, read in full on 2026-12-06), each with a status, an era and a source section. Pack hashing, validation and a background
 refresh that applies only a newer, verified pack. A false positive gate script. No dependencies.
 
