@@ -1,0 +1,32 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# Third party actions are pinned to a commit, not a tag a maintainer can move. Dependabot proposes updates.
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Every entry point loads from the built package
+        run: node scripts/smoke.mjs
+      - name: The command line runs
+        run: node bin/chisel.mjs --version && printf 'Certainly! Here is a revised version.' > /tmp/s.txt && (node bin/chisel.mjs lint /tmp/s.txt; test $? -eq 1)
+      - name: The committed pack is the one the source builds
+        run: git diff --exit-code -- packs/default.json src/defaultpack.ts

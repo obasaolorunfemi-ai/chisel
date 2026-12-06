@@ -1,0 +1,43 @@
+/* Profiles: a house style as data. A banned phrase list, and constructions allowed a fixed number of times ("X is not Y. It is Z." at most once).
+   This is the shape a brand profile already has in most editorial tools, so a team brings its own. */
+import type { Finding } from './types.js';
+
+export interface ProfileConstruction {
+  id: string;
+  /** A regular expression source, matched case insensitively. */
+  pattern: string;
+  /** How many are allowed. The ones after that are flagged. Default 0. */
+  max?: number;
+  message?: string;
+}
+export interface Profile {
+  name: string;
+  banned?: string[];
+  constructions?: ProfileConstruction[];
+}
+
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+export function profileFindings(text: string, profile: Profile, at: (offset: number) => { line: number; column: number }): Finding[] {
+  const out: Finding[] = [];
+  const push = (id: string, sign: string, message: string, start: number, end: number) => {
+    const w = at(start);
+    out.push({ origin: 'profile', ruleId: `${profile.name}:${id}`, group: 'house style', sign, severity: 'strong', status: 'profile', start, end, text: text.slice(start, end), line: w.line, column: w.column, message, fixable: false });
+  };
+  for (const phrase of profile.banned ?? []) {
+    if (!phrase.trim()) continue;
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${esc(phrase.trim()).replace(/\s+/g, '\\s+')}(?![\\p{L}\\p{N}])`, 'giu');
+    for (let m = re.exec(text); m; m = re.exec(text)) push(`banned:${phrase.trim().toLowerCase()}`, `Banned by the ${profile.name} style`, `"${phrase.trim()}" is on this style's banned list.`, m.index, m.index + m[0].length);
+  }
+  for (const c of profile.constructions ?? []) {
+    const re = new RegExp(c.pattern, 'giu');
+    const max = c.max ?? 0;
+    let n = 0;
+    for (let m = re.exec(text); m; m = re.exec(text)) {
+      if (m[0].length === 0) { re.lastIndex++; continue; }
+      n++;
+      if (n > max) push(c.id, `Used more than ${max} ${max === 1 ? 'time' : 'times'} in the ${profile.name} style`, c.message ?? `This construction is allowed ${max} ${max === 1 ? 'time' : 'times'} in this style, and this is number ${n}.`, m.index, m.index + m[0].length);
+    }
+  }
+  return out;
+}
