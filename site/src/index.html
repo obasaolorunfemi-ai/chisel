@@ -88,7 +88,7 @@
     </ul>
     <details class="all">
       <summary>See all {{RULE_COUNT}} rules in pack {{PACK_VERSION}}</summary>
-      <p>Each rule is dated and tied to the public Wikipedia guide to the signs of AI writing. Words go out of fashion as models change, so each one says whether it is rising or fading.</p>
+      <p>The rules come from the public Wikipedia guide to the signs of AI writing and from the pattern lists of two open source projects. Words go out of fashion as models change, so each one says whether it is rising or fading.</p>
       <div class="rules">
 {{GROUPS}}
       </div>
@@ -130,7 +130,7 @@
   <section class="use" id="use" aria-labelledby="h-use">
     <div class="use-copy reveal">
       <h2 id="h-use">Run it yourself.</h2>
-      <p>Free and open source. It has no other dependencies and works offline.</p>
+      <p>Free and open source, with no other dependencies. It fetches new rules by itself, at most once a day, and still works offline.</p>
     </div>
     <div class="first-step reveal" data-ui>
       <div class="segmented" role="group" aria-label="How you want to use it">
@@ -140,8 +140,10 @@
       <div data-panel="lib">
 <pre><code id="c-lib">npm install @extrafemi-ai/chisel
 
-import { lint } from '@extrafemi-ai/chisel';
-for (const f of lint(draft).findings) {
+import { createChisel } from '@extrafemi-ai/chisel';
+const chisel = createChisel();
+await chisel.refresh(); // new rules, if any
+for (const f of chisel.lint(draft).findings) {
   console.log(f.line, f.severity, f.text);
 }</code></pre>
       </div>

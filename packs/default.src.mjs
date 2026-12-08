@@ -15,18 +15,20 @@
 
 const r = String.raw;
 const SRC = (section) => ({ name: 'Wikipedia: Signs of AI writing', section, license: 'CC BY-SA 4.0 (paraphrased)', url: 'https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing' });
-const OWN = (note) => ({ name: 'Chisel', section: note });
+const HUM = (section) => ({ name: 'Open humanizer pattern lists', section, license: 'MIT (idea; the expression is Chisel\'s own)', url: 'https://github.com/Aboudjem/humanizer-skill' });
 
 export const pack = {
   schema: 1,
   name: 'chisel-default',
-  version: '2026.12.06',
-  generatedAt: '2026-12-06T09:00:00.000Z',
+  version: '2026.12.08',
+  generatedAt: '2026-12-08T09:00:00.000Z',
   sources: [
     { name: 'Wikipedia: Signs of AI writing', revision: 1389877657, retrieved: '2026-12-06' },
+    { name: 'brandonwise/humanizer, pattern catalogue (MIT)', retrieved: '2026-12-08' },
+    { name: 'Aboudjem/humanizer-skill, pattern catalogue (MIT)', retrieved: '2026-12-08' },
   ],
   models: ['GPT-4', 'GPT-4o', 'GPT-5', 'Gemini', 'Claude', 'Grok'],
-  attribution: 'Rules paraphrase the Wikipedia field guide "Signs of AI writing" (CC BY-SA 4.0) and add Chisel patterns. The guide is descriptive and says its word lists decay.',
+  attribution: 'Rules paraphrase the Wikipedia field guide "Signs of AI writing" (CC BY-SA 4.0). Further habits follow ideas in the brandonwise/humanizer and Aboudjem/humanizer-skill pattern lists (MIT). The guide is descriptive and says its word lists decay.',
   rules: [
     // ---------- Things no person writes on purpose ----------
     {
@@ -80,7 +82,7 @@ export const pack = {
     },
     {
       id: 'citation-residue', group: 'tool residue', sign: 'The tool\'s internal citation markers', kind: 'pattern',
-      match: [r`contentReference\[oaicite:\d+\]\{[^}]*\}`, r`:contentReference\[oaicite:\d+\]`, r`【\d+:\d+†[^】]*】`, r`\boaicite:\d+`, r`\[\d+\]\(https?://[^)]*utm_source=[^)]*\)`],
+      match: [r`contentReference\[oaicite:\d+\]\{[^}]*\}`, r`:contentReference\[oaicite:\d+\]`, r`【\d+:\d+†[^】]*】`, r`\boaicite:\d+`, r`\bciteturn\d{1,4}(?:search|view|news|file)\d{1,4}`, r`\bturn\d+(?:search|view|news|file)\d+\b`, r`\boai_citation\b`, r`\bgrok_card\b`, r`\[\d+\]\(https?://[^)]*utm_source=[^)]*\)`],
       severity: 'unambiguous', status: 'active', era: { from: '2023-06' },
       message: 'An internal citation marker from the AI tool was left in the text.',
       source: SRC('Markup irregularities'),
@@ -112,7 +114,7 @@ export const pack = {
         r`\b(?:stands|serves) as (?:a|an) (?:testament|reminder|symbol|beacon)\b`, r`\b(?:is|was|are|were) (?:a|an) (?:testament|reminder) (?:to|of)\b`, r`\ba testament to\b`,
         r`\b(?:marking|marks|marked) (?:a|an) (?:pivotal|crucial|significant|key|turning) (?:moment|point|shift)\b`, r`\bkey turning point\b`,
         r`\b(?:an? )?(?:evolving|ever[- ]changing|rapidly changing) (?:landscape|world)\b`, r`\bindelible mark\b`, r`\bdeeply rooted in\b`,
-        r`\bsetting the stage for\b`, r`\bplays? an? (?:crucial|pivotal|vital|significant|key|important) role\b`,
+        r`\bsetting the stage for\b`, r`\b(?:represents|marks) a (?:significant |major |broader )?shift\b`, r`\bplays? an? (?:crucial|pivotal|vital|significant|key|important) role\b`,
         r`\b(?:underscores?|highlights?|underscoring|highlighting) (?:its|the|their) (?:importance|significance|role)\b`,
         r`\b(?:symbolizing|reflecting|reflects|reflected) (?:its|the|their) (?:ongoing|enduring|lasting|growing|broader|wider)\b`,
         r`\bfocal point\b`, r`\bforms? part of the wider\b`, r`\bcontribut(?:es|ing) to the (?:broader|wider|rich|growing)\b`,
@@ -288,12 +290,127 @@ export const pack = {
       source: SRC('Historical indicators: Section summaries'),
     },
     {
-      id: 'spaced-em-dash', group: 'punctuation', sign: 'Em dashes with spaces around them', kind: 'pattern',
-      match: [r` ?\u2014 ?`],
-      severity: 'weak', status: 'fading', era: { from: '2022-11', to: '2026-09' },
-      message: 'An em dash. It was a common sign until about September 2026, when newer models were tuned to avoid it, so it now says little.',
+      id: 'spaced-em-dash', group: 'punctuation', sign: 'Long dashes joining parts of a sentence', kind: 'pattern',
+      // Only a dash between words on one line. A dash that opens a line or fills a table cell is not prose.
+      match: [r`(?<=[\p{L}\p{N})\]"'’”%])[ \t]?—[ \t]?(?=[\p{L}\p{N}("'‘“$€£₦])`],
+      severity: 'weak', status: 'fading', era: { from: '2022-11', to: '2026-09' }, escalate: { at: 4, to: 'strong' },
+      message: 'A long dash. A common sign until about September 2026, when newer models were tuned to avoid it, so one says little. A comma or a full stop usually reads better.',
       source: SRC('Historical indicators: Overuse of em dashes'),
-      fix: { kind: 'replace-map', map: { ' \u2014 ': ', ' } },
+      fix: { kind: 'replace-map', map: { ' — ': ', ', '—': ', ', '— ': ', ', ' —': ', ' } },
+    },
+
+    // ---------- Habits catalogued by open humanizer projects (new in 0.2.0) ----------
+    // The ideas come from the pattern lists of brandonwise/humanizer and Aboudjem/humanizer-skill (both MIT).
+    // The expressions and wording are Chisel's own. Their scores and their tricks for passing detectors are not used.
+    {
+      id: 'sycophantic-opener', group: 'chat leftovers', sign: 'Praise for the question before answering it', kind: 'pattern',
+      match: [r`(?:^|\n)\s*(?:Great|Excellent|Fantastic|Good) (?:question|point)[!.]`, r`\bthat(?:'|’)s (?:a|an) (?:great|excellent|fantastic|wonderful) (?:question|point|observation)\b`],
+      severity: 'strong', status: 'active', era: { from: '2023-01' },
+      message: 'The chatbot complimenting its user. Cut it and start with the answer.',
+      source: HUM('Sycophantic tone'),
+    },
+    {
+      id: 'reasoning-residue', group: 'chat leftovers', sign: 'The model thinking out loud, left in the text', kind: 'pattern',
+      match: [r`\blet(?:'|’)s think (?:this )?(?:through )?step[- ]by[- ]step\b`, r`(?:^|\n)\s*(?:Okay|Alright), (?:so )?let me (?:think|work)\b`, r`\bwait, let me (?:reconsider|re-?check|think)\b`],
+      severity: 'strong', status: 'active', era: { from: '2024-09' },
+      message: 'Working notes from the model, pasted with the answer.',
+      source: HUM('Reasoning chain artifacts'),
+    },
+    {
+      id: 'assistant-offer', group: 'chat leftovers', sign: 'An offer of help or an overview, as a chatbot words it', kind: 'pattern',
+      match: [r`\bI(?:'|’)d be happy to (?:help|assist)\b`, r`\bhere(?:'s|’s| is) (?:an overview|a breakdown|a quick (?:overview|rundown)) of\b`, r`\bfeel free to ask\b`],
+      severity: 'weak', status: 'active', era: { from: '2023-01' }, escalate: { at: 2, to: 'strong' },
+      message: 'Reads like a chat reply. People write this in messages too, so once is weak.',
+      source: HUM('Chatbot artifacts'),
+    },
+    {
+      id: 'announced-content', group: 'signposting', sign: 'Announcing what the text is about to do', kind: 'pattern',
+      match: [
+        r`\blet(?:'|’)s (?:dive (?:in|into|deeper)|delve into|break (?:it|this) down|take a (?:closer|deeper) look)\b`, r`\bin this (?:article|post|guide|blog|section),? we(?:'ll| will|’ll) (?:explore|delve|dive|discuss|examine|look)\b`,
+        r`\bhere(?:'|’)s (?:what|everything) you need to know\b`, r`\bwithout further ado\b`,
+      ],
+      severity: 'weak', status: 'active', era: { from: '2023-01' }, escalate: { at: 2, to: 'strong' },
+      message: 'Says what is coming instead of saying it. Delete the line and begin.',
+      source: HUM('Collaborative communication leaking'),
+    },
+    {
+      id: 'engagement-hook', group: 'signposting', sign: 'A staged pause before the point', kind: 'pattern',
+      match: [r`\b(?:the (?:kicker|best part|catch|twist|brutal truth|bottom line)|the result)\?`, r`\b(?:but )?here(?:'|’)s (?:the thing|the kicker|the catch|why (?:that|this|it) matters)\b`, r`\bsound familiar\?`, r`\blet that sink in\b`],
+      severity: 'weak', status: 'active', era: { from: '2024-06' }, escalate: { at: 2, to: 'strong' },
+      message: 'A sales style pause. State the point.',
+      source: HUM('Infomercial engagement hooks'),
+    },
+    {
+      id: 'authority-opener', group: 'signposting', sign: 'Claiming to reveal what really matters', kind: 'pattern',
+      match: [r`(?:^|[.!?]\s+)At its core,`, r`\bthe real question is\b`, r`\bmake no mistake\b`, r`\bwhat (?:this|it) really (?:means|comes down to) is\b`],
+      severity: 'weak', status: 'active', era: { from: '2024-01' }, escalate: { at: 2, to: 'strong' },
+      message: 'Sets itself up as the deeper truth. Say the claim and what supports it.',
+      source: HUM('Persuasive authority tropes'),
+    },
+    {
+      id: 'worth-noting', group: 'hedging disclaimers', sign: 'Telling the reader that something is worth noting', kind: 'pattern',
+      match: [r`\bit(?:'s|’s| is) (?:also )?(?:worth (?:noting|mentioning)|important to (?:note|remember|understand|recognize|recognise))\b`],
+      severity: 'weak', status: 'active', era: { from: '2023-01' }, escalate: { at: 2, to: 'strong' },
+      message: 'If it is worth noting, note it. The phrase adds nothing.',
+      source: HUM('Filler phrases'),
+    },
+    {
+      id: 'stacked-hedge', group: 'hedging disclaimers', sign: 'Two hedges on one claim', kind: 'pattern',
+      match: [r`\b(?:could|may|might|can) (?:potentially|possibly|perhaps)\b`, r`\b(?:it )?(?:could|might) (?:potentially |possibly )?be argued that\b`],
+      severity: 'weak', status: 'active', era: { from: '2023-01' }, escalate: { at: 2, to: 'strong' },
+      message: 'The claim is hedged twice. Keep one word of doubt.',
+      source: HUM('Excessive hedging'),
+    },
+    {
+      id: 'wordy-filler', group: 'filler', sign: 'A long phrase where one word would do', kind: 'pattern',
+      match: [r`\bdue to the fact that\b`, r`\bat this point in time\b`, r`\bin the event that\b`, r`\bfirst and foremost\b`],
+      severity: 'weak', status: 'active', era: { from: '2022-11' },
+      message: 'Padding that people write too. Shorten it.',
+      source: HUM('Filler phrases'),
+      fix: { kind: 'replace-map', map: { 'due to the fact that': 'because', 'at this point in time': 'now', 'in the event that': 'if', 'first and foremost': 'first' } },
+    },
+    {
+      id: 'todays-world', group: 'inflated significance', sign: 'Opening on "today\'s fast paced world"', kind: 'pattern',
+      match: [r`\bin (?:today(?:'|’)s|our|this) (?:fast[- ]paced|digital|ever[- ](?:evolving|changing)|rapidly (?:evolving|changing)|interconnected) (?:world|age|era|landscape|society)\b`],
+      severity: 'strong', status: 'active', era: { from: '2022-11' },
+      message: 'A stock opening that fits any subject. Start with yours.',
+      source: HUM('Significance inflation'),
+    },
+    {
+      id: 'upbeat-ending', group: 'formulaic endings', sign: 'A cheerful ending with nothing in it', kind: 'pattern',
+      match: [r`\bexciting times (?:lie|are) ahead\b`, r`\bthe possibilities are (?:truly )?endless\b`, r`\bjourney towards? excellence\b`, r`\bonly time will tell\b`, r`\bpoised for (?:growth|success|greatness)\b`],
+      severity: 'weak', status: 'active', era: { from: '2023-01' }, escalate: { at: 2, to: 'strong' },
+      message: 'An upbeat close that states no plan or fact. Say what happens next, or stop earlier.',
+      source: HUM('Generic conclusions'),
+    },
+    {
+      id: 'either-reader', group: 'formulaic endings', sign: '"Whether you are a this or a that"', kind: 'pattern',
+      match: [r`\bwhether you(?:'re|’re| are) an? [^.,!?\n]{2,40}\bor\b`],
+      severity: 'weak', status: 'active', era: { from: '2023-06' }, escalate: { at: 2, to: 'strong' },
+      message: 'Addresses every reader at once. Name the one you mean.',
+      source: HUM('Paragraph closing "whether" summaries'),
+    },
+    {
+      id: 'vocab-wider', group: 'AI vocabulary', sign: 'Further words models lean on', kind: 'words',
+      match: ['nuanced', 'paradigm', 'transformative', 'leveraging', 'synergy', 'holistic', 'streamline', 'elucidate', 'cornerstone', 'reimagine', 'empower', 'harness', 'realm', 'poised', 'myriad'],
+      severity: 'weak', status: 'active', era: { from: '2023-06' },
+      message: 'A word models overuse. One is nothing, several close together is the sign.',
+      source: HUM('AI vocabulary'),
+    },
+    {
+      id: 'bold-lead-list', group: 'style', sign: 'A list where every entry opens with a bold label', kind: 'pattern',
+      match: [r`(?:^|\n)[ \t]*(?:[-*+]|\d+\.) \*\*[^*\n]{1,60}(?::\*\*|\*\*:)`],
+      severity: 'weak', status: 'active', era: { from: '2023-01' }, appliesTo: ['markdown'],
+      message: 'Bold labels on list entries. Documentation does this on purpose, so it stays weak.',
+      source: HUM('Inline header lists'),
+    },
+    {
+      id: 'invisible-characters', group: 'tool residue', sign: 'Invisible characters inside the text', kind: 'pattern',
+      match: [r`(?<=[A-Za-z0-9.,;:!? ])[​⁠](?=[A-Za-z0-9.,;:!? ])`],
+      severity: 'weak', status: 'active', era: { from: '2023-01' }, escalate: { at: 3, to: 'strong' },
+      message: 'A character you cannot see. It comes from copying, or from a tool that hides marks in text.',
+      source: HUM('Unicode obfuscation'),
+      fix: { kind: 'strip' },
     },
   ],
   // What the field guide says does NOT work as evidence. Chisel never flags these. They are listed so the docs and the tool can say so.

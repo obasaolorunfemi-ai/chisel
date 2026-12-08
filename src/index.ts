@@ -1,4 +1,5 @@
 import { DEFAULT_PACK } from './defaultpack.js';
+import { applyFixes as fixText } from './fix.js';
 import { lint as lintText, type LintOptions } from './rules.js';
 import { loadStored, refreshPack, type PackStorage, type RefreshResult, type VerifyOptions } from './pack.js';
 import type { Report, Rulepack } from './types.js';
@@ -9,14 +10,15 @@ export { judge, judgePrompt, locate, JUDGE_SIGNS, type Model, type JudgeResult, 
 export { applyFixes, rewrite, factsPreserved, factsOf, type RewriteResult, type AppliedFix, type Preservation } from './fix.js';
 export { verifyPack, validatePack, hashPack, canonical, packInfo, refreshPack, loadStored, type PackStorage, type RefreshResult } from './pack.js';
 export { profileFindings, mergeProfiles, type Profile, type ProfileConstruction } from './profile.js';
-export { marketingStyle, MARKETING_BANNED, type MarketingStyleOptions } from './styles.js';
+export { marketingStyle, MARKETING_BANNED, NO_LONG_DASHES, type MarketingStyleOptions } from './styles.js';
 export { DEFAULT_PACK };
 
 export interface ChiselOptions extends VerifyOptions {
   /** Start from this pack instead of the one that ships with the package. */
   pack?: Rulepack;
-  /** Where newer packs are published. Only this address is fetched, and only the pack, never your text. */
-  refreshUrl?: string;
+  /** Where newer packs are published. Default OFFICIAL_PACK_URL. `false` turns updating off.
+   *  Only this address is fetched, and only the pack, never your text. */
+  refreshUrl?: string | false;
   storage?: PackStorage;
   fetch?: typeof fetch;
   /** How long before the next pack check. Default one day. */
@@ -24,21 +26,33 @@ export interface ChiselOptions extends VerifyOptions {
   staleAfterDays?: number;
 }
 
+/** Where the current rules are published. The weekly update of the rules shows up here without a new release. */
+export const OFFICIAL_PACK_URL = 'https://chisel.extrafemi.com/pack.json';
+
+/** Without storage of your own, the time of the last check and the pack are kept for as long as the program runs. */
+function memory(): PackStorage {
+  let saved: { pack?: Rulepack; checkedAt: number } | null = null;
+  return { get: async () => saved, set: async (v) => { saved = v; } };
+}
+
 /** A linter that keeps its rulepack fresh. `lint` is synchronous and always uses the newest verified pack it has. */
 export function createChisel(opts: ChiselOptions = {}) {
   let pack = opts.pack ?? DEFAULT_PACK;
   let last: RefreshResult | null = null;
   let pending: Promise<RefreshResult> | null = null;
-  const ready = loadStored(pack, opts.storage, opts).then((p) => { pack = p; });
+  const url = opts.refreshUrl === false ? null : (opts.refreshUrl ?? OFFICIAL_PACK_URL);
+  const storage = opts.storage ?? memory();
+  const ready = loadStored(pack, storage, opts).then((p) => { pack = p; });
 
   async function refresh(force = false): Promise<RefreshResult> {
     await ready;
-    if (!opts.refreshUrl) return { pack, updated: false, checked: false, error: 'No refresh address was set.' };
-    pending ??= refreshPack({ ...opts, url: opts.refreshUrl, current: pack, force }).then((r) => { if (r.updated) pack = r.pack; last = r; return r; }).finally(() => { pending = null; });
+    if (!url) return { pack, updated: false, checked: false, error: 'Updating is turned off.' };
+    pending ??= refreshPack({ ...opts, url, storage, current: pack, force }).then((r) => { if (r.updated) pack = r.pack; if (r.checked || r.error) last = r; return r; }).finally(() => { pending = null; });
     return pending;
   }
-  // Check for a newer pack in the background when the one in use is more than a day old. Failures never reach the caller.
-  if (opts.refreshUrl) void refresh().catch(() => {});
+  // Check for a newer pack in the background. Failures never reach the caller.
+  const quietly = () => { if (url) void refresh().catch(() => {}); };
+  quietly();
 
   return {
     get pack() { return pack; },
@@ -47,9 +61,11 @@ export function createChisel(opts: ChiselOptions = {}) {
     ready,
     lint(text: string, o: LintOptions = {}): Report {
       const report = lintText(text, { staleAfterDays: opts.staleAfterDays, ...o, pack: o.pack ?? pack });
-      if (opts.refreshUrl && report.pack.ageDays >= 1) void refresh().catch(() => {});
-      if (last?.error) report.warnings.push(`The last rulepack check failed: ${last.error}`);
+      if (report.pack.ageDays >= 1) quietly();
+      if (last?.error && report.pack.stale) report.warnings.push(`The last rulepack check failed: ${last.error}`);
       return report;
     },
+    /** The mechanical fixes, using the same pack as `lint`. */
+    applyFixes(text: string, report: Pick<Report, 'findings'>) { return fixText(text, report, pack); },
   };
 }

@@ -10,7 +10,7 @@ Chisel is **a few separate checks, not one**, in the way Assay is. Each has its 
 |---|---|---|---|---|
 | **rules** | finds the signs a rule can see: chat leftovers, placeholders, tracking tags, stock phrases, "serves as", "not just X but Y", AI vocabulary in density | no | no | `@extrafemi-ai/chisel` or `/rules` |
 | **judge** | finds the signs a rule cannot see, such as "this matters" with no reason given. You supply the model. Every flag must quote the text, and Chisel checks the quote is there | yours | no | `/judge` |
-| **fix** | mechanical fixes only (a tracking tag, a leftover marker, "serves as a" to "is a"). An optional rewrite is checked so no number, link, DOI or name was added or lost | yours | no | `/fix` |
+| **fix** | mechanical fixes only (a tracking tag, a leftover marker, "serves as a" to "is a", a long dash to a comma). An optional rewrite is checked so no number, link, DOI or name was added or lost | yours | no | `/fix` |
 | **profile** | your house style as data: banned phrases, and constructions allowed a fixed number of times | no | no | `/profile` |
 | **pack** | the rules as versioned, dated, hashed data, refreshed without a new release | no | the pack only | `/pack` |
 
@@ -39,23 +39,28 @@ npx @extrafemi-ai/chisel lint draft.md --format plain
 
 Severity has three levels. **Unambiguous**: words meant for the person asking, unfilled placeholders, tracking tags. **Strong**: stock phrases and shapes that are rarely written on purpose. **Weak**: a sign that only means something in numbers. One "not just X but Y" is weak. Two in the same text is strong. A single word like "pivotal" is weak. Several different words from the AI vocabulary list close together is strong.
 
-## It keeps itself current
+## It updates itself
 
-The rules are data, not code. The package ships with a dated snapshot, so it works offline and on private text. Give it an address and it checks for a newer pack in the background, at most once a day:
+New signs appear within months, so the rules are data and they arrive without a new release.
+
+```bash
+npx @extrafemi-ai/chisel lint draft.md   # fetches new rules at most once a day
+```
 
 ```js
 import { createChisel } from '@extrafemi-ai/chisel';
 
-const chisel = createChisel({ refreshUrl: 'https://example.org/chisel/default.json', storage });
-chisel.lint(text);   // always uses the newest verified pack it has
+const chisel = createChisel();   // fetches new rules in the background
+await chisel.refresh();          // or wait for them
+chisel.lint(text);
 ```
 
-- Only the pack is fetched. The text you lint never leaves your machine.
-- A pack is applied only if its shape is valid, its hash matches, it is newer, and (if you set `verify`) its signature is accepted. Otherwise the pack in use keeps working.
-- Every report says how old the pack is and warns when it is stale (45 days by default). The word lists decay within months as models change.
-- Every rule carries a status (`rising`, `active`, `fading`, `retired`, `candidate`), the months it was common, and the section of the source guide it follows. Candidates and retired rules are never applied unless you ask.
+- The current pack is at `https://chisel.extrafemi.com/pack.json`. A weekly job adds phrases newly listed by the field guide, as weak marks only.
+- Only the rules are fetched. The text you check never leaves your machine.
+- `lint()` on its own never touches the network. To pin the command line or `createChisel`, use `--offline`, `CHISEL_OFFLINE=1` or `{ refreshUrl: false }`.
+- Every rule carries a status (`rising`, `active`, `fading`, `retired`, `candidate`), the months it was common, and where it came from. Candidates and retired rules are never applied unless you ask.
 
-See [docs/updates.md](docs/updates.md) for how a pack is built and what is still to come.
+[docs/updates.md](docs/updates.md) has the limits on what the weekly job may do.
 
 ## House styles
 
@@ -70,11 +75,13 @@ const profile = marketingStyle({ banned: ['synergy'], antithesisCap: 1, fx: fals
 lint(draft, { profile });
 ```
 
+To ban long dashes outright, use `marketingStyle({ noLongDashes: true })`, or `--no-long-dashes` on the command line.
+
 `marketingStyle` exists so a team moving a hard coded banned list into Chisel starts with the same coverage and not an empty profile. Before it shipped, a parity run over 966 sentences found no difference from the hard coded checks it replaces, apart from a phrase buried inside a longer word, which Chisel does not flag. `mergeProfiles` joins styles. On the command line, `--profile marketing` uses the built in style.
 
 ## Where the signs come from
 
-The first source is the English Wikipedia field guide *Signs of AI writing* (text under CC BY-SA 4.0). The rules here are our own paraphrase and patterns, each tagged with the section it follows. That guide is descriptive: it lists observations, not rules, and it says its own word lists decay. Chisel keeps that caveat in every report.
+The first source is the English Wikipedia field guide *Signs of AI writing* (text under CC BY-SA 4.0). Further habits follow ideas in the pattern lists of [brandonwise/humanizer](https://github.com/brandonwise/humanizer) and [Aboudjem/humanizer-skill](https://github.com/Aboudjem/humanizer-skill) (both MIT). The rules here are our own paraphrase and patterns, each tagged with where it came from. We did not take those projects' scores, or anything meant for getting past detectors. That guide is descriptive: it lists observations, not rules, and it says its own word lists decay. Chisel keeps that caveat in every report.
 
 Before a rule is allowed to be strong, it is run over text written by people before 2022 (`scripts/baseline.mjs`). A rule that fires on more than 2 percent of that text is demoted. The shipped baseline is developer documentation, which is narrow. Treat the numbers as a floor, and bring your own baseline for your kind of writing.
 

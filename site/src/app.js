@@ -1,5 +1,6 @@
 // The page runs the same library people install. Nothing typed here is sent anywhere.
-import { lint, applyFixes, marketingStyle } from '/lib/index.js';
+import { lint, applyFixes, marketingStyle, refreshPack, DEFAULT_PACK } from '/lib/index.js';
+import { groupsHtml, shownRules } from '/rules.js';
 
 const $ = (id) => document.getElementById(id);
 const draft = $('draft'), marked = $('marked'), notes = $('notes'), summary = $('summary');
@@ -11,6 +12,7 @@ const LABEL = { unambiguous: 'Unambiguous', strong: 'Strong', weak: 'Weak' };
 const plain = (s) => s.replace(/"-ing"/g, '“ing”').replace(/\s*[—–]\s*/g, ', ');
 
 let report;
+let pack = DEFAULT_PACK;
 let before = null;
 
 const el = (tag, props = {}, ...kids) => {
@@ -21,9 +23,11 @@ const el = (tag, props = {}, ...kids) => {
 
 // A finding shows when the switch that covers its group is on.
 function check() {
-  const full = lint(draft.value, { format: 'plain', ...(house.checked ? { profile: marketingStyle() } : {}) });
+  const full = lint(draft.value, { pack, format: 'plain', ...(house.checked ? { profile: marketingStyle() } : {}) });
   const on = new Set(switches.filter((s) => s.checked && s.dataset.groups).flatMap((s) => s.dataset.groups.split('|')));
-  const findings = full.findings.filter((f) => (f.origin === 'profile' ? house.checked : on.has(f.group)));
+  // A newer pack may bring a family of signs this page has no switch for. It goes with the model habits.
+  const known = new Set(switches.flatMap((s) => (s.dataset.groups ?? '').split('|')));
+  const findings = full.findings.filter((f) => (f.origin === 'profile' ? house.checked : on.has(known.has(f.group) ? f.group : 'AI vocabulary')));
   const count = (level) => findings.filter((f) => f.severity === level).length;
   for (const s of switches) {
     const n = full.findings.filter((f) => (s.dataset.groups ? f.origin !== 'profile' && s.dataset.groups.split('|').includes(f.group) : f.origin === 'profile')).length;
@@ -90,7 +94,7 @@ function render() {
     return li;
   }));
 
-  fix.disabled = applyFixes(text, report).applied.length === 0;
+  fix.disabled = applyFixes(text, report, pack).applied.length === 0;
 }
 
 let timer;
@@ -102,7 +106,7 @@ draft.addEventListener('input', () => {
 });
 switches.forEach((s) => s.addEventListener('change', render));
 fix.addEventListener('click', () => {
-  const result = applyFixes(draft.value, check());
+  const result = applyFixes(draft.value, check(), pack);
   if (!result.applied.length) return;
   before = draft.value;
   draft.value = result.text;
@@ -180,3 +184,12 @@ nav.addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); } });
 
 render();
+
+// The rules update themselves. Ask this site for the current pack; only a verified, newer one is used. Nothing typed is sent.
+refreshPack({ url: new URL('/pack.json', location.href).href, current: DEFAULT_PACK }).then((r) => {
+  if (!r.updated) return;
+  pack = r.pack;
+  document.querySelector('.rules').innerHTML = groupsHtml(pack);
+  document.querySelector('.all summary').textContent = `See all ${shownRules(pack).length} rules in pack ${pack.version}`;
+  render();
+});

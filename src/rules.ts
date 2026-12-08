@@ -73,7 +73,7 @@ function hitsOf(rule: Rule, scan: string): { start: number; end: number }[] {
       if (m[0].length === 0) { re.lastIndex++; continue; }
       let start = m.index, end = m.index + m[0].length;
       // A pattern may begin with a line break or sentence end so that it can anchor; do not report that part.
-      const lead = /^(?:[.!?]\s+|\s+)/.exec(m[0]);
+      const lead = /^(?:[.!?]\s+|\s+(?![\s\u2014\u2013]))/.exec(m[0]);
       if (lead && lead[0].length < m[0].length) start += lead[0].length;
       spans.push({ start, end });
     }

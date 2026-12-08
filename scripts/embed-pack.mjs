@@ -1,7 +1,10 @@
-// Turns packs/default.src.mjs into packs/default.json (with its hash) and src/defaultpack.ts (the snapshot that ships inside the package).
+// Turns packs/default.src.mjs, plus packs/auto.json (written by the weekly update), into packs/default.json (with its hash) and src/defaultpack.ts (the snapshot that ships inside the package).
 import { createHash } from 'node:crypto';
-import { writeFileSync } from 'node:fs';
-import { pack } from '../packs/default.src.mjs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { pack as written } from '../packs/default.src.mjs';
+import { withAuto } from './auto-rules.mjs';
+
+const pack = withAuto(written, JSON.parse(readFileSync(new URL('../packs/auto.json', import.meta.url), 'utf8')));
 
 // Same canonical form as src/pack.ts: keys sorted, no whitespace, the hash field itself left out.
 const canon = (v) => Array.isArray(v) ? `[${v.map(canon).join(',')}]` : v && typeof v === 'object' ? `{${Object.keys(v).filter((k) => k !== 'hash').sort().map((k) => `${JSON.stringify(k)}:${canon(v[k])}`).join(',')}}` : JSON.stringify(v);

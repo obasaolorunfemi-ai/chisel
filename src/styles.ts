@@ -59,6 +59,9 @@ const BRITISH: [string, string, string][] = [
   ['license', '\\blicen(?:se)\\b', 'licence (the noun)'],
 ];
 
+/** Every long dash is flagged. Add it to any house style, or use `--no-long-dashes` on the command line. */
+export const NO_LONG_DASHES: ProfileConstruction = { id: 'long-dash', pattern: '\\u2014', max: 0, message: 'This style does not use long dashes. Use a comma, a colon or a full stop.' };
+
 export interface MarketingStyleOptions {
   /** The name shown in findings. Default "marketing". */
   name?: string;
@@ -71,6 +74,8 @@ export interface MarketingStyleOptions {
   fx?: boolean;
   /** Flag US spellings. Default true. Turn it off where the house is American. */
   british?: boolean;
+  /** Ban the long dash outright. Default false. */
+  noLongDashes?: boolean;
 }
 
 export function marketingStyle(o: MarketingStyleOptions = {}): Profile {
@@ -82,6 +87,7 @@ export function marketingStyle(o: MarketingStyleOptions = {}): Profile {
   if (o.fx !== false) constructions.push({ id: 'fx-phrasing', pattern: FX_SHAPES.map((r) => `(?:${r.source})`).join('|'), max: 0,
     message: 'A percentage taken off an exchange rate ratio is not a depreciation figure. Check what was measured and say that instead.' });
   if (o.british !== false) for (const [id, pattern, use] of BRITISH) constructions.push({ id: `us-spelling:${id}`, pattern, max: 0, message: `US spelling. This style is British: use ${use}.` });
+  if (o.noLongDashes) constructions.push(NO_LONG_DASHES);
   return { name: o.name ?? 'marketing', bannedStarts: uniq(banned), constructions };
 }
 

@@ -1,0 +1,37 @@
+name: Update the rules
+# Every Monday: look at the public field guide, add or drop watched phrases within the limits in scripts/update-rules.mjs,
+# test the result, and commit it. https://chisel.extrafemi.com/pack.json serves the pack from main, so installed copies
+# pick it up within a day. No release, no key and no person needed. Rules that can count as strong are only written by hand.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: rules-update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: node scripts/update-rules.mjs
+      - run: npm run build
+      - run: npm test
+      - run: node scripts/smoke.mjs
+      - name: Commit what changed
+        run: |
+          git add packs/auto.json packs/default.json src/defaultpack.ts
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Rules checked $(date -u +%F)"
+          git push origin HEAD:main

@@ -4,5 +4,6 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "chisel.extrafemi.com", "custom_domain": true }],
-  "assets": { "directory": "./public", "not_found_handling": "404-page" }
+  "main": "worker.js",
+  "assets": { "directory": "./public", "not_found_handling": "404-page", "binding": "ASSETS", "run_worker_first": ["/pack.json"] }
 }

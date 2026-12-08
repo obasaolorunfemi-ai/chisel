@@ -1,6 +1,7 @@
 // Builds site/public from site/src, the built library and the rulepack. Run with `npm run site`.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, readdirSync } from 'node:fs';
 import { DEFAULT_PACK } from '../dist/index.js';
+import { esc, groupsHtml, shownRules } from './src/rules.js';
 
 const here = new URL('.', import.meta.url);
 const root = new URL('..', here);
@@ -14,7 +15,9 @@ for (const [name, family] of [['headline', 'stack-sans-headline'], ['text', 'sta
   copyFileSync(new URL(`node_modules/@fontsource-variable/${family}/files/${family}-latin-wght-normal.woff2`, root), new URL(`fonts/${name}.woff2`, out));
   copyFileSync(new URL(`node_modules/@fontsource-variable/${family}/LICENSE`, root), new URL(`fonts/${name}-LICENSE.txt`, out));
 }
-for (const f of ['style.css', 'app.js']) copyFileSync(new URL(`src/${f}`, here), new URL(f, out));
+for (const f of ['style.css', 'app.js', 'rules.js']) copyFileSync(new URL(`src/${f}`, here), new URL(f, out));
+// The copy served if the live one cannot be fetched.
+copyFileSync(new URL('packs/default.json', root), new URL('pack.json', out));
 
 const SAMPLE = `Certainly! Here is a draft for your page.
 
@@ -24,18 +27,9 @@ Call us on [Your Phone Number] or visit https://example.com/?utm_source=chatgpt.
 
 I hope this helps!`;
 
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-// Page text carries no hyphens or long dashes.
-const plain = (s) => s.replace(/An "-ing" phrase/g, 'A closing “ing” phrase');
-const cap = (s) => s[0].toUpperCase() + s.slice(1);
-const STATUS = { active: 'In use', rising: 'Rising', fading: 'Fading' };
-
-const rules = DEFAULT_PACK.rules.filter((r) => r.status !== 'candidate' && r.status !== 'retired');
-const groups = new Map();
-for (const r of rules) (groups.get(r.group) ?? groups.set(r.group, []).get(r.group)).push(r);
-const html = [...groups].map(([name, list]) => `      <div class="group"><h3>${esc(cap(name))}</h3><ul>
-${list.map((r) => `        <li>${esc(plain(r.sign))}<span>${esc(cap(r.severity))}. ${STATUS[r.status]}.</span></li>`).join('\n')}
-      </ul></div>`).join('\n');
+const rules = shownRules(DEFAULT_PACK);
+const groups = new Set(rules.map((r) => r.group));
+const html = groupsHtml(DEFAULT_PACK);
 
 // One switch for each family of signs. Every rule group belongs to exactly one.
 const BANDS = [
@@ -43,10 +37,11 @@ const BANDS = [
   ['Blanks never filled', 'Placeholders such as a phone number nobody typed in.', ['placeholders']],
   ['Praise without proof', 'Phrases that say a thing matters without saying why.', ['inflated significance', 'promotional tone', 'media coverage claims', 'superficial analysis']],
   ['Claims with no source', 'Experts argue, studies show, and nobody is named.', ['vague wording', 'hedging disclaimers']],
-  ['Model habits', 'Favourite words, showy verbs and the same sentence shapes.', ['AI vocabulary', 'negative parallelism', 'avoided plain verbs', 'formulaic endings', 'punctuation', 'style']],
+  ['Warm ups and padding', 'Lines that announce the point or stretch it out.', ['signposting', 'filler']],
+  ['Model habits', 'Favourite words, showy verbs and the same sentence shapes.', ['AI vocabulary', 'negative parallelism', 'avoided plain verbs', 'formulaic endings', 'punctuation', 'style', 'watched phrases']],
 ];
 const covered = new Set(BANDS.flatMap((b) => b[2]));
-const missed = [...groups.keys()].filter((g) => !covered.has(g));
+const missed = [...groups].filter((g) => !covered.has(g));
 if (missed.length) throw new Error(`No switch covers: ${missed.join(', ')}`);
 const band = (title, text, attrs) => `      <li><label><strong>${title}</strong><span class="count">${text} <span class="found"></span></span><input type="checkbox" role="switch" ${attrs}></label></li>`;
 const bands = [
@@ -66,9 +61,9 @@ writeFileSync(new URL('404.html', out), `<!doctype html><html lang="en"><head><m
 writeFileSync(new URL('favicon.svg', out), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#1537c4"/><path d="M8 14 14 8H24V24H8Z" fill="#ffd21f"/></svg>\n');
 writeFileSync(new URL('robots.txt', out), 'User-agent: *\nAllow: /\nSitemap: https://chisel.extrafemi.com/sitemap.xml\n');
 writeFileSync(new URL('sitemap.xml', out), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://chisel.extrafemi.com/</loc></url></urlset>\n');
-// The check runs in the browser and the page may not send anything: connect-src is none.
+// The check runs in the browser. The page may only talk to its own site, to fetch the current rules.
 writeFileSync(new URL('_headers', out), `/*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()

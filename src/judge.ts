@@ -14,6 +14,11 @@ export const JUDGE_SIGNS = [
   { id: 'generic-in-place-of-specific', sign: 'A generic, flattering description where a specific, checkable fact would be expected' },
   { id: 'formulaic-ending', sign: 'A closing that restates the point, or a "despite challenges, the future looks bright" paragraph' },
   { id: 'padded-triple', sign: 'A list of three abstract nouns or adjectives that adds nothing a plain statement would not' },
+  { id: 'renamed-subject', sign: 'The same person or thing called something new in each sentence ("the city", "this vibrant hub", "the metropolis")' },
+  { id: 'empty-range', sign: 'A "from X to Y" where X and Y are not two ends of anything' },
+  { id: 'told-meaning', sign: 'Tells the reader what a fact means or symbolises when the fact would speak for itself' },
+  { id: 'restated-point', sign: 'A passage that says again what an earlier sentence already said, without moving on' },
+  { id: 'unasked-rebuttal', sign: 'Argues against a view nobody in the text has put forward' },
 ] as const;
 
 export const JUDGE_SYSTEM = [

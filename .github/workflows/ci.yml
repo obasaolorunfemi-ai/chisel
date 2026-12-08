@@ -27,6 +27,8 @@ jobs:
       - name: Every entry point loads from the built package
         run: node scripts/smoke.mjs
       - name: The command line runs
+        env:
+          CHISEL_OFFLINE: '1'
         # Text with a sign in it must exit 1; text without one must exit 0. The shell runs with -e, so each case is
         # tested with `if`, and a wrong exit code fails the step in either direction.
         run: |

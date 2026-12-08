@@ -4,13 +4,21 @@ import type { Rulepack } from './types.js';
 export const DEFAULT_PACK: Rulepack = {
   "schema": 1,
   "name": "chisel-default",
-  "version": "2026.12.06",
-  "generatedAt": "2026-12-06T09:00:00.000Z",
+  "version": "2026.12.08",
+  "generatedAt": "2026-12-08T09:00:00.000Z",
   "sources": [
     {
       "name": "Wikipedia: Signs of AI writing",
       "revision": 1389877657,
       "retrieved": "2026-12-06"
+    },
+    {
+      "name": "brandonwise/humanizer, pattern catalogue (MIT)",
+      "retrieved": "2026-12-08"
+    },
+    {
+      "name": "Aboudjem/humanizer-skill, pattern catalogue (MIT)",
+      "retrieved": "2026-12-08"
     }
   ],
   "models": [
@@ -21,7 +29,7 @@ export const DEFAULT_PACK: Rulepack = {
     "Claude",
     "Grok"
   ],
-  "attribution": "Rules paraphrase the Wikipedia field guide \"Signs of AI writing\" (CC BY-SA 4.0) and add Chisel patterns. The guide is descriptive and says its word lists decay.",
+  "attribution": "Rules paraphrase the Wikipedia field guide \"Signs of AI writing\" (CC BY-SA 4.0). Further habits follow ideas in the brandonwise/humanizer and Aboudjem/humanizer-skill pattern lists (MIT). The guide is descriptive and says its word lists decay.",
   "rules": [
     {
       "id": "chat-leftover",
@@ -193,6 +201,10 @@ export const DEFAULT_PACK: Rulepack = {
         ":contentReference\\[oaicite:\\d+\\]",
         "【\\d+:\\d+†[^】]*】",
         "\\boaicite:\\d+",
+        "\\bciteturn\\d{1,4}(?:search|view|news|file)\\d{1,4}",
+        "\\bturn\\d+(?:search|view|news|file)\\d+\\b",
+        "\\boai_citation\\b",
+        "\\bgrok_card\\b",
         "\\[\\d+\\]\\(https?://[^)]*utm_source=[^)]*\\)"
       ],
       "severity": "unambiguous",
@@ -277,6 +289,7 @@ export const DEFAULT_PACK: Rulepack = {
         "\\bindelible mark\\b",
         "\\bdeeply rooted in\\b",
         "\\bsetting the stage for\\b",
+        "\\b(?:represents|marks) a (?:significant |major |broader )?shift\\b",
         "\\bplays? an? (?:crucial|pivotal|vital|significant|key|important) role\\b",
         "\\b(?:underscores?|highlights?|underscoring|highlighting) (?:its|the|their) (?:importance|significance|role)\\b",
         "\\b(?:symbolizing|reflecting|reflects|reflected) (?:its|the|their) (?:ongoing|enduring|lasting|growing|broader|wider)\\b",
@@ -886,10 +899,10 @@ export const DEFAULT_PACK: Rulepack = {
     {
       "id": "spaced-em-dash",
       "group": "punctuation",
-      "sign": "Em dashes with spaces around them",
+      "sign": "Long dashes joining parts of a sentence",
       "kind": "pattern",
       "match": [
-        " ?\\u2014 ?"
+        "(?<=[\\p{L}\\p{N})\\]\"'’”%])[ \\t]?—[ \\t]?(?=[\\p{L}\\p{N}(\"'‘“$€£₦])"
       ],
       "severity": "weak",
       "status": "fading",
@@ -897,7 +910,11 @@ export const DEFAULT_PACK: Rulepack = {
         "from": "2022-11",
         "to": "2026-09"
       },
-      "message": "An em dash. It was a common sign until about September 2026, when newer models were tuned to avoid it, so it now says little.",
+      "escalate": {
+        "at": 4,
+        "to": "strong"
+      },
+      "message": "A long dash. A common sign until about September 2026, when newer models were tuned to avoid it, so one says little. A comma or a full stop usually reads better.",
       "source": {
         "name": "Wikipedia: Signs of AI writing",
         "section": "Historical indicators: Overuse of em dashes",
@@ -907,8 +924,413 @@ export const DEFAULT_PACK: Rulepack = {
       "fix": {
         "kind": "replace-map",
         "map": {
-          " — ": ", "
+          " — ": ", ",
+          "—": ", ",
+          "— ": ", ",
+          " —": ", "
         }
+      }
+    },
+    {
+      "id": "sycophantic-opener",
+      "group": "chat leftovers",
+      "sign": "Praise for the question before answering it",
+      "kind": "pattern",
+      "match": [
+        "(?:^|\\n)\\s*(?:Great|Excellent|Fantastic|Good) (?:question|point)[!.]",
+        "\\bthat(?:'|’)s (?:a|an) (?:great|excellent|fantastic|wonderful) (?:question|point|observation)\\b"
+      ],
+      "severity": "strong",
+      "status": "active",
+      "era": {
+        "from": "2023-01"
+      },
+      "message": "The chatbot complimenting its user. Cut it and start with the answer.",
+      "source": {
+        "name": "Open humanizer pattern lists",
+        "section": "Sycophantic tone",
+        "license": "MIT (idea; the expression is Chisel's own)",
+        "url": "https://github.com/Aboudjem/humanizer-skill"
+      }
+    },
+    {
+      "id": "reasoning-residue",
+      "group": "chat leftovers",
+      "sign": "The model thinking out loud, left in the text",
+      "kind": "pattern",
+      "match": [
+        "\\blet(?:'|’)s think (?:this )?(?:through )?step[- ]by[- ]step\\b",
+        "(?:^|\\n)\\s*(?:Okay|Alright), (?:so )?let me (?:think|work)\\b",
+        "\\bwait, let me (?:reconsider|re-?check|think)\\b"
+      ],
+      "severity": "strong",
+      "status": "active",
+      "era": {
+        "from": "2024-09"
+      },
+      "message": "Working notes from the model, pasted with the answer.",
+      "source": {
+        "name": "Open humanizer pattern lists",
+        "section": "Reasoning chain artifacts",
+        "license": "MIT (idea; the expression is Chisel's own)",
+        "url": "https://github.com/Aboudjem/humanizer-skill"
+      }
+    },
+    {
+      "id": "assistant-offer",
+      "group": "chat leftovers",
+      "sign": "An offer of help or an overview, as a chatbot words it",
+      "kind": "pattern",
+      "match": [
+        "\\bI(?:'|’)d be happy to (?:help|assist)\\b",
+        "\\bhere(?:'s|’s| is) (?:an overview|a breakdown|a quick (?:overview|rundown)) of\\b",
+        "\\bfeel free to ask\\b"
+      ],
+      "severity": "weak",
+      "status": "active",
+      "era": {
+        "from": "2023-01"
+      },
+      "escalate": {
+        "at": 2,
+        "to": "strong"
+      },
+      "message": "Reads like a chat reply. People write this in messages too, so once is weak.",
+      "source": {
+        "name": "Open humanizer pattern lists",
+        "section": "Chatbot artifacts",
+        "license": "MIT (idea; the expression is Chisel's own)",
+        "url": "https://github.com/Aboudjem/humanizer-skill"
+      }
+    },
+    {
+      "id": "announced-content",
+      "group": "signposting",
+      "sign": "Announcing what the text is about to do",
+      "kind": "pattern",
+      "match": [
+        "\\blet(?:'|’)s (?:dive (?:in|into|deeper)|delve into|break (?:it|this) down|take a (?:closer|deeper) look)\\b",
+        "\\bin this (?:article|post|guide|blog|section),? we(?:'ll| will|’ll) (?:explore|delve|dive|discuss|examine|look)\\b",
+        "\\bhere(?:'|’)s (?:what|everything) you need to know\\b",
+        "\\bwithout further ado\\b"
+      ],
+      "severity": "weak",
+      "status": "active",
+      "era": {
+        "from": "2023-01"
+      },
+      "escalate": {
+        "at": 2,
+        "to": "strong"
+      },
+      "message": "Says what is coming instead of saying it. Delete the line and begin.",
+      "source": {
+        "name": "Open humanizer pattern lists",
+        "section": "Collaborative communication leaking",
+        "license": "MIT (idea; the expression is Chisel's own)",
+        "url": "https://github.com/Aboudjem/humanizer-skill"
+      }
+    },
+    {
+      "id": "engagement-hook",
+      "group": "signposting",
+      "sign": "A staged pause before the point",
+      "kind": "pattern",
+      "match": [
+        "\\b(?:the (?:kicker|best part|catch|twist|brutal truth|bottom line)|the result)\\?",
+        "\\b(?:but )?here(?:'|’)s (?:the thing|the kicker|the catch|why (?:that|this|it) matters)\\b",
+        "\\bsound familiar\\?",
+        "\\blet that sink in\\b"
+      ],
+      "severity": "weak",
+      "status": "active",
+      "era": {
+        "from": "2024-06"
+      },
+      "escalate": {
+        "at": 2,
+        "to": "strong"
+      },
+      "message": "A sales style pause. State the point.",
+      "source": {
+        "name": "Open humanizer pattern lists",
+        "section": "Infomercial engagement hooks",
+        "license": "MIT (idea; the expression is Chisel's own)",
+        "url": "https://github.com/Aboudjem/humanizer-skill"
+      }
+    },
+    {
+      "id": "authority-opener",
+      "group": "signposting",
+      "sign": "Claiming to reveal what really matters",
+      "kind": "pattern",
+      "match": [
+        "(?:^|[.!?]\\s+)At its core,",
+        "\\bthe real question is\\b",
+        "\\bmake no mistake\\b",
+        "\\bwhat (?:this|it) really (?:means|comes down to) is\\b"
+      ],
+      "severity": "weak",
+      "status": "active",
+      "era": {
+        "from": "2024-01"
+      },
+      "escalate": {
+        "at": 2,
+        "to": "strong"
+      },
+      "message": "Sets itself up as the deeper truth. Say the claim and what supports it.",
+      "source": {
+        "name": "Open humanizer pattern lists",
+        "section": "Persuasive authority tropes",
+        "license": "MIT (idea; the expression is Chisel's own)",
+        "url": "https://github.com/Aboudjem/humanizer-skill"
+      }
+    },
+    {
+      "id": "worth-noting",
+      "group": "hedging disclaimers",
+      "sign": "Telling the reader that something is worth noting",
+      "kind": "pattern",
+      "match": [
+        "\\bit(?:'s|’s| is) (?:also )?(?:worth (?:noting|mentioning)|important to (?:note|remember|understand|recognize|recognise))\\b"
+      ],
+      "severity": "weak",
+      "status": "active",
+      "era": {
+        "from": "2023-01"
+      },
+      "escalate": {
+        "at": 2,
+        "to": "strong"
+      },
+      "message": "If it is worth noting, note it. The phrase adds nothing.",
+      "source": {
+        "name": "Open humanizer pattern lists",
+        "section": "Filler phrases",
+        "license": "MIT (idea; the expression is Chisel's own)",
+        "url": "https://github.com/Aboudjem/humanizer-skill"
+      }
+    },
+    {
+      "id": "stacked-hedge",
+      "group": "hedging disclaimers",
+      "sign": "Two hedges on one claim",
+      "kind": "pattern",
+      "match": [
+        "\\b(?:could|may|might|can) (?:potentially|possibly|perhaps)\\b",
+        "\\b(?:it )?(?:could|might) (?:potentially |possibly )?be argued that\\b"
+      ],
+      "severity": "weak",
+      "status": "active",
+      "era": {
+        "from": "2023-01"
+      },
+      "escalate": {
+        "at": 2,
+        "to": "strong"
+      },
+      "message": "The claim is hedged twice. Keep one word of doubt.",
+      "source": {
+        "name": "Open humanizer pattern lists",
+        "section": "Excessive hedging",
+        "license": "MIT (idea; the expression is Chisel's own)",
+        "url": "https://github.com/Aboudjem/humanizer-skill"
+      }
+    },
+    {
+      "id": "wordy-filler",
+      "group": "filler",
+      "sign": "A long phrase where one word would do",
+      "kind": "pattern",
+      "match": [
+        "\\bdue to the fact that\\b",
+        "\\bat this point in time\\b",
+        "\\bin the event that\\b",
+        "\\bfirst and foremost\\b"
+      ],
+      "severity": "weak",
+      "status": "active",
+      "era": {
+        "from": "2022-11"
+      },
+      "message": "Padding that people write too. Shorten it.",
+      "source": {
+        "name": "Open humanizer pattern lists",
+        "section": "Filler phrases",
+        "license": "MIT (idea; the expression is Chisel's own)",
+        "url": "https://github.com/Aboudjem/humanizer-skill"
+      },
+      "fix": {
+        "kind": "replace-map",
+        "map": {
+          "due to the fact that": "because",
+          "at this point in time": "now",
+          "in the event that": "if",
+          "first and foremost": "first"
+        }
+      }
+    },
+    {
+      "id": "todays-world",
+      "group": "inflated significance",
+      "sign": "Opening on \"today's fast paced world\"",
+      "kind": "pattern",
+      "match": [
+        "\\bin (?:today(?:'|’)s|our|this) (?:fast[- ]paced|digital|ever[- ](?:evolving|changing)|rapidly (?:evolving|changing)|interconnected) (?:world|age|era|landscape|society)\\b"
+      ],
+      "severity": "strong",
+      "status": "active",
+      "era": {
+        "from": "2022-11"
+      },
+      "message": "A stock opening that fits any subject. Start with yours.",
+      "source": {
+        "name": "Open humanizer pattern lists",
+        "section": "Significance inflation",
+        "license": "MIT (idea; the expression is Chisel's own)",
+        "url": "https://github.com/Aboudjem/humanizer-skill"
+      }
+    },
+    {
+      "id": "upbeat-ending",
+      "group": "formulaic endings",
+      "sign": "A cheerful ending with nothing in it",
+      "kind": "pattern",
+      "match": [
+        "\\bexciting times (?:lie|are) ahead\\b",
+        "\\bthe possibilities are (?:truly )?endless\\b",
+        "\\bjourney towards? excellence\\b",
+        "\\bonly time will tell\\b",
+        "\\bpoised for (?:growth|success|greatness)\\b"
+      ],
+      "severity": "weak",
+      "status": "active",
+      "era": {
+        "from": "2023-01"
+      },
+      "escalate": {
+        "at": 2,
+        "to": "strong"
+      },
+      "message": "An upbeat close that states no plan or fact. Say what happens next, or stop earlier.",
+      "source": {
+        "name": "Open humanizer pattern lists",
+        "section": "Generic conclusions",
+        "license": "MIT (idea; the expression is Chisel's own)",
+        "url": "https://github.com/Aboudjem/humanizer-skill"
+      }
+    },
+    {
+      "id": "either-reader",
+      "group": "formulaic endings",
+      "sign": "\"Whether you are a this or a that\"",
+      "kind": "pattern",
+      "match": [
+        "\\bwhether you(?:'re|’re| are) an? [^.,!?\\n]{2,40}\\bor\\b"
+      ],
+      "severity": "weak",
+      "status": "active",
+      "era": {
+        "from": "2023-06"
+      },
+      "escalate": {
+        "at": 2,
+        "to": "strong"
+      },
+      "message": "Addresses every reader at once. Name the one you mean.",
+      "source": {
+        "name": "Open humanizer pattern lists",
+        "section": "Paragraph closing \"whether\" summaries",
+        "license": "MIT (idea; the expression is Chisel's own)",
+        "url": "https://github.com/Aboudjem/humanizer-skill"
+      }
+    },
+    {
+      "id": "vocab-wider",
+      "group": "AI vocabulary",
+      "sign": "Further words models lean on",
+      "kind": "words",
+      "match": [
+        "nuanced",
+        "paradigm",
+        "transformative",
+        "leveraging",
+        "synergy",
+        "holistic",
+        "streamline",
+        "elucidate",
+        "cornerstone",
+        "reimagine",
+        "empower",
+        "harness",
+        "realm",
+        "poised",
+        "myriad"
+      ],
+      "severity": "weak",
+      "status": "active",
+      "era": {
+        "from": "2023-06"
+      },
+      "message": "A word models overuse. One is nothing, several close together is the sign.",
+      "source": {
+        "name": "Open humanizer pattern lists",
+        "section": "AI vocabulary",
+        "license": "MIT (idea; the expression is Chisel's own)",
+        "url": "https://github.com/Aboudjem/humanizer-skill"
+      }
+    },
+    {
+      "id": "bold-lead-list",
+      "group": "style",
+      "sign": "A list where every entry opens with a bold label",
+      "kind": "pattern",
+      "match": [
+        "(?:^|\\n)[ \\t]*(?:[-*+]|\\d+\\.) \\*\\*[^*\\n]{1,60}(?::\\*\\*|\\*\\*:)"
+      ],
+      "severity": "weak",
+      "status": "active",
+      "era": {
+        "from": "2023-01"
+      },
+      "appliesTo": [
+        "markdown"
+      ],
+      "message": "Bold labels on list entries. Documentation does this on purpose, so it stays weak.",
+      "source": {
+        "name": "Open humanizer pattern lists",
+        "section": "Inline header lists",
+        "license": "MIT (idea; the expression is Chisel's own)",
+        "url": "https://github.com/Aboudjem/humanizer-skill"
+      }
+    },
+    {
+      "id": "invisible-characters",
+      "group": "tool residue",
+      "sign": "Invisible characters inside the text",
+      "kind": "pattern",
+      "match": [
+        "(?<=[A-Za-z0-9.,;:!? ])[​⁠](?=[A-Za-z0-9.,;:!? ])"
+      ],
+      "severity": "weak",
+      "status": "active",
+      "era": {
+        "from": "2023-01"
+      },
+      "escalate": {
+        "at": 3,
+        "to": "strong"
+      },
+      "message": "A character you cannot see. It comes from copying, or from a tool that hides marks in text.",
+      "source": {
+        "name": "Open humanizer pattern lists",
+        "section": "Unicode obfuscation",
+        "license": "MIT (idea; the expression is Chisel's own)",
+        "url": "https://github.com/Aboudjem/humanizer-skill"
+      },
+      "fix": {
+        "kind": "strip"
       }
     }
   ],
@@ -926,5 +1348,5 @@ export const DEFAULT_PACK: Rulepack = {
     "Do not fix only the signs. Many point to problems (invented citations, empty claims) that remain after the wording is changed.",
     "Word lists decay within months as models change. Check generatedAt before you rely on this pack."
   ],
-  "hash": "sha256:53c3da23f6d3eed535cd2845cc045af1c81876afdba8c52bfc1929e66db9991e"
+  "hash": "sha256:1d396fd635db791a5bd09c77b519d0b2c1696a91ea11ad9932d9c1b241dbcce9"
 } as unknown as Rulepack;
