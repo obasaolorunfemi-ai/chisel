@@ -7,7 +7,7 @@ import { fileStorage } from '../src/node.js';
 // @ts-expect-error plain script, no types
 import { withAuto } from '../scripts/auto-rules.mjs';
 // @ts-expect-error plain script, no types
-import { decide, watchedPhrases, LIMITS } from '../scripts/update-rules.mjs';
+import { decide, isCovered, watchedPhrases, LIMITS } from '../scripts/update-rules.mjs';
 // @ts-expect-error plain data, no types
 import { pack as written } from '../packs/default.src.mjs';
 
@@ -24,6 +24,15 @@ describe('long dashes', () => {
   it('are all flagged when a house bans them', () => {
     const r = lint('— Ada. We tried — once.', { profile: marketingStyle({ noLongDashes: true }) });
     expect(r.findings.filter((f) => f.ruleId.endsWith('long-dash'))).toHaveLength(2);
+  });
+});
+
+describe('how many repeats count as strong', () => {
+  const twice = 'It is not just fast, but cheap. It is not just small, but light.';
+  const sev = (t: string) => lint(t).findings.filter((f) => f.ruleId === 'negative-parallelism').map((f) => f.severity);
+  it('is two in a short text, and more in a long one', () => {
+    expect(sev(twice)).toEqual(['strong', 'strong']);
+    expect(sev(twice + ' The mill opened and the town grew around it.'.repeat(300))).toEqual(['weak', 'weak']);
   });
 });
 
@@ -46,8 +55,14 @@ describe('habits added in 0.2.0', () => {
 describe('what the weekly update may do', () => {
   const box = (words: string) => `==Content==\n===A===\n{{tmbox|text=Words to watch: {{strong|${words}}}}}\n==Edit summaries==\n{{tmbox|text=Words to watch: {{strong|''never taken''}}}}`;
   it('reads only plain phrases from the boxes about prose', () => {
-    const got = watchedPhrases(box("''shapes/marks the future''<ref>x ''not this''</ref>, ''in a [place]'', ''a/b or c/d here'', ''deeply rooted'' (as a verb)"));
+    const got = watchedPhrases(box("''shapes/marks the future''<ref>x ''not this''</ref>, ''in a [place]'', ''a/b or c/d here'', ''deeply rooted'' (as a verb), ''shaping the''"));
     expect([...got].sort()).toEqual(['deeply rooted', 'marks the future', 'shapes the future']);
+  });
+  it('never widens a rule a person has narrowed', () => {
+    for (const phrase of ['let me know', 'would you like', 'deeply rooted', 'is a reminder', 'more detailed breakdown', 'social media presence', 'several sources', 'stands as', 'symbolizing']) {
+      expect(isCovered(lint, written, phrase), phrase).toBe(true);
+    }
+    expect(isCovered(lint, written, 'zorblax reshaping')).toBe(false);
   });
   const many = (extra: string[]) => new Set([...Array.from({ length: LIMITS.minFound }, (_, i) => `known phrase ${'x'.repeat(i + 1)}`), ...extra]);
   const base = { covered: (p: string) => p.startsWith('known'), rate: (p: string) => (p === 'in the end' ? 0.4 : 0), now: new Date('2027-01-04T06:00:00Z') };

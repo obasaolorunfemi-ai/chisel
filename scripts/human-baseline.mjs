@@ -1,7 +1,7 @@
 // A baseline of writing by people, for the false positive gate: English Wikipedia articles as they read before 2022, before ChatGPT.
 // The exact revisions are pinned in baseline/wikipedia.json, so the test is the same wherever it runs. The text itself is not committed.
 //   node scripts/human-baseline.mjs            fetch the pinned revisions into .baseline/ (skips those already there)
-//   node scripts/human-baseline.mjs --pin      choose and pin a new list (a sample of featured and good articles)
+//   node scripts/human-baseline.mjs --pin      choose and pin a new list (a sample of featured articles)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -14,11 +14,15 @@ const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function api(params, tries = 8) {
   const url = `${API}?${new URLSearchParams({ format: 'json', formatversion: '2', ...params })}`;
   for (let i = 0; ; i++) {
-    const res = await fetch(url, { headers: { 'user-agent': 'chisel-rule-check/0.2' }, signal: AbortSignal.timeout(60000) });
-    const body = res.ok ? await res.json() : null;
-    if (body && !body.error) return body;
-    if (i >= tries) throw new Error(`Wikipedia answered ${res.status} ${body?.error?.code ?? ''}`);
-    await pause(Math.max(Number(res.headers.get('retry-after')) * 1000 || 0, 5000 * (i + 1)));
+    let res, body = null, problem;
+    try {
+      res = await fetch(url, { headers: { 'user-agent': 'chisel-rule-check/0.2' }, signal: AbortSignal.timeout(60000) });
+      body = res.ok ? await res.json() : null;
+      if (body && !body.error) return body;
+      problem = `Wikipedia answered ${res.status} ${body?.error?.code ?? ''}`;
+    } catch (e) { problem = `Wikipedia could not be reached: ${e.message}`; }
+    if (i >= tries) throw new Error(problem);
+    await pause(Math.max(Number(res?.headers.get('retry-after')) * 1000 || 0, 5000 * (i + 1)));
   }
 }
 
@@ -50,16 +54,18 @@ async function members(category) {
 
 async function pin() {
   const every = (xs, n) => xs.filter((_, i) => i % Math.max(1, Math.floor(xs.length / n)) === 0).slice(0, n);
-  const titles = [...new Set([...every(await members('Category:Featured articles'), 150), ...every(await members('Category:Good articles'), 150)])];
-  const list = [];
-  for (const title of titles) {
+  const titles = every(await members('Category:Featured articles'), 220);
+  console.log(`${titles.length} articles chosen`);
+  mkdirSync(new URL('baseline/', ROOT), { recursive: true });
+  const list = existsSync(LIST) ? JSON.parse(readFileSync(LIST, 'utf8')).pages : [];
+  // Saved after each one, so a run that stops can be started again.
+  const save = () => writeFileSync(LIST, JSON.stringify({ note: 'English Wikipedia revisions from before 2022, used only to measure false alarms. CC BY-SA 4.0.', pages: list }, null, 1) + '\n');
+  for (const title of titles.filter((t) => !list.some((p) => p.title === t))) {
     const j = await api({ action: 'query', prop: 'revisions', titles: title, rvprop: 'ids|timestamp', rvstart: '2021-12-31T23:59:59Z', rvdir: 'older', rvlimit: '1' });
     const r = j.query.pages[0].revisions?.[0];
-    if (r) list.push({ title, revid: r.revid, date: r.timestamp.slice(0, 10) });
+    if (r) { list.push({ title, revid: r.revid, date: r.timestamp.slice(0, 10) }); save(); if (list.length % 25 === 0) console.log(`${list.length} pinned`); }
     await pause(700);
   }
-  mkdirSync(new URL('baseline/', ROOT), { recursive: true });
-  writeFileSync(LIST, JSON.stringify({ note: 'English Wikipedia revisions from before 2022, used only to measure false alarms. CC BY-SA 4.0.', pages: list }, null, 1) + '\n');
   console.log(`pinned ${list.length} revisions`);
 }
 

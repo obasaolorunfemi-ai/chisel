@@ -23,17 +23,18 @@ Only the pack is fetched. The text you check is never sent. A pack is used only 
 Anyone can edit Wikipedia, so the job is limited on purpose:
 
 - a phrase must be in the guide today and also as it stood a week ago;
-- only plain words are taken, never a pattern;
+- only plain words are taken, never a pattern, and never a half phrase ending in "the" or "a";
+- a phrase a hand written rule already catches, even in a narrower form, is left alone;
 - a phrase found in more than 1 percent of the human baseline is refused;
 - at most 10 phrases are added in a run, and 150 in all;
 - an added phrase is always weak, has no fix, and can never make a check fail;
 - if the guide no longer looks like itself, nothing changes and the job fails, so a person looks.
 
-Expect most weeks to add nothing. The guide changes slowly.
+Expect most weeks to add nothing. The guide changes slowly. A person can refuse a phrase for good by listing it under `refused` in `packs/auto.json`.
 
 ## Rules written by hand
 
-Anything that can count as strong, or that changes your text, is written by a person in `packs/default.src.mjs`. Before it ships it is run over the human baseline (`node scripts/baseline.mjs`). A strong or unambiguous sign that fires on more than 2 percent of those texts is made weak.
+Anything that can count as strong, or that changes your text, is written by a person in `packs/default.src.mjs`. Before it ships it is run over the human baseline (`node scripts/baseline.mjs`). A strong or unambiguous sign that fires on more than 2 percent of passages of about 1,500 words is made weak. A weak sign that becomes strong when repeated needs that many hits per 1,000 words, so a long document is not punished for being long.
 
 ## The human baseline
 

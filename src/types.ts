@@ -23,7 +23,7 @@ export interface Rule {
   /** Months, as YYYY-MM, when the sign was common. Informational, and used with `asOf`. */
   era?: { from?: string; to?: string };
   models?: string[];
-  /** Raise to `to` once the text has at least `at` hits of this rule. */
+  /** Raise to `to` once the text has at least `at` hits of this rule (per 1000 words, in a longer text). */
   escalate?: { at: number; to: Severity };
   /** Only apply when the text is in one of these formats. */
   appliesTo?: TextFormat[];

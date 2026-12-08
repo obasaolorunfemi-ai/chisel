@@ -8,10 +8,12 @@
 
 - 15 new rules, among them praise for the question ("Great question!"), model working notes, announcing openings, staged pauses, stacked hedges, padding, upbeat endings and invisible characters. The ideas come from the pattern lists of brandonwise/humanizer and Aboudjem/humanizer-skill (MIT); the expressions are Chisel's own. Newer chat tool citation markers are caught.
 - Five more signs for the `judge` check, for habits a pattern cannot see.
-- Fixed: the long dash fix never applied. A long dash between words now becomes a comma. Four or more in one text count as strong.
+- Fixed: the long dash fix never applied. A long dash between words now becomes a comma. It stays a weak sign: human writers use it too much for anything stronger.
+- Changed: a weak sign that becomes strong when repeated now needs that many hits per 1,000 words, so long documents are not marked strong for being long.
 - New: `marketingStyle({ noLongDashes: true })` and `--no-long-dashes` ban long dashes outright.
 - New: `chisel update`, `--offline`, `fileStorage` from `@extrafemi-ai/chisel/node`, and `applyFixes` on the object from `createChisel`.
-- The false alarm test now uses pinned Wikipedia revisions from before 2022, which anyone can fetch and rerun.
+- The false alarm test now uses pinned Wikipedia revisions from before 2022, which anyone can fetch and rerun. On 224 passages (300,575 words), 6 (2.7%) showed a strong sign, and no single rule fired on more than 1.3%.
+- The first run of the weekly job added two phrases, as weak marks.
 
 ## 0.1.1 (2026-12-08)
 

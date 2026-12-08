@@ -37,7 +37,7 @@ for (const f of report.findings) console.log(f.line, f.severity, f.sign, f.text)
 npx @extrafemi-ai/chisel lint draft.md --format plain
 ```
 
-Severity has three levels. **Unambiguous**: words meant for the person asking, unfilled placeholders, tracking tags. **Strong**: stock phrases and shapes that are rarely written on purpose. **Weak**: a sign that only means something in numbers. One "not just X but Y" is weak. Two in the same text is strong. A single word like "pivotal" is weak. Several different words from the AI vocabulary list close together is strong.
+Severity has three levels. **Unambiguous**: words meant for the person asking, unfilled placeholders, tracking tags. **Strong**: stock phrases and shapes that are rarely written on purpose. **Weak**: a sign that only means something in numbers. One "not just X but Y" is weak. Two in a short text is strong; a long document needs two in every thousand words. A single word like "pivotal" is weak. Several different words from the AI vocabulary list close together is strong.
 
 ## It updates itself
 
@@ -83,7 +83,7 @@ To ban long dashes outright, use `marketingStyle({ noLongDashes: true })`, or `-
 
 The first source is the English Wikipedia field guide *Signs of AI writing* (text under CC BY-SA 4.0). Further habits follow ideas in the pattern lists of [brandonwise/humanizer](https://github.com/brandonwise/humanizer) and [Aboudjem/humanizer-skill](https://github.com/Aboudjem/humanizer-skill) (both MIT). The rules here are our own paraphrase and patterns, each tagged with where it came from. We did not take those projects' scores, or anything meant for getting past detectors. That guide is descriptive: it lists observations, not rules, and it says its own word lists decay. Chisel keeps that caveat in every report.
 
-Before a rule is allowed to be strong, it is run over text written by people before 2022 (`scripts/baseline.mjs`). A rule that fires on more than 2 percent of that text is demoted. The shipped baseline is developer documentation, which is narrow. Treat the numbers as a floor, and bring your own baseline for your kind of writing.
+Before a rule is allowed to be strong, it is run over text written by people before 2022 (`scripts/baseline.mjs`). A rule that fires on more than 2 percent of it is demoted. The baseline is English Wikipedia as it read before 2022, pinned so you can fetch it and rerun the test. On 224 passages (300,575 words), 6 (2.7 percent) showed a strong sign. It is one careful kind of writing, so bring your own baseline for yours.
 
 ## Limits
 

@@ -3,8 +3,9 @@
 //   node scripts/update-rules.mjs [--dry-run]
 //
 // Anyone can edit Wikipedia, so what this job may do is narrow on purpose:
+//   a phrase already caught by a hand written rule, even in a narrower form, is left alone;
 //   a phrase must be in the guide today and also as it stood a week ago (vandalism is usually undone well within that);
-//   only plain words and spaces are taken, never an expression;
+//   only plain words and spaces are taken, never an expression, and never a phrase ending in "the" or "a";
 //   a phrase found in more than 1 percent of the human baseline is refused;
 //   at most 10 phrases are added in a run and 150 in all, always weak, with no fix (see auto-rules.mjs);
 //   if the guide no longer looks like itself, nothing changes and the job fails so that a person looks.
@@ -39,10 +40,22 @@ function expand(item) {
   const slashed = words.filter((w) => w.includes('/'));
   if (slashed.length > 1) return [];
   const all = slashed.length ? words[words.indexOf(slashed[0])].split('/').map((c) => words.map((w) => (w === slashed[0] ? c : w)).join(' ')) : [text];
-  return all.filter((p) => /^[a-z][a-z' -]{5,59}$/.test(p) && p.split(' ').length <= 6 && !p.includes('wikipedia'));
+  // A phrase that stops at "the" or "a" is half a thought, and flagging it would catch ordinary sentences.
+  return all.filter((p) => /^[a-z][a-z' -]{5,59}$/.test(p) && p.split(' ').length <= 6 && !/ (?:the|a|an)$/.test(p) && !p.includes('wikipedia'));
 }
 
 const asRegex = (phrase) => new RegExp(`(?<![\\p{L}\\p{N}])${phrase.replace(/\s+/g, '\\s+')}(?![\\p{L}\\p{N}])`, 'iu');
+
+const BEFORE = ['', ', ', 'was ', 'here is a ', 'maintains an active '];
+const AFTER = ['', ' a', ' the', ' to', ' in', ' if you', ' me to', ' have', ' broader', ' revised version'];
+
+/** True when a rule written by hand already catches the phrase, either on its own or in the narrower setting the rule asks for
+ *  ("let me know" is only flagged as "let me know if you"). The weekly job must never widen what a person has narrowed. */
+export function isCovered(lint, pack, phrase) {
+  const every = ['rising', 'active', 'fading', 'retired', 'candidate'];
+  return BEFORE.some((b) => AFTER.some((a) => lint(b + phrase + a, { pack, include: every, format: 'plain' })
+    .findings.some((f) => f.start < b.length + phrase.length && f.end > b.length)));
+}
 
 /** What changes this week. No network and no files, so it can be tested. */
 export function decide({ latest, settled, auto, covered, rate, now = new Date() }) {
@@ -74,8 +87,7 @@ async function main() {
   const latest = await revision({});
   const settled = await revision({ rvstart: new Date(now - LIMITS.settleDays * 86400000).toISOString(), rvdir: 'older' });
 
-  const every = ['rising', 'active', 'fading', 'retired', 'candidate'];
-  const covered = (p) => lint(p, { pack: written, include: every, format: 'plain' }).findings.length > 0;
+  const covered = (p) => isCovered(lint, written, p);
   // The baseline is only needed when there is a phrase nobody has judged yet.
   const judged = new Set([...(auto.phrases ?? []), ...(auto.refused ?? [])].map((p) => p.phrase));
   let texts = [];
@@ -91,7 +103,7 @@ async function main() {
     `Guide revision ${settled.id} (a week old) and ${latest.id} (today): ${settled.phrases.size} and ${latest.phrases.size} phrases read.`,
     `Added: ${out.added.map((p) => p.phrase).join(', ') || 'nothing'}`,
     `Removed: ${out.removed.map((p) => p.phrase).join(', ') || 'nothing'}`,
-    `Refused as too common in human writing, all time: ${out.auto.refused.map((p) => p.phrase).join(', ') || 'nothing'}`,
+    `Refused (too common in human writing, or by hand): ${out.auto.refused.map((p) => p.phrase).join(', ') || 'nothing'}`,
   ].join('\n');
   console.log(report);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report + '\n');

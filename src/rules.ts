@@ -100,6 +100,10 @@ export function lint(text: string, opts: LintOptions = {}): Report {
   const at = lineIndex(source);
   const asOf = opts.asOf ? monthOf(opts.asOf) : null;
 
+  const words = countWords(source);
+  // `escalate.at` means that many hits in a short text, and that many per 1000 words in a long one.
+  const thousands = Math.max(1, words / 1000);
+
   const findings: Finding[] = [];
   for (const rule of pack.rules) {
     if (!include.has(rule.status)) continue;
@@ -108,7 +112,7 @@ export function lint(text: string, opts: LintOptions = {}): Report {
     const spans = hitsOf(rule, scan);
     if (!spans.length) continue;
     let severity: Severity = rule.severity;
-    if (rule.escalate && spans.length >= rule.escalate.at && RANK[rule.escalate.to] > RANK[severity]) severity = rule.escalate.to;
+    if (rule.escalate && spans.length >= rule.escalate.at * thousands && RANK[rule.escalate.to] > RANK[severity]) severity = rule.escalate.to;
     for (const s of spans) {
       const where = at(s.start);
       findings.push({
@@ -120,7 +124,6 @@ export function lint(text: string, opts: LintOptions = {}): Report {
   }
 
   // AI vocabulary only means something in numbers: a few distinct words close together. Below that the hits stay weak.
-  const words = countWords(source);
   const vocab = findings.filter((f) => f.group === 'AI vocabulary');
   const distinctWords = new Set(vocab.map((f) => f.text.toLowerCase().replace(/\s+/g, ' ')));
   const perThousand = words ? Math.round((vocab.length / words) * 10000) / 10 : 0;

@@ -5,7 +5,7 @@ export const DEFAULT_PACK: Rulepack = {
   "schema": 1,
   "name": "chisel-default",
   "version": "2026.12.08",
-  "generatedAt": "2026-12-08T09:00:00.000Z",
+  "generatedAt": "2026-12-08T21:12:35.587Z",
   "sources": [
     {
       "name": "Wikipedia: Signs of AI writing",
@@ -18,6 +18,11 @@ export const DEFAULT_PACK: Rulepack = {
     },
     {
       "name": "Aboudjem/humanizer-skill, pattern catalogue (MIT)",
+      "retrieved": "2026-12-08"
+    },
+    {
+      "name": "Wikipedia: Signs of AI writing, watched weekly",
+      "revision": 1388199657,
       "retrieved": "2026-12-08"
     }
   ],
@@ -656,7 +661,7 @@ export const DEFAULT_PACK: Rulepack = {
         "at": 2,
         "to": "strong"
       },
-      "message": "A \"not this, but that\" contrast. People use it too, so one is fine. A second one in the same text is the sign.",
+      "message": "A \"not this, but that\" contrast. People use it too, so one is fine. A second one close by is the sign.",
       "source": {
         "name": "Wikipedia: Signs of AI writing",
         "section": "Language and grammar: Negative parallelisms",
@@ -909,10 +914,6 @@ export const DEFAULT_PACK: Rulepack = {
       "era": {
         "from": "2022-11",
         "to": "2026-09"
-      },
-      "escalate": {
-        "at": 4,
-        "to": "strong"
       },
       "message": "A long dash. A common sign until about September 2026, when newer models were tuned to avoid it, so one says little. A comma or a full stop usually reads better.",
       "source": {
@@ -1332,6 +1333,25 @@ export const DEFAULT_PACK: Rulepack = {
       "fix": {
         "kind": "strip"
       }
+    },
+    {
+      "id": "guide-watchlist",
+      "group": "watched phrases",
+      "sign": "Phrases newly listed by the field guide",
+      "kind": "words",
+      "match": [
+        "in connection to",
+        "reflects broader"
+      ],
+      "severity": "weak",
+      "status": "rising",
+      "message": "Recently added to the public guide to AI writing. Added automatically, so it never counts as strong.",
+      "source": {
+        "name": "Wikipedia: Signs of AI writing",
+        "section": "Words to watch",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+      }
     }
   ],
   "ineffective": [
@@ -1348,5 +1368,5 @@ export const DEFAULT_PACK: Rulepack = {
     "Do not fix only the signs. Many point to problems (invented citations, empty claims) that remain after the wording is changed.",
     "Word lists decay within months as models change. Check generatedAt before you rely on this pack."
   ],
-  "hash": "sha256:1d396fd635db791a5bd09c77b519d0b2c1696a91ea11ad9932d9c1b241dbcce9"
+  "hash": "sha256:f1bd71ff96a48117c110a2061f34ef496a0e4f715c22740701c7be8c6a3b7bcc"
 } as unknown as Rulepack;

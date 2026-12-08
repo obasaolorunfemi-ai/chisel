@@ -233,7 +233,7 @@ export const pack = {
         r`\b(?:is|was|are|were) not [^.!?\n]{1,80}, but\b`,
       ],
       severity: 'weak', status: 'active', era: { from: '2024-01' }, escalate: { at: 2, to: 'strong' },
-      message: 'A "not this, but that" contrast. People use it too, so one is fine. A second one in the same text is the sign.',
+      message: 'A "not this, but that" contrast. People use it too, so one is fine. A second one close by is the sign.',
       source: SRC('Language and grammar: Negative parallelisms'),
     },
     {
@@ -293,7 +293,7 @@ export const pack = {
       id: 'spaced-em-dash', group: 'punctuation', sign: 'Long dashes joining parts of a sentence', kind: 'pattern',
       // Only a dash between words on one line. A dash that opens a line or fills a table cell is not prose.
       match: [r`(?<=[\p{L}\p{N})\]"'’”%])[ \t]?—[ \t]?(?=[\p{L}\p{N}("'‘“$€£₦])`],
-      severity: 'weak', status: 'fading', era: { from: '2022-11', to: '2026-09' }, escalate: { at: 4, to: 'strong' },
+      severity: 'weak', status: 'fading', era: { from: '2022-11', to: '2026-09' },
       message: 'A long dash. A common sign until about September 2026, when newer models were tuned to avoid it, so one says little. A comma or a full stop usually reads better.',
       source: SRC('Historical indicators: Overuse of em dashes'),
       fix: { kind: 'replace-map', map: { ' — ': ', ', '—': ', ', '— ': ', ', ' —': ', ' } },

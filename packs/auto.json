@@ -1,6 +1,38 @@
 {
-  "checkedAt": null,
-  "guideRevision": null,
-  "phrases": [],
-  "refused": []
+  "checkedAt": "2026-12-08T21:12:35.587Z",
+  "guideRevision": 1388199657,
+  "phrases": [
+    {
+      "phrase": "in connection to",
+      "added": "2026-12-08",
+      "rate": 0
+    },
+    {
+      "phrase": "reflects broader",
+      "added": "2026-12-08",
+      "rate": 0
+    }
+  ],
+  "refused": [
+    {
+      "phrase": "cited in",
+      "by": "hand: ordinary in academic writing"
+    },
+    {
+      "phrase": "highlight",
+      "rate": 0.093
+    },
+    {
+      "phrase": "landscape",
+      "rate": 0.08
+    },
+    {
+      "phrase": "refers to",
+      "rate": 0.093
+    },
+    {
+      "phrase": "such as",
+      "rate": 0.573
+    }
+  ]
 }
