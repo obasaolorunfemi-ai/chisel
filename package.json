@@ -40,7 +40,7 @@
   "devDependencies": {
     "@fontsource-variable/stack-sans-headline": "5.3.1",
     "@fontsource-variable/stack-sans-text": "5.3.1",
-    "@types/node": "^22.10.0",
+    "@types/node": "^26.6.11",
     "typescript": "^5.6.0",
     "vitest": "^4.1.12"
   },
