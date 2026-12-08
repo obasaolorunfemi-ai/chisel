@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (2026-12-08)
+
+Packaging only. The path to the `chisel` command is written the way npm expects, so publishing no longer warns about it. First release through npm trusted publishing, with provenance.
+
 ## 0.1.0 (2026-12-06)
 
 First version. Rules, judge, fix, profile and pack checks. A command line (`chisel lint`, `chisel pack`). A bundled pack of 31 rules (one is a candidate, not applied unless asked) built from the Wikipedia field guide

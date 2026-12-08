@@ -1,6 +1,6 @@
 {
   "name": "@extrafemi-ai/chisel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A plain writing linter for AI assisted text. Finds the signs of machine written prose with versioned, dated rules, checks that every flag quotes the text, and never reports a human score.",
   "license": "MIT",
   "repository": {
@@ -43,5 +43,5 @@
   },
   "keywords": ["ai", "writing", "linter", "llm", "plain-language", "prose", "style", "editing", "text-quality"],
   "publishConfig": { "access": "public", "provenance": true },
-  "bin": { "chisel": "./bin/chisel.mjs" }
+  "bin": { "chisel": "bin/chisel.mjs" }
 }
