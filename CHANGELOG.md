@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.0 (2026-12-08)
+
+**Chisel now updates itself.** The `chisel` command and `createChisel()` fetch the current rules from `https://chisel.extrafemi.com/pack.json`, at most once a day. A weekly job adds phrases newly listed by the Wikipedia field guide, as weak marks only, within the limits in `docs/updates.md`.
+
+**Changed behaviour.** `createChisel()` now fetches by default; pass `refreshUrl: false` to stop it. The command line fetches by default; use `--offline` or `CHISEL_OFFLINE=1`. `lint()` is unchanged and never touches the network.
+
+- 15 new rules, among them praise for the question ("Great question!"), model working notes, announcing openings, staged pauses, stacked hedges, padding, upbeat endings and invisible characters. The ideas come from the pattern lists of brandonwise/humanizer and Aboudjem/humanizer-skill (MIT); the expressions are Chisel's own. Newer chat tool citation markers are caught.
+- Five more signs for the `judge` check, for habits a pattern cannot see.
+- Fixed: the long dash fix never applied. A long dash between words now becomes a comma. Four or more in one text count as strong.
+- New: `marketingStyle({ noLongDashes: true })` and `--no-long-dashes` ban long dashes outright.
+- New: `chisel update`, `--offline`, `fileStorage` from `@extrafemi-ai/chisel/node`, and `applyFixes` on the object from `createChisel`.
+- The false alarm test now uses pinned Wikipedia revisions from before 2022, which anyone can fetch and rerun.
+
 ## 0.1.1 (2026-12-08)
 
 Packaging only. The path to the `chisel` command is written the way npm expects, so publishing no longer warns about it. First release through npm trusted publishing, with provenance.
