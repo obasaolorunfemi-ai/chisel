@@ -1,0 +1,88 @@
+/* A ready made house style for marketing and fintech writing: the phrases and constructions an editorial team usually bans.
+   It exists so that a team moving a hard coded banned list into Chisel starts with the same coverage, not an empty profile.
+   It is a starting point, written as data (see Profile), and a team adds its own phrases with marketingStyle({ banned: [...] }). */
+import type { Profile, ProfileConstruction } from './profile.js';
+
+/** Stock marketing phrases. Matched wherever a word starts with them, so "unleash" also catches "unleashed" and "seamless" catches "seamlessly". */
+export const MARKETING_BANNED: readonly string[] = [
+  "in today's fast-paced world",
+  'navigate the complexities',
+  'unlock the power',
+  'unleash',
+  'game-changer',
+  'game changer',
+  'revolutionise',
+  'revolutionize',
+  'seamless',
+  'robust solution',
+  'at the end of the day',
+  "it's worth noting that",
+  'it is worth noting that',
+  'dive in',
+  'deep dive',
+  'in conclusion',
+  'the world of',
+  'when it comes to',
+  'elevate your',
+  'empower businesses',
+  'cutting-edge',
+  'cutting edge',
+  'state-of-the-art',
+  'state of the art',
+];
+
+/** "X is not Y. It is Z." The first is fine. The shape repeated is the most common sign of generic writing, so the rest are flagged.
+ *  Three shapes, joined into one construction so that the count is across all of them. */
+const ANTITHESIS_SHAPES: RegExp[] = [
+  /\b(?:is|are|was|were|it['’]s|that['’]s|they['’]re|these are|those are)\s+not\s+[^.!?\n]{2,70}[.!?]\s+(?:it|they|that|these|those|the)\b[^.!?\n]{0,70}?\b(?:is|are|['’]s|['’]re)\b/,
+  /\bis\s+the\s+same[.;:]\s+[^.!?\n]{2,60}\s+is\s+not\b/,
+  /\bnot\s+[^.,!?\n]{2,45}\s+[—–]\s+[^.,!?\n]{2,45}\s+(?:is|are)\b/,
+];
+
+/** A percentage taken off an exchange rate ratio is not a depreciation figure, and the phrasing misleads. */
+const FX_SHAPES: RegExp[] = [
+  /depreciat\w*\s+(?:by\s+)?\d{1,3}(?:\.\d+)?\s?%/,
+  /\d{2,3}(?:\.\d+)?\s?%\s+(?:naira\s+)?depreciat/,
+];
+
+/** US spellings, with the British form to use. */
+const BRITISH: [string, string, string][] = [
+  ['fulfill', '\\bfulfill(?:ed|ment|s|ing)?\\b', 'fulfil, fulfilled, fulfilment'],
+  ['prioritize', '\\bprioritiz(?:e|ed|es|ing|ation)\\b', 'prioritise'],
+  ['organize', '\\borganiz(?:e|ed|es|ing|ation)\\b', 'organise'],
+  ['favor', '\\bfavor(?:ed|able|ably|s)?\\b', 'favour'],
+  ['labor', '\\blabor\\b', 'labour'],
+  ['color', '\\bcolor(?:ed|s|ing)?\\b', 'colour'],
+  ['center', '\\bcenter(?:ed|s|ing)?\\b', 'centre'],
+  ['analyze', '\\banaly(?:z|zed|zes|zing)\\b', 'analyse'],
+  ['defense', '\\bdefen(?:se|seless)\\b', 'defence'],
+  ['license', '\\blicen(?:se)\\b', 'licence (the noun)'],
+];
+
+export interface MarketingStyleOptions {
+  /** The name shown in findings. Default "marketing". */
+  name?: string;
+  /** Your own banned phrases. They replace the shipped list when `replace` is true, and are added to it otherwise. */
+  banned?: string[];
+  replace?: boolean;
+  /** How many "X is not Y. It is Z." are allowed. Default 1. */
+  antithesisCap?: number;
+  /** Flag a percentage taken off an exchange rate as a depreciation. Default true. Turn it off for writing that is not about money. */
+  fx?: boolean;
+  /** Flag US spellings. Default true. Turn it off where the house is American. */
+  british?: boolean;
+}
+
+export function marketingStyle(o: MarketingStyleOptions = {}): Profile {
+  const banned = o.replace ? [...(o.banned ?? [])] : [...MARKETING_BANNED, ...(o.banned ?? [])];
+  const constructions: ProfileConstruction[] = [
+    { id: 'antithesis', pattern: ANTITHESIS_SHAPES.map((r) => `(?:${r.source})`).join('|'), max: Number.isFinite(o.antithesisCap) ? (o.antithesisCap as number) : 1,
+      message: '"X is not Y. It is Z." is allowed a set number of times in this style, and this is one more. Say the point once, directly.' },
+  ];
+  if (o.fx !== false) constructions.push({ id: 'fx-phrasing', pattern: FX_SHAPES.map((r) => `(?:${r.source})`).join('|'), max: 0,
+    message: 'A percentage taken off an exchange rate ratio is not a depreciation figure. Check what was measured and say that instead.' });
+  if (o.british !== false) for (const [id, pattern, use] of BRITISH) constructions.push({ id: `us-spelling:${id}`, pattern, max: 0, message: `US spelling. This style is British: use ${use}.` });
+  return { name: o.name ?? 'marketing', bannedStarts: uniq(banned), constructions };
+}
+
+function uniq(xs: string[]): string[] { const seen = new Set<string>(); return xs.filter((x) => { const k = x.trim().toLowerCase(); if (!k || seen.has(k)) return false; seen.add(k); return true; }); }

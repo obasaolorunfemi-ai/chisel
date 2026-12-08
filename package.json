@@ -22,6 +22,7 @@
     "./fix": { "types": "./dist/fix.d.ts", "import": "./dist/fix.js" },
     "./pack": { "types": "./dist/pack.d.ts", "import": "./dist/pack.js" },
     "./profile": { "types": "./dist/profile.d.ts", "import": "./dist/profile.js" },
+    "./styles": { "types": "./dist/styles.d.ts", "import": "./dist/styles.js" },
     "./package.json": "./package.json"
   },
   "files": ["dist", "packs", "bin", "README.md", "CHANGELOG.md", "SECURITY.md", "LICENSE"],

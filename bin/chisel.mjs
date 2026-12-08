@@ -15,7 +15,7 @@ const HELP = `chisel ${pkg.version}: a plain writing linter for AI assisted text
   chisel pack
 
   --format     markdown (default) allows Markdown marks; plain flags them
-  --profile    a JSON house style: {"name":"...","banned":["..."],"constructions":[{"id":"...","pattern":"...","max":1}]}
+  --profile    "marketing" (the built in marketing and fintech style), or a JSON house style: {"name":"...","banned":["..."],"constructions":[{"id":"...","pattern":"...","max":1}]}
   --as-of      skip signs that did not exist yet at that month, to lint old text
   --include    also apply rules with these statuses (retired, candidate)
   --fix        write the mechanical fixes back to the file (tracking tags, leftover markers, showy verbs). Nothing else is changed.
@@ -46,7 +46,8 @@ if (!files.length) die('give at least one file.');
 
 const read = (f) => { try { return readFileSync(f, 'utf8'); } catch (e) { return die(`cannot read ${f}: ${e.code ?? e.message}`); } };
 let profile;
-if (v.profile) { try { profile = JSON.parse(read(v.profile)); } catch (e) { die(`the profile is not valid JSON: ${e.message}`); } }
+if (v.profile === 'marketing') { const { marketingStyle } = await import('../dist/styles.js'); profile = marketingStyle(); }
+else if (v.profile) { try { profile = JSON.parse(read(v.profile)); } catch (e) { die(`the profile is not valid JSON: ${e.message}`); } }
 const opts = { format: v.format === 'plain' ? 'plain' : 'markdown', profile, asOf: v['as-of'], include: v.include ? ['rising', 'active', 'fading', ...v.include.split(',')] : undefined };
 
 let bad = false;

@@ -8,7 +8,8 @@ export { lint, countWords, DEFAULT_INCLUDE, type LintOptions } from './rules.js'
 export { judge, judgePrompt, locate, JUDGE_SIGNS, type Model, type JudgeResult, type JudgeFlag, type JudgeRequest } from './judge.js';
 export { applyFixes, rewrite, factsPreserved, factsOf, type RewriteResult, type AppliedFix, type Preservation } from './fix.js';
 export { verifyPack, validatePack, hashPack, canonical, packInfo, refreshPack, loadStored, type PackStorage, type RefreshResult } from './pack.js';
-export { profileFindings, type Profile, type ProfileConstruction } from './profile.js';
+export { profileFindings, mergeProfiles, type Profile, type ProfileConstruction } from './profile.js';
+export { marketingStyle, MARKETING_BANNED, type MarketingStyleOptions } from './styles.js';
 export { DEFAULT_PACK };
 
 export interface ChiselOptions extends VerifyOptions {

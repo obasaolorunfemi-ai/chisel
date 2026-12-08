@@ -55,6 +55,21 @@ chisel.lint(text);   // always uses the newest verified pack it has
 
 See [docs/updates.md](docs/updates.md) for how a pack is built and what is still to come.
 
+## House styles
+
+A profile is your house style as data: banned phrases, and constructions allowed a fixed number of times. `banned` matches whole phrases. `bannedStarts` matches wherever a word starts with the phrase, so "unleash" also catches "unleashed", which is how most hard coded banned lists already behave.
+
+```js
+import { lint, marketingStyle } from '@extrafemi-ai/chisel';
+
+// The built in marketing and fintech style: 24 stock phrases, "X is not Y. It is Z." allowed once,
+// a percentage taken off an exchange rate called a depreciation, and US spellings.
+const profile = marketingStyle({ banned: ['synergy'], antithesisCap: 1, fx: false, british: true });
+lint(draft, { profile });
+```
+
+`marketingStyle` exists so a team moving a hard coded banned list into Chisel starts with the same coverage and not an empty profile. Before it shipped, a parity run over 966 sentences found no difference from the hard coded checks it replaces, apart from a phrase buried inside a longer word, which Chisel does not flag. `mergeProfiles` joins styles. On the command line, `--profile marketing` uses the built in style.
+
 ## Where the signs come from
 
 The first source is the English Wikipedia field guide *Signs of AI writing* (text under CC BY-SA 4.0). The rules here are our own paraphrase and patterns, each tagged with the section it follows. That guide is descriptive: it lists observations, not rules, and it says its own word lists decay. Chisel keeps that caveat in every report.
