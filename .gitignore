@@ -4,3 +4,5 @@ dist
 *.log
 site/public
 .wrangler
+.taste-skill
+site/.taste-skill

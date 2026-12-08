@@ -11,9 +11,10 @@
 <meta property="og:description" content="See the words that make a draft read like a machine wrote it. Open source, and your text stays in your browser.">
 <meta property="og:url" content="https://chisel.extrafemi.com/">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1537c4">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/headline.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/app.js"></script>
 </head>
@@ -21,12 +22,11 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="/">Chisel</a>
-  <button class="burger" type="button" aria-expanded="false" aria-controls="nav">
-    <span aria-hidden="true"></span><span class="sr">Menu</span>
-  </button>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span><span class="sr">Menu</span></button>
   <nav id="nav" aria-label="Main">
     <a href="#try">Try it</a>
-    <a href="#finds">What it finds</a>
+    <a href="#catches">What it catches</a>
+    <a href="#strengths">Strengths</a>
     <a href="#limits">Limits</a>
     <a href="#use">Use it</a>
     <a href="https://research.extrafemi.com/read/chisel">Paper</a>
@@ -35,97 +35,139 @@
 </header>
 
 <main id="main">
-  <section class="hero" id="try" aria-labelledby="h-try">
-    <h1 id="h-try">See what makes a draft read like a machine wrote it.</h1>
-    <p class="lede">Chisel marks the exact words, says why each one stands out, and leaves the decision to you. Paste your own text below. It stays in your browser.</p>
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="hero-copy">
+      <h1 id="h-hero">Find the words to cut.</h1>
+      <div>
+        <p class="lead">Chisel marks what makes a draft read like a machine wrote it, and says why. Your text stays in your browser.</p>
+        <button type="button" class="btn" id="own">Check my own draft</button>
+      </div>
+    </div>
 
-    <div class="bench">
+    <div class="stage" id="try" data-ui>
       <div class="pane">
         <label for="draft">Your draft</label>
-        <textarea id="draft" spellcheck="false" rows="14">{{SAMPLE}}</textarea>
+        <textarea id="draft" spellcheck="false" rows="13">{{SAMPLE}}</textarea>
         <div class="controls">
           <button type="button" id="fix" class="btn">Apply the safe fixes</button>
-          <button type="button" id="restore" class="btn ghost" hidden>Restore my text</button>
-          <button type="button" id="clear" class="btn ghost">Clear</button>
-          <label class="check"><input type="checkbox" id="house"> Add the marketing house style</label>
+          <button type="button" id="restore" class="btn quiet" hidden>Restore my text</button>
+          <button type="button" id="clear" class="btn quiet">Clear</button>
         </div>
       </div>
-      <div class="pane">
+      <div class="pane marked-pane">
         <h2 class="pane-title">Marked</h2>
         <p id="summary" class="summary" role="status"></p>
         <div id="marked" class="marked" tabindex="0" aria-label="Your draft with signs marked"></div>
       </div>
-    </div>
-
-    <noscript><p class="summary">The check runs in your browser, so it needs JavaScript. The command line tool further down does the same job.</p></noscript>
-    <ol id="notes" class="notes" aria-label="What was found"></ol>
-  </section>
-
-  <section class="band" aria-labelledby="h-levels">
-    <h2 id="h-levels">Three strengths of mark</h2>
-    <div class="levels">
-      <div><h3><mark class="m-unambiguous">Unambiguous</mark></h3><p>Words meant for the person who asked, such as “I hope this helps”, and the tracking tags chat tools add to links. Cut them.</p></div>
-      <div><h3><mark class="m-strong">Strong</mark></h3><p>Blanks nobody filled in, stock phrases that claim importance, opinions given to unnamed experts. Rewrite them with the specific fact.</p></div>
-      <div><h3><mark class="m-weak">Weak</mark></h3><p>Habits people share with models. One “not just this, but that” is fine. A cluster of them is worth a second read.</p></div>
+      <noscript><p class="pane">The check runs in your browser, so it needs JavaScript. The command line tool further down does the same job.</p></noscript>
+      <ol id="notes" class="notes" aria-label="Why each part is marked"></ol>
     </div>
   </section>
 
-  <section class="band" id="finds" aria-labelledby="h-finds">
-    <h2 id="h-finds">What it looks for</h2>
-    <p>{{RULE_COUNT}} rules, each with a date and a source, drawn from the public Wikipedia guide to the signs of AI writing. Words go out of fashion as models change, so each rule says whether it is rising or fading. Rule pack {{PACK_VERSION}}.</p>
-    <div class="groups">
-{{GROUPS}}
+  <section class="cut" aria-labelledby="h-cut" data-state="before">
+    <div class="cut-copy reveal">
+      <h2 id="h-cut">Only safe cuts</h2>
+      <p>Chisel changes just what is mechanical, such as a showy verb or a tracking tag. Everything else stays yours to rewrite.</p>
     </div>
-  </section>
-
-  <section class="band limits" id="limits" aria-labelledby="h-limits">
-    <h2 id="h-limits">What it will not do</h2>
-    <p class="statement">Chisel is not a way to beat detectors.</p>
-    <div class="levels">
-      <div><h3>No score</h3><p>It never says what share of a text is human. A sign is a reason to look at the wording, not a finding about who wrote it.</p></div>
-      <div><h3>Good writing is left alone</h3><p>Correct grammar, formal words and a calm tone are not signs. Flagging them punishes careful writers.</p></div>
-      <div><h3>No fact checking</h3><p>It does not check that a claim or a citation is true. <a href="https://assay.extrafemi.com">Assay</a> does that. Run Chisel first, then Assay on the final wording.</p></div>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="h-trust">
-    <h2 id="h-trust">How far to trust it</h2>
-    <div class="split">
-      <p>Before a rule may count as strong, it runs over writing by people. On 32 such texts with 59,801 words, no strong or unambiguous sign appeared, after five rules that fired too often were moved down to weak.</p>
-      <p>That test is narrow, because every text was developer documentation. We have not measured how many signs Chisel misses. A clean result does not mean a person wrote the text.</p>
-    </div>
-  </section>
-
-  <section class="band" id="use" aria-labelledby="h-use">
-    <h2 id="h-use">Use it in your own tools</h2>
-    <div class="split">
-      <div>
-        <p>Install the library. It has no other dependencies and works offline.</p>
-        <pre><code>npm install @extrafemi-ai/chisel</code></pre>
-        <p>Or check a file from the command line.</p>
-        <pre><code>npx @extrafemi-ai/chisel lint draft.md</code></pre>
+    <div class="cut-control" data-ui>
+      <p class="poster" aria-live="polite">The app <b id="verb">boasts</b> a fast checkout.</p>
+      <div class="segmented" role="group" aria-label="Show the sentence before or after the fix">
+        <button type="button" data-set="before" aria-pressed="true">Before</button>
+        <button type="button" data-set="after" aria-pressed="false">After</button>
       </div>
-      <div>
-        <p>In code, you get each sign with its line, its words and its strength.</p>
-<pre><code>import { lint } from '@extrafemi-ai/chisel';
+    </div>
+  </section>
 
-const report = lint(draft);
-for (const f of report.findings) {
+  <section class="catches" id="catches" aria-labelledby="h-catches">
+    <div class="intro reveal">
+      <h2 id="h-catches">What it catches</h2>
+      <p>Switch any line off and the marks in your draft above change with it.</p>
+    </div>
+    <ul class="switches">
+{{BANDS}}
+    </ul>
+    <details class="all">
+      <summary>See all {{RULE_COUNT}} rules in pack {{PACK_VERSION}}</summary>
+      <p>Each rule is dated and tied to the public Wikipedia guide to the signs of AI writing. Words go out of fashion as models change, so each one says whether it is rising or fading.</p>
+      <div class="rules">
+{{GROUPS}}
+      </div>
+    </details>
+  </section>
+
+  <section class="strengths" id="strengths" aria-labelledby="h-strengths">
+    <div class="intro reveal">
+      <h2 id="h-strengths">Three strengths</h2>
+      <p>Not every mark deserves the same reaction. The darker the panel, the surer the sign.</p>
+    </div>
+    <div class="accordion reveal">
+      <article class="panel p1 open">
+        <h3><button type="button" aria-expanded="true">Unambiguous</button></h3>
+        <div class="body"><p>Words meant for the person who asked, a model refusing, the tracking tag a chat tool adds to a link. Cut them.</p><p class="example">“I hope this helps!”</p></div>
+      </article>
+      <article class="panel p2">
+        <h3><button type="button" aria-expanded="false">Strong</button></h3>
+        <div class="body"><p>A blank nobody filled in, a stock phrase that claims importance, an opinion given to unnamed experts. Rewrite with the specific fact.</p><p class="example">“serves as a testament to”</p></div>
+      </article>
+      <article class="panel p3">
+        <h3><button type="button" aria-expanded="false">Weak</button></h3>
+        <div class="body"><p>Habits people share with models. One is fine. A cluster of them is worth a second read.</p><p class="example">“not just a wallet, but a partner”</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="limits" id="limits" aria-labelledby="h-limits">
+    <h2 id="h-limits" class="statement reveal">Chisel is not a way to beat detectors.</h2>
+    <div class="tiles">
+      <div class="tile reveal"><h3>No score</h3><p>It never says what share of a text is human. A sign is a reason to look, not proof of who wrote it.</p></div>
+      <div class="tile reveal"><h3>Good writing stays</h3><p>Correct grammar, formal words and a calm tone are not signs. Flagging them punishes careful writers.</p></div>
+      <div class="tile reveal"><h3>No fact checking</h3><p>It does not check that a claim or citation is true. <a href="https://assay.extrafemi.com">Assay</a> does that.</p></div>
+      <div class="tile reveal wide"><h3>Tested narrowly</h3><p>On 32 human texts with 59,801 words, no strong or unambiguous sign appeared, after five rules that fired too often were moved to weak. All 32 were developer documentation.</p></div>
+      <div class="tile reveal"><h3>Misses unmeasured</h3><p>We do not yet know how many signs it misses. A clean result does not mean a person wrote it.</p></div>
+    </div>
+  </section>
+
+  <section class="use" id="use" aria-labelledby="h-use">
+    <div class="use-copy reveal">
+      <h2 id="h-use">Run it yourself.</h2>
+      <p>Free and open source. It has no other dependencies and works offline.</p>
+    </div>
+    <div class="first-step reveal" data-ui>
+      <div class="segmented" role="group" aria-label="How you want to use it">
+        <button type="button" data-tab="lib" aria-pressed="true">In code</button>
+        <button type="button" data-tab="cli" aria-pressed="false">Command line</button>
+      </div>
+      <div data-panel="lib">
+<pre><code id="c-lib">npm install @extrafemi-ai/chisel
+
+import { lint } from '@extrafemi-ai/chisel';
+for (const f of lint(draft).findings) {
   console.log(f.line, f.severity, f.text);
 }</code></pre>
       </div>
+      <div data-panel="cli" hidden>
+<pre><code id="c-cli">npx @extrafemi-ai/chisel lint draft.md</code></pre>
+      </div>
+      <button type="button" class="btn dark" id="copy">Copy</button>
+      <p class="copied" role="status"></p>
     </div>
   </section>
 </main>
 
 <footer>
-  <p><strong>Chisel</strong> is open source under the MIT licence, from <a href="https://labs.extrafemi.com">Extrafemi Labs</a>.</p>
-  <nav aria-label="Footer">
-    <a href="https://research.extrafemi.com/read/chisel">Technical paper</a>
-    <a href="https://github.com/obasaolorunfemi-ai/chisel">Source code</a>
-    <a href="https://www.npmjs.com/package/@extrafemi-ai/chisel">npm package</a>
-    <a href="https://github.com/obasaolorunfemi-ai/chisel/security">Report a security problem</a>
-  </nav>
+  <svg class="blocks" viewBox="0 0 612 160" role="img" aria-label="Chisel" preserveAspectRatio="xMidYMax meet">
+    <g class="b"><path d="M0 28 28 0H98V160H0Z"/><path d="M102 40 122 20H200V160H102Z"/><path d="M204 60 224 40H262V160H204Z"/><path d="M266 12 290 0H364V160H266Z" transform="translate(0 0)"/><path d="M368 34 390 12H466V160H368Z"/><path d="M470 52 492 30H612V160H470Z"/></g>
+    <g class="l"><text x="49" y="140">C</text><text x="151" y="140">h</text><text x="233" y="140">i</text><text x="315" y="140">s</text><text x="417" y="140">e</text><text x="541" y="140">l</text></g>
+  </svg>
+  <div class="foot-row">
+    <p>Open source under the MIT licence, from <a href="https://labs.extrafemi.com">Extrafemi Labs</a>.</p>
+    <nav aria-label="Footer">
+      <a href="https://research.extrafemi.com/read/chisel">Technical paper</a>
+      <a href="https://github.com/obasaolorunfemi-ai/chisel">Source code</a>
+      <a href="https://www.npmjs.com/package/@extrafemi-ai/chisel">npm package</a>
+      <a href="https://github.com/obasaolorunfemi-ai/chisel/security">Report a security problem</a>
+    </nav>
+  </div>
 </footer>
 </body>
 </html>

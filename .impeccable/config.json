@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/src/index.html"
+        ],
+        "createdAt": "2026-12-08T20:07:47.989Z",
+        "reason": "agent: false positive, section.band measured on the live page with 16px side padding at 375px wide and 57.6px at 1440px; padding comes from var(--pad) clamp()"
+      }
+    ]
+  }
+}

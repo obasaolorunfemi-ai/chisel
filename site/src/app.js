@@ -4,6 +4,7 @@ import { lint, applyFixes, marketingStyle } from '/lib/index.js';
 const $ = (id) => document.getElementById(id);
 const draft = $('draft'), marked = $('marked'), notes = $('notes'), summary = $('summary');
 const fix = $('fix'), restore = $('restore'), clear = $('clear'), house = $('house');
+const switches = [...document.querySelectorAll('.switches input')];
 const RANK = { unambiguous: 3, strong: 2, weak: 1 };
 const LABEL = { unambiguous: 'Unambiguous', strong: 'Strong', weak: 'Weak' };
 // Page text carries no hyphens or long dashes.
@@ -18,7 +19,19 @@ const el = (tag, props = {}, ...kids) => {
   return node;
 };
 
-const check = () => lint(draft.value, { format: 'plain', ...(house.checked ? { profile: marketingStyle() } : {}) });
+// A finding shows when the switch that covers its group is on.
+function check() {
+  const full = lint(draft.value, { format: 'plain', ...(house.checked ? { profile: marketingStyle() } : {}) });
+  const on = new Set(switches.filter((s) => s.checked && s.dataset.groups).flatMap((s) => s.dataset.groups.split('|')));
+  const findings = full.findings.filter((f) => (f.origin === 'profile' ? house.checked : on.has(f.group)));
+  const count = (level) => findings.filter((f) => f.severity === level).length;
+  for (const s of switches) {
+    const n = full.findings.filter((f) => (s.dataset.groups ? f.origin !== 'profile' && s.dataset.groups.split('|').includes(f.group) : f.origin === 'profile')).length;
+    const found = s.closest('li').querySelector('.found');
+    if (found) found.textContent = !s.checked ? 'Switched off.' : `${n} in your draft now.`;
+  }
+  return { ...full, findings, counts: { unambiguous: count('unambiguous'), strong: count('strong'), weak: count('weak') } };
+}
 
 // Overlapping findings share one mark, which takes the strongest of them.
 function spans(findings) {
@@ -87,7 +100,7 @@ draft.addEventListener('input', () => {
   clearTimeout(timer);
   timer = setTimeout(render, 200);
 });
-house.addEventListener('change', render);
+switches.forEach((s) => s.addEventListener('change', render));
 fix.addEventListener('click', () => {
   const result = applyFixes(draft.value, check());
   if (!result.applied.length) return;
@@ -110,6 +123,55 @@ clear.addEventListener('click', () => {
   render();
   draft.focus();
 });
+
+// Check my own draft: empty the box and put the cursor in it. Restore brings the sample back.
+$('own').addEventListener('click', () => {
+  clear.click();
+  $('try').scrollIntoView({ block: 'start' });
+  draft.focus({ preventScroll: true });
+});
+
+// The big before and after: the real fix from the library, not a written example.
+const cut = document.querySelector('.cut'), verb = $('verb');
+const sentence = 'The app boasts a fast checkout.';
+const fixed = applyFixes(sentence, lint(sentence, { format: 'plain' })).text;
+cut.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => {
+  const after = b.dataset.set === 'after';
+  cut.dataset.state = b.dataset.set;
+  verb.textContent = (after ? fixed : sentence).split(' ')[2];
+  cut.querySelectorAll('[data-set]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+}));
+
+const panels = [...document.querySelectorAll('.panel')];
+panels.forEach((p) => p.querySelector('button').addEventListener('click', () => panels.forEach((o) => {
+  o.classList.toggle('open', o === p);
+  o.querySelector('button').setAttribute('aria-expanded', String(o === p));
+})));
+
+const tabs = [...document.querySelectorAll('[data-tab]')];
+tabs.forEach((t) => t.addEventListener('click', () => {
+  tabs.forEach((o) => o.setAttribute('aria-pressed', String(o === t)));
+  document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== t.dataset.tab; });
+}));
+$('copy').addEventListener('click', async () => {
+  const code = $(tabs.find((t) => t.getAttribute('aria-pressed') === 'true').dataset.tab === 'lib' ? 'c-lib' : 'c-cli');
+  const said = document.querySelector('.copied');
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    said.textContent = 'Copied.';
+  } catch {
+    getSelection().selectAllChildren(code);
+    said.textContent = 'Selected. Copy it with your keyboard.';
+  }
+});
+
+if ('IntersectionObserver' in window) {
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.documentElement.classList.add('js');
+  document.querySelectorAll('.reveal').forEach((n) => seen.observe(n));
+}
 
 const burger = document.querySelector('.burger'), nav = $('nav');
 const menu = (open) => { burger.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open); };

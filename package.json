@@ -38,8 +38,8 @@
     "prepublishOnly": "npm run typecheck && npm test && npm run smoke"
   },
   "devDependencies": {
-    "@fontsource-variable/bricolage-grotesque": "5.3.1",
-    "@fontsource-variable/literata": "5.3.1",
+    "@fontsource-variable/stack-sans-headline": "5.3.1",
+    "@fontsource-variable/stack-sans-text": "5.3.1",
     "@types/node": "^22.10.0",
     "typescript": "^5.6.0",
     "vitest": "^4.1.12"
