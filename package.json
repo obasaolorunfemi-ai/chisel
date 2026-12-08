@@ -41,7 +41,7 @@
     "@fontsource-variable/stack-sans-headline": "5.3.1",
     "@fontsource-variable/stack-sans-text": "5.3.1",
     "@types/node": "^22.10.0",
-    "typescript": "^5.6.0",
+    "typescript": "^7.0.2",
     "vitest": "^4.1.12"
   },
   "keywords": ["ai", "writing", "linter", "llm", "plain-language", "prose", "style", "editing", "text-quality"],
