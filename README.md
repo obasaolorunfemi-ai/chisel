@@ -2,7 +2,7 @@
 
 A plain writing linter for AI assisted text. It finds the signs of machine written prose, says where, and says what it compared the text against.
 
-The technical report is at https://research.extrafemi.com/read/chisel.
+Try it in your browser at https://chisel.extrafemi.com. The technical report is at https://research.extrafemi.com/read/chisel.
 
 Chisel is **a few separate checks, not one**, in the way Assay is. Each has its own entry point and you use only the ones you need.
 

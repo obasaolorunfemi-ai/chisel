@@ -7,7 +7,7 @@
     "type": "git",
     "url": "git+https://github.com/obasaolorunfemi-ai/chisel.git"
   },
-  "homepage": "https://github.com/obasaolorunfemi-ai/chisel",
+  "homepage": "https://chisel.extrafemi.com",
   "bugs": {
     "url": "https://github.com/obasaolorunfemi-ai/chisel/issues"
   },
@@ -29,6 +29,7 @@
   "sideEffects": false,
   "engines": { "node": ">=20" },
   "scripts": {
+    "site": "npm run build && node site/build.mjs",
     "pack:embed": "node scripts/embed-pack.mjs",
     "build": "npm run pack:embed && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
@@ -37,6 +38,8 @@
     "prepublishOnly": "npm run typecheck && npm test && npm run smoke"
   },
   "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.1",
+    "@fontsource-variable/literata": "5.3.1",
     "@types/node": "^22.10.0",
     "typescript": "^5.6.0",
     "vitest": "^4.1.12"
