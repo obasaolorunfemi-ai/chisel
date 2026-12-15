@@ -4,8 +4,8 @@ import type { Rulepack } from './types.js';
 export const DEFAULT_PACK: Rulepack = {
   "schema": 1,
   "name": "chisel-default",
-  "version": "2026.12.08",
-  "generatedAt": "2026-12-08T21:15:28.292Z",
+  "version": "2026.12.15",
+  "generatedAt": "2026-12-15T02:07:56.887Z",
   "sources": [
     {
       "name": "Wikipedia: Signs of AI writing",
@@ -22,8 +22,8 @@ export const DEFAULT_PACK: Rulepack = {
     },
     {
       "name": "Wikipedia: Signs of AI writing, watched weekly",
-      "revision": 1388199657,
-      "retrieved": "2026-12-08"
+      "revision": 1389877657,
+      "retrieved": "2026-12-15"
     }
   ],
   "models": [
@@ -1368,5 +1368,5 @@ export const DEFAULT_PACK: Rulepack = {
     "Do not fix only the signs. Many point to problems (invented citations, empty claims) that remain after the wording is changed.",
     "Word lists decay within months as models change. Check generatedAt before you rely on this pack."
   ],
-  "hash": "sha256:5be0cf8a7a8b41e3fb2cb43b35870f884d4d778951fe18439093a99d73660413"
+  "hash": "sha256:98dd0c040a22857aa6d498b907a24228a2f807cd0b1c4f6bdfc6d300f1ab3fde"
 } as unknown as Rulepack;
