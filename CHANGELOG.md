@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026-12-19)
 
 **Kinds of English.** Words that models overuse are often ordinary in the formal English of Nigeria, Ghana, Kenya, India and elsewhere ("delve" is the best known case). `lint(text, { variety: 'nigerian' })` and `--variety nigerian` keep those words as weak marks that never count towards a strong one, and `judge(text, { variety })` tells the model check the writer's English. A pack lists its measured varieties under a new optional `varieties` field, which 0.2.0 ignores. A variety the pack has not measured adds a note and changes nothing.
 
