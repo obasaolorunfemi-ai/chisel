@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+**Kinds of English.** Words that models overuse are often ordinary in the formal English of Nigeria, Ghana, Kenya, India and elsewhere ("delve" is the best known case). `lint(text, { variety: 'nigerian' })` and `--variety nigerian` keep those words as weak marks that never count towards a strong one, and `judge(text, { variety })` tells the model check the writer's English. A pack lists its measured varieties under a new optional `varieties` field, which 0.2.0 ignores. A variety the pack has not measured adds a note and changes nothing.
+
+- Fairer messages: with no variety given, a strong vocabulary mark names the kinds of English where some of its words are ordinary.
+- New: `americanReaders()` and `--profile american`, an opt in house style for American readers ("kindly revert", "do the needful", "delve" and others). Its marks are weak and say they are a choice of audience, not a sign of AI.
+- A profile construction may now carry its own `severity` and `sign`.
+- The false alarm test runs per kind of English: `scripts/regional-baseline.mjs` pins news articles from before 2022, and `scripts/varieties.mjs` fails when any rule passes the limit for any of them. Results are in `docs/varieties.md`.
+
 ## 0.2.0 (2026-12-08)
 
 **Chisel now updates itself.** The `chisel` command and `createChisel()` fetch the current rules from `https://chisel.extrafemi.com/pack.json`, at most once a day. A weekly job adds phrases newly listed by the Wikipedia field guide, as weak marks only, within the limits in `docs/updates.md`.

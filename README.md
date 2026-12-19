@@ -79,6 +79,28 @@ To ban long dashes outright, use `marketingStyle({ noLongDashes: true })`, or `-
 
 `marketingStyle` exists so a team moving a hard coded banned list into Chisel starts with the same coverage and not an empty profile. Before it shipped, a parity run over 966 sentences found no difference from the hard coded checks it replaces, apart from a phrase buried inside a longer word, which Chisel does not flag. `mergeProfiles` joins styles. On the command line, `--profile marketing` uses the built in style.
 
+### Writing for American readers
+
+`americanReaders()` (`--profile american`) marks wording that is correct English but that many American readers find unusual: "kindly revert", "do the needful", "prepone", "discuss about", "as at" a date, and "delve", which since 2024 many of them take as a sign of AI writing. Every mark is weak and says it is a choice of audience, not a sign of AI. Pass `except: ['delve']` to leave out any item.
+
+## Kinds of English
+
+Words that models overuse are often ordinary in the formal English taught in Nigeria, Ghana, Kenya, India and elsewhere. "Delve" is the best known case. Tell Chisel which English the writer uses, and the words the pack has measured as ordinary there stay marked as weak signs but never count towards a strong mark:
+
+```js
+lint(draft, { variety: 'nigerian' });
+judge(draft, { variety: 'nigerian' }); // the model check is told the writer's English too
+```
+
+```
+chisel lint draft.md --variety nigerian
+chisel pack            # lists the kinds of English the pack has measured
+```
+
+A kind of English the pack has not measured gives a note and changes nothing. With no variety given, a strong vocabulary mark names the kinds of English where some of those words are ordinary, so the reader can check again.
+
+The lists come from measurement, not from a guess about who writes how: news from before 2022, captured by the Internet Archive, run through every rule (`scripts/regional-baseline.mjs`, `scripts/varieties.mjs`). [docs/varieties.md](docs/varieties.md) has the numbers.
+
 ## Where the signs come from
 
 The first source is the English Wikipedia field guide *Signs of AI writing* (text under CC BY-SA 4.0). Further habits follow ideas in the pattern lists of [brandonwise/humanizer](https://github.com/brandonwise/humanizer) and [Aboudjem/humanizer-skill](https://github.com/Aboudjem/humanizer-skill) (both MIT). The rules here are our own paraphrase and patterns, each tagged with where it came from. We did not take those projects' scores, or anything meant for getting past detectors. That guide is descriptive: it lists observations, not rules, and it says its own word lists decay. Chisel keeps that caveat in every report.

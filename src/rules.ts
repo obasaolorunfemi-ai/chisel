@@ -24,6 +24,9 @@ export interface LintOptions {
   /** Days after `generatedAt` that the pack counts as stale. Default 45. */
   staleAfterDays?: number;
   now?: Date;
+  /** The kind of English the text is written in, such as `nigerian`, from the pack's `varieties`. Words that are ordinary in it
+   *  are still shown as weak, but never count towards a strong mark. Several may be given, for a writer who uses more than one. */
+  variety?: string | string[];
 }
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -104,6 +107,16 @@ export function lint(text: string, opts: LintOptions = {}): Report {
   // `escalate.at` means that many hits in a short text, and that many per 1000 words in a long one.
   const thousands = Math.max(1, words / 1000);
 
+  // The kind of English the writer uses. What is ordinary in it is not counted against them.
+  const asked = [opts.variety ?? []].flat().map((v) => String(v).trim().toLowerCase()).filter(Boolean);
+  const known = asked.filter((v) => pack.varieties?.[v]);
+  for (const v of asked) if (!known.includes(v)) warnings.push(`This rulepack has no measurements for the variety "${v}", so the text was read without one. Known: ${Object.keys(pack.varieties ?? {}).join(', ') || 'none'}.`);
+  const chosen = known.map((v) => pack.varieties![v]!);
+  const ordinary = new Map<string, string>();
+  for (const v of chosen) for (const w of v.words) if (!ordinary.has(w.toLowerCase())) ordinary.set(w.toLowerCase(), v.name);
+  const noEscalate = new Set(chosen.flatMap((v) => v.noEscalate ?? []));
+  const norm = (t: string) => t.toLowerCase().replace(/\s+/g, ' ');
+
   const findings: Finding[] = [];
   for (const rule of pack.rules) {
     if (!include.has(rule.status)) continue;
@@ -112,7 +125,7 @@ export function lint(text: string, opts: LintOptions = {}): Report {
     const spans = hitsOf(rule, scan);
     if (!spans.length) continue;
     let severity: Severity = rule.severity;
-    if (rule.escalate && spans.length >= rule.escalate.at * thousands && RANK[rule.escalate.to] > RANK[severity]) severity = rule.escalate.to;
+    if (rule.escalate && !noEscalate.has(rule.id) && spans.length >= rule.escalate.at * thousands && RANK[rule.escalate.to] > RANK[severity]) severity = rule.escalate.to;
     for (const s of spans) {
       const where = at(s.start);
       findings.push({
@@ -124,13 +137,23 @@ export function lint(text: string, opts: LintOptions = {}): Report {
   }
 
   // AI vocabulary only means something in numbers: a few distinct words close together. Below that the hits stay weak.
-  const vocab = findings.filter((f) => f.group === 'AI vocabulary');
-  const distinctWords = new Set(vocab.map((f) => f.text.toLowerCase().replace(/\s+/g, ' ')));
+  // A word that is ordinary in the writer's kind of English is shown, says so, and is left out of the count.
+  const allVocab = findings.filter((f) => f.group === 'AI vocabulary');
+  for (const f of allVocab) {
+    const where = ordinary.get(norm(f.text));
+    if (where) { f.severity = 'weak'; f.message = `${f.message} It is an ordinary word in ${where}, so it does not count towards a strong mark here.`; }
+  }
+  const vocab = allVocab.filter((f) => !ordinary.has(norm(f.text)));
+  const distinctWords = new Set(vocab.map((f) => norm(f.text)));
   const perThousand = words ? Math.round((vocab.length / words) * 10000) / 10 : 0;
   if (distinctWords.size >= 3 && perThousand >= 6) {
+    // Without a variety, say when some of the words are ordinary in a kind of English the pack has measured.
+    const elsewhere = new Set<string>();
+    if (!chosen.length) for (const v of Object.values(pack.varieties ?? {})) if (v.words.some((w) => distinctWords.has(w.toLowerCase()))) elsewhere.add(v.name);
+    const also = elsewhere.size ? ` Some of these words are ordinary in ${[...elsewhere].join(', ')}. If the writer's English is one of those, check again with that variety and they will not count.` : '';
     for (const f of vocab) if (RANK[f.severity] < RANK.strong) {
       f.severity = 'strong';
-      f.message = `${f.message} This text uses ${distinctWords.size} different words from this list (${perThousand} per 1000 words), which is the sign.`;
+      f.message = `${f.message} This text uses ${distinctWords.size} different words from this list (${perThousand} per 1000 words), which is the sign.${also}`;
     }
   }
 
@@ -147,8 +170,11 @@ export function lint(text: string, opts: LintOptions = {}): Report {
   const summary = findings.length
     ? `${findings.length} ${findings.length === 1 ? 'sign' : 'signs'} found (${parts}). A sign is a reason to look at the wording, not a finding about who wrote it.`
     : 'No signs found in the rules checked. That does not mean a person wrote it.';
+  const read = chosen.length ? `, read as ${chosen.map((v) => v.name).join(' and ')}` : '';
   return {
-    ok, summary, comparedWith: `the signs in ${pack.name} ${pack.version} (built ${pack.generatedAt.slice(0, 10)})`,
-    findings, counts, vocabulary: { distinct: distinctWords.size, hits: vocab.length, perThousand }, words, pack: info, warnings,
+    ok, summary, comparedWith: `the signs in ${pack.name} ${pack.version} (built ${pack.generatedAt.slice(0, 10)})${read}`,
+    findings, counts, vocabulary: { distinct: distinctWords.size, hits: vocab.length, perThousand }, words,
+    ...(chosen.length ? { variety: { id: known.join('+'), name: chosen.map((v) => v.name).join(' and ') } } : {}),
+    pack: info, warnings,
   };
 }

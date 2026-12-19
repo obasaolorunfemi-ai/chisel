@@ -8,3 +8,8 @@ site/public
 site/.taste-skill
 .impeccable
 .baseline/
+
+# Cairn store: personal keys, kept out of this public repository
+cairn.json
+cairn.members.json
+cairn.secrets.age

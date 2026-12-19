@@ -44,10 +44,25 @@ export interface Rulepack {
   rules: Rule[];
   ineffective: string[];
   caveats: string[];
+  /** Kinds of English whose ordinary words overlap with what models overuse. Pass `variety` to `lint` and those words stop counting
+   *  towards a strong mark. Optional: a pack without it still works, and older versions of Chisel ignore it. */
+  varieties?: Record<string, Variety>;
   /** `sha256:` plus the hex digest of the canonical JSON of the pack without this field. */
   hash?: string;
   /** Optional detached signature over `hash`, checked by a `verify` hook you supply. */
   signature?: string;
+}
+
+/** A kind of English, and what is ordinary in it that a rule would otherwise count against the writer. */
+export interface Variety {
+  /** In plain words, for messages: "Nigerian English". */
+  name: string;
+  /** Words from the AI vocabulary lists that are ordinary in this kind of English. They stay marked as weak and never count towards a strong mark. */
+  words: string[];
+  /** Rules that are never raised to strong for this kind of English, whatever the count. */
+  noEscalate?: string[];
+  /** How the list was found: the measurement, and any published account. */
+  evidence: string;
 }
 
 export interface Finding {
@@ -82,6 +97,8 @@ export interface Report {
   /** Distinct AI vocabulary words per 1000 words, and the number of those words. */
   vocabulary: { distinct: number; hits: number; perThousand: number };
   words: number;
+  /** The kind of English the text was read as, when one was given. */
+  variety?: { id: string; name: string };
   pack: PackInfo;
   warnings: string[];
 }

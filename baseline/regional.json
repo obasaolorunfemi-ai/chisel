@@ -1,0 +1,5106 @@
+{
+ "note": "News articles from before 2022, by kind of English, read from Internet Archive copies to measure false alarms. Only the addresses are stored here. Up to 25 usable articles per source are measured.",
+ "perSource": 25,
+ "pages": [
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20190301011729",
+   "url": "https://www.thecable.ng/1-2bn-cbn-pump-fresh-dollars-fx-market"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20211130190600",
+   "url": "https://www.thecable.ng/10-factors-that-will-influence-the-2022-fiscal-year-in-nigeria"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20210212134407",
+   "url": "https://www.thecable.ng/10-months-after-outbreak-youth-still-tracking-8-9bn-covid-19-funds-in-nigeria"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20210820125243",
+   "url": "https://www.thecable.ng/100-apc-members-sue-party-say-buni-caretaker-committee-illegal"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20200701142814",
+   "url": "https://www.thecable.ng/104-covid-19-cases-in-ogun-from-a-single-company"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20200914155212",
+   "url": "https://www.thecable.ng/11-injured-as-un-plane-crash-lands-in-mali"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20200806131817",
+   "url": "https://www.thecable.ng/110mw-ajaokuta-power-plant-to-come-alive-again"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20210227160700",
+   "url": "https://www.thecable.ng/124-ambassadors-tackle-swiss-newspapers-for-calling-okonjo-iweala-66-year-old-nigerian-grandmother"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20200820183216",
+   "url": "https://www.thecable.ng/133324-applicants-jostle-6000-police-slots"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20190302222052",
+   "url": "https://www.thecable.ng/15-feared-dead-farmers-herdsmen-clash-taraba"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20211114105129",
+   "url": "https://www.thecable.ng/15bn-fraud-case-court-to-resume-criminal-hearing-against-petro-union-nov-15"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20190110225802",
+   "url": "https://www.thecable.ng/170m-people-nigeria-preferred-investment-destination-africa"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20210405170248",
+   "url": "https://www.thecable.ng/1844-inmates-escaped-from-custody-in-imo-says-prisons-spokesman"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20180608231228",
+   "url": "https://www.thecable.ng/1bn-not-enough-fight-boko-haram-says-ndume"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20180717122246",
+   "url": "https://www.thecable.ng/2-years-nigerian-celebrities-forget-chibok-girls"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20190301204732",
+   "url": "https://www.thecable.ng/200-jigawa-children-suffering-tb"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20190723015332",
+   "url": "https://www.thecable.ng/2016-budget-and-civil-servants-as-mafia"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20181227205248",
+   "url": "https://www.thecable.ng/2019-a-profile-of-the-x-factors"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20181214155217",
+   "url": "https://www.thecable.ng/2019-donald-duke-gets-new-running-mate-for-strategic-reasons"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20180819201241",
+   "url": "https://www.thecable.ng/2019-nassembly-committed-ensuring-inec-well-funded-says-saraki"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20181221112639",
+   "url": "https://www.thecable.ng/2019-rice-farmers-fertilizer-producers-donate-n1-7bn-to-buharis-campaign/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20211204004932",
+   "url": "https://www.thecable.ng/2021-aec-experts-call-for-pan-african-cryptocurrency-integrated-capital-market"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20211022003429",
+   "url": "https://www.thecable.ng/2023-atiku-tambuwal-have-indicated-interest-in-contesting-presidency-says-makinde"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20200706152543",
+   "url": "https://www.thecable.ng/2023-isnt-the-igbos-turn-for-presidency-its-nigerians"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20210916170839",
+   "url": "https://www.thecable.ng/2023-presidency-who-will-go-for-us"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20190113193632",
+   "url": "https://www.thecable.ng/20m-and-4460-tony-elumelu-entrepreneurs-after-what-next"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20210815122125",
+   "url": "https://www.thecable.ng/22-family-members-of-killed-isis-fighters-repatriated-to-nigeria"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20210805172142",
+   "url": "https://www.thecable.ng/24-chadian-troops-killed-in-suspected-boko-haram-attack"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20200506132836",
+   "url": "https://www.thecable.ng/25-year-old-man-dies-of-covid-19-in-lagos"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20200521103428",
+   "url": "https://www.thecable.ng/28-almajiri-kids-test-positive-for-covid-19-in-jigawa"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20181205103532",
+   "url": "https://www.thecable.ng/3-suicide-bombers-killed-botched-attack-niger"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20180915180650",
+   "url": "https://www.thecable.ng/30000-displaced-flood-sacks-35-communities-edo"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20210813162058",
+   "url": "https://www.thecable.ng/33140-passengers-transited-lagos-ibadan-railway-in-july-says-nrc"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20201009064916",
+   "url": "https://www.thecable.ng/36-soldiers-injured-kano-road-crash"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20180307110101",
+   "url": "https://www.thecable.ng/4-killed-15-arrested-dog-gunned-kanus-brother-gives-update-military-visit"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20180330011222",
+   "url": "https://www.thecable.ng/40m-fraud-court-rules-jonathans-cousin-case-answer-acquits-acquits-wife"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20180905044704",
+   "url": "https://www.thecable.ng/44-nigerians-ghanaians-die-thirst-vehicle-breaks-sahara-desert"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20190722214124",
+   "url": "https://www.thecable.ng/5-inec-staff-arrested-imo-thumb-printing-ballot-papers"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20211226053508",
+   "url": "https://www.thecable.ng/50-million-nigerians-lack-access-portable-water-says-minister"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20200611090824",
+   "url": "https://www.thecable.ng/53-deaths-in-four-days-as-nigeria-inches-closer-to-11000-covid-19-cases"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20200415002522",
+   "url": "https://www.thecable.ng/5g-and-other-tales-by-moonlight"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20191004163718",
+   "url": "https://www.thecable.ng/60-ldr-12-banks-n499bn-fine-inability-meet-loan-ratio"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20200416164939",
+   "url": "https://www.thecable.ng/63-year-old-man-with-no-travel-history-dies-of-covid-19-in-lagos"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20201014050637",
+   "url": "https://www.thecable.ng/7-key-cameroonian-players-pull-team-ahead-afcon-2017"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20210326191851",
+   "url": "https://www.thecable.ng/70-students-infected-as-sokoto-shuts-school-over-cholera-outbreak"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20200701210422",
+   "url": "https://www.thecable.ng/774000-jobs-belong-to-the-unemployed-reactions-to-keyamos-exchange-with-lawmakers"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20180802052928",
+   "url": "https://www.thecable.ng/8-wounded-nigerians-coming-home-safrica"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20210625140839",
+   "url": "https://www.thecable.ng/8th-national-assembly-and-the-oft-repeated-false-narrative"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20180202004001",
+   "url": "https://www.thecable.ng/900-workers-trapped-south-african-goldmine"
+  },
+  {
+   "variety": "nigerian",
+   "source": "TheCable",
+   "timestamp": "20190123230025",
+   "url": "https://www.thecable.ng/9mobile-phillips-oki-new-chief-financial-officer"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20200927180215",
+   "url": "https://guardian.ng/news/02-02-2020-how-world-marked-first-palindrome-day-in-909-years/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20200622191017",
+   "url": "https://guardian.ng/news/1-burnt-2-injured-in-lagos-tankers-explosion-frsc/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20200925013517",
+   "url": "https://guardian.ng/news/10-die-27-injured-in-yobe-auto-crash/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20200406083518",
+   "url": "https://guardian.ng/news/10-killed-in-fresh-plateau-midnight-attack/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20210524090253",
+   "url": "https://guardian.ng/news/100-afghan-security-officials-arrested-after-taliban-attack/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20191119023926",
+   "url": "https://guardian.ng/news/1000-indigent-persons-to-get-free-medical-service-in-edo/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20191128042731",
+   "url": "https://guardian.ng/news/106-rivers-secondary-students-treated-for-food-poisoning-at-lulu-briggs-health-center/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20181116133504",
+   "url": "https://guardian.ng/news/11-killed-as-cyclone-gaja-ravages-indian-coast/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20190921235214",
+   "url": "https://guardian.ng/news/11-ways-you-can-combath-fatigue/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20191014085402",
+   "url": "https://guardian.ng/news/119-nigerians-on-death-row-in-malaysia-says-amnesty-international/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20180406102444",
+   "url": "https://guardian.ng/news/12-feared-killed-in-attacks-on-benue-kaduna-communities/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20211121162310",
+   "url": "https://guardian.ng/news/12-year-old-girls-marriage-causes-stir-in-iraq/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20191111222736",
+   "url": "https://guardian.ng/news/13-civilians-killed-in-dr-congo-christmas-day-ethnic-attack/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20200210165637",
+   "url": "https://guardian.ng/news/13-migrants-found-frozen-to-death-after-crossing-iran-turkey-border/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20180709160343",
+   "url": "https://guardian.ng/news/132-078-pvcs-still-unclaimed-in-akwa-ibom/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20180326213849",
+   "url": "https://guardian.ng/news/14-eu-states-expelling-30-russian-diplomats-over-uk-spy-attack/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20211012151721",
+   "url": "https://guardian.ng/news/14-year-old-arinze-leads-interactors-in-lagos-ogun/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20180630145412",
+   "url": "https://guardian.ng/news/15-dead-in-suicide-attack-on-afghan-funeral/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20191114061624",
+   "url": "https://guardian.ng/news/15-million-people-affected-by-insecurity-crisis-in-northeast-says-nema/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20210118233937",
+   "url": "https://guardian.ng/news/1500-evacuate-rebel-held-damascus-district/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20210722153448",
+   "url": "https://guardian.ng/news/16-dead-as-tunisia-rescues-166-migrants-at-sea/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20200721122345",
+   "url": "https://guardian.ng/news/16-youth-renounce-cult-membership-surrender-guns-in-rivers/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20180330120529",
+   "url": "https://guardian.ng/news/17-dead-as-bus-with-illegal-migrants-crashes-in-turkey/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20180612085021",
+   "url": "https://guardian.ng/news/17-states-fail-to-access-n16-2b-ubec-fund-in-2017/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20181022015218",
+   "url": "https://guardian.ng/news/18-dead-after-train-flips-in-taiwan/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20190724034001",
+   "url": "https://guardian.ng/news/18-year-old-arraigned-for-raping-three-sisters-same-day-in-ebonyi/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20210322202216",
+   "url": "https://guardian.ng/news/19-die-in-road-traffic-crash-on-kaduna-abuja-highway/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20200507192412",
+   "url": "https://guardian.ng/news/19m-displaced-children-vulnerable-to-coronavirus-says-unicef/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20210120055536",
+   "url": "https://guardian.ng/news/2-cattle-rustlers-to-die-by-hanging-in-kogi/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20191119013250",
+   "url": "https://guardian.ng/news/2-lecturers-abducted-in-kaduna-escape-from-kidnappers-den/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20210414050627",
+   "url": "https://guardian.ng/news/20-children-killed-in-niger-school-fire/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20181007224522",
+   "url": "https://guardian.ng/news/20-killed-in-upstate-new-york-limo-horror/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20180110180228",
+   "url": "https://guardian.ng/news/200-arrested-dozens-hurt-in-fresh-tunisia-unrest/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20200408082303",
+   "url": "https://guardian.ng/news/20000-worshippers-quarantined-in-pakistan-after-major-search/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20201112202126",
+   "url": "https://guardian.ng/news/2017-budget-buhari-sends-mtef-to-nass/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20201113055639",
+   "url": "https://guardian.ng/news/2018-census-to-cost-n222-billion/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20211129022157",
+   "url": "https://guardian.ng/news/2019-budget-presents-opportunity-for-private-sector-akabueze/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20190203020012",
+   "url": "https://guardian.ng/news/2019-elections-by-the-numbers/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20181118131927",
+   "url": "https://guardian.ng/news/2019-i-will-build-a-prosperous-nigeria-ezekwesili/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20181124123718",
+   "url": "https://guardian.ng/news/2019-pdp-drags-buhari-to-un-for-allegedly-militarising-electoral-process/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20180224212857",
+   "url": "https://guardian.ng/news/2019-south-south-pdp-will-partner-other-zones-on-presidential-candidate-says-ogidi/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20210417213155",
+   "url": "https://guardian.ng/news/2020-budget-president-orders-ministers-to-appear-before-nass/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20210510031700",
+   "url": "https://guardian.ng/news/2021-guber-contest-key-to-anambras-future-anglican-cleric-warns/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20191210031214",
+   "url": "https://guardian.ng/news/2023-be-wary-of-campaign-mongers-for-tinubu-boss-aspiration-says-group/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20210126212331",
+   "url": "https://guardian.ng/news/2023-muric-backs-tinubu-for-presidency/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20210711045317",
+   "url": "https://guardian.ng/news/2023-presidency-why-southern-governors-struck/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20210815191921",
+   "url": "https://guardian.ng/news/21-die-in-jigawa-road-mishap/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20181022084728",
+   "url": "https://guardian.ng/news/2150-barrels-per-day-milestone-as-qua-iboe-hits-first-oil/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20210623033547",
+   "url": "https://guardian.ng/news/23-000-farmers-to-access-boi-loans-in-benue/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "The Guardian Nigeria",
+   "timestamp": "20200227151458",
+   "url": "https://guardian.ng/news/24-babies-pregnant-teens-freed-from-nigeria-baby-factory/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20191119102403",
+   "url": "https://www.premiumtimesng.com/news/100004-man-who-died-in-police-custody-looked-normal-company-official-says.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210804162849",
+   "url": "https://www.premiumtimesng.com/news/100578-3000-job-seekers-throng-lagos-secretariat-for-employment.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20201201125421",
+   "url": "https://www.premiumtimesng.com/news/100998-south-africa-issues-arrest-warrant-for-youth-leader-malema.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210925094141",
+   "url": "https://www.premiumtimesng.com/news/101569-delta-flood-victims-not-getting-adequate-support-red-cross.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20190918182221",
+   "url": "https://www.premiumtimesng.com/news/102095-president-jonathan-lied-in-independence-anniversary-broadcast.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210613153618",
+   "url": "https://www.premiumtimesng.com/news/102649-20-wedding-guests-feared-dead-in-ogun-auto-crash.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20200929005904",
+   "url": "https://www.premiumtimesng.com/news/103132-bakassi-cross-river-lawmakers-in-street-protest-imoke-faults-adoke.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210609083636",
+   "url": "https://www.premiumtimesng.com/news/103724-ex-nba-vice-president-remanded-in-prison-over-n35m-fraud.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20201024095638",
+   "url": "https://www.premiumtimesng.com/news/104238-dozens-feared-dead-as-bus-plunges-into-river.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20190818174027",
+   "url": "https://www.premiumtimesng.com/news/104766-onaiyekan-becomes-cardinal-as-jonathan-congratulates-him.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210126031921",
+   "url": "https://www.premiumtimesng.com/news/105393-president-jonathan-reshuffles-cabinet.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210309114735",
+   "url": "https://www.premiumtimesng.com/news/106020-nigerian-army-lacks-basic-training-and-discipline.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20190127153109",
+   "url": "https://www.premiumtimesng.com/news/106616-former-oyo-governor-lam-adeshina-dead.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20201201235158",
+   "url": "https://www.premiumtimesng.com/news/107100-tinubu-acn-chieftains-mourn-saraki.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20201129044403",
+   "url": "https://www.premiumtimesng.com/news/107754-jtf-denies-involvement-in-film-depicting-soldiers-killing-captives-in-maiduguri.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210926231826",
+   "url": "https://www.premiumtimesng.com/news/108343-fg-sponsors-david-mark-four-others-to-vatican.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210508001701",
+   "url": "https://www.premiumtimesng.com/news/108905-exclusive-babalakin-bi-courtney-boss-to-be-arraigned-in-court-thursday.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20200918143616",
+   "url": "https://www.premiumtimesng.com/news/109510-nigeria-loses-500m-annually-to-european-american-universities-vcs.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20211128153705",
+   "url": "https://www.premiumtimesng.com/news/110080-nigerias-deteriorating-educational-sector-raises-global-concerns.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20200923072137",
+   "url": "https://www.premiumtimesng.com/news/110643-jonathan-will-win-battle-on-corruption-acn-more-corrupt-than-us-pdp.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210422162337",
+   "url": "https://www.premiumtimesng.com/news/111205-gunmen-kill-10-vigilante-members-in-zamfara.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210417081657",
+   "url": "https://www.premiumtimesng.com/news/111681-lighting-of-christmas-tree-by-patience-jonathan-postponed.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210413180208",
+   "url": "https://www.premiumtimesng.com/news/112284-jtf-confirms-two-death-of-suicide-bombers-in-kano-airtel-mtn-attacks.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210301193140",
+   "url": "https://www.premiumtimesng.com/news/112798-egypts-contentious-constitution-becomes-law.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20180423122352",
+   "url": "https://www.premiumtimesng.com/news/113267-two-killed-1500-displaced-in-fresh-fulani-gwari-clash-in-abuja.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210921113053",
+   "url": "https://www.premiumtimesng.com/news/113793-electronic-loading-of-petrol-trucks-begin.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20211021200823",
+   "url": "https://www.premiumtimesng.com/news/114338-nigeria-partially-bans-drug-used-on-cynthia-osokogu-by-alleged-killers.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210511061550",
+   "url": "https://www.premiumtimesng.com/news/114909-ministry-to-train-300-taraba-youth-in-various-skills-in-2013-commissioner.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20201128234641",
+   "url": "https://www.premiumtimesng.com/news/115504-nigeria-civil-defence-deploys-more-arms-to-ogun-lagos.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210416222824",
+   "url": "https://www.premiumtimesng.com/news/115929-u-s-recognizes-first-somali-government-in-10-years.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210914092313",
+   "url": "https://www.premiumtimesng.com/news/116471-lagos-has-no-information-management-strategy-after-gag-on-officials.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20201023094825",
+   "url": "https://www.premiumtimesng.com/news/117438-ex-presidential-candidate-arrested-for-fraud.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210118065802",
+   "url": "https://www.premiumtimesng.com/news/118092-bombings-flooding-caused-reduction-of-telephone-capacity-in-nigeria-alton.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210309125612",
+   "url": "https://www.premiumtimesng.com/news/118854-ecowas-court-to-review-death-sentence-on-two-nigerians-by-gambian-court.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20191211062319",
+   "url": "https://www.premiumtimesng.com/news/119536-ex-militants-arrest-oil-thieves-in-ondo-coastal-area.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210226134002",
+   "url": "https://www.premiumtimesng.com/news/120177-sack-maina-now-nigerian-senate-tells-jonathan-debate.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20201001201027",
+   "url": "https://www.premiumtimesng.com/news/121012-breaking-news-fifa-approves-goal-line-technology-for-2014-world-cup.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210309134203",
+   "url": "https://www.premiumtimesng.com/news/121572-clash-between-soldiers-mobile-police-officers-in-bauchi-resolved-police.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20191015045739",
+   "url": "https://www.premiumtimesng.com/news/122155-arik-ait-other-alleged-beneficiaries-of-odilis-stolen-n100bn-keep-mum.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20190923200429",
+   "url": "https://www.premiumtimesng.com/news/122896-abia-governor-theodore-orji-is-a-political-neophyte-says-orji-uzor-kalu.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20190821220809",
+   "url": "https://www.premiumtimesng.com/news/123458-buhari-calls-for-jegas-sack-accuses-inec-deep-corruption.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20180701183910",
+   "url": "https://www.premiumtimesng.com/news/123827-tunisia-unveils-new-government-as-independents-get-top-jobs.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20201127142743",
+   "url": "https://www.premiumtimesng.com/news/124245-judiciary-workers-strike-paralyses-court-activities-nationwide.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210924083759",
+   "url": "https://www.premiumtimesng.com/news/124805-nigeria-produces-7-of-global-natural-gas-nlng.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210415013522",
+   "url": "https://www.premiumtimesng.com/news/125749-presidency-says-bill-gates-visit-not-cancelled-because-of-alamieyeseighas-pardon.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210417091016",
+   "url": "https://www.premiumtimesng.com/news/126511-francis-meets-benedict-first-recorded-meeting-of-two-popes-in-history.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210303215848",
+   "url": "https://www.premiumtimesng.com/news/127208-nigeria-records-nine-wild-polio-cases-in-abuja-three-other-states-in-2013.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20210627230348",
+   "url": "https://www.premiumtimesng.com/news/127681-explosions-reported-in-kano.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20201026050449",
+   "url": "https://www.premiumtimesng.com/news/128266-no-compensations-on-demolished-structures-alone-pipelines-right-of-way-nema.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Premium Times",
+   "timestamp": "20211026090221",
+   "url": "https://www.premiumtimesng.com/news/128902-ex-soldier-sues-wife-for-allegedly-stealing-house-documents.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20210621080859",
+   "url": "https://citinewsroom.com/2018/02/2018-will-provide-true-test-for-recovering-economy-imani-boss/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20191119022918",
+   "url": "https://citinewsroom.com/2018/02/commission-on-new-regions-ends-bono-east-hearings/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20191224172850",
+   "url": "https://citinewsroom.com/2018/02/ksm-retire-comedy-last-show/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20190822075429",
+   "url": "https://citinewsroom.com/2018/02/reddit-bans-deepfake-porn-videos/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20211025204716",
+   "url": "https://citinewsroom.com/2018/03/38-new-districts-needless-franklin-cudjoe/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20190722063916",
+   "url": "https://citinewsroom.com/2018/03/education-bedrock-women-empowerment-samira/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20201026214929",
+   "url": "https://citinewsroom.com/2018/03/ill-permanently-tackle-farmer-herder-clashes-nana-addo-2/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20191119131853",
+   "url": "https://citinewsroom.com/2018/03/relaxed-ecowas-policy-cause-influx-illegal-immigrants-gis/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20210726021113",
+   "url": "https://citinewsroom.com/2018/04/3-arrested-in-tamale-for-writing-wassce-for-candidates/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20211203200946",
+   "url": "https://citinewsroom.com/2018/04/batshuayi-stretchered-off-in-dortmunds-derby-loss-at-schalke/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20210723193332",
+   "url": "https://citinewsroom.com/2018/04/condemn-coup-comments-by-reckless-self-seekers-nana-addo/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20190920231512",
+   "url": "https://citinewsroom.com/2018/04/fifa-secretary-general-reported-to-ethics-chiefs-over-world-cup-bid/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20210723195200",
+   "url": "https://citinewsroom.com/2018/04/ghana-us-deal-will-continue-ignore-the-hypocrites-nana-addo/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20190922063555",
+   "url": "https://citinewsroom.com/2018/04/i-did-no-wrong-suspended-dep-sports-minister/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20190916091759",
+   "url": "https://citinewsroom.com/2018/04/labelling-standards-products-need-to-be-checked-at-borders-gsa/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20210918193934",
+   "url": "https://citinewsroom.com/2018/04/nana-addos-hard-address-on-ghana-us-deal-assuring-rawlings/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20190722020336",
+   "url": "https://citinewsroom.com/2018/04/photos-athletes-and-officials-arrive-after-gold-coast-2018-games/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20211022060436",
+   "url": "https://citinewsroom.com/2018/04/stop-diversifying-to-meet-recapitalization-order-imani-to-banks/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20190719164515",
+   "url": "https://citinewsroom.com/2018/04/un-special-rapporteurs-statement-on-ghanas-poverty-eradication-programmes/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20210305203504",
+   "url": "https://citinewsroom.com/2018/05/7-tips-for-men-dealing-with-sleeping-problems/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20211208003359",
+   "url": "https://citinewsroom.com/2018/05/burnley-striker-daniel-agyei-signs-new-contract/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20210907141359",
+   "url": "https://citinewsroom.com/2018/05/emmanuel-boateng-levantes-masked-man-from-ghana/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20190722190105",
+   "url": "https://citinewsroom.com/2018/05/gja-condemns-fake-anas-photos-wants-24-hour-protection-for-him/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20191119024517",
+   "url": "https://citinewsroom.com/2018/05/id-rather-resign-than-preside-over-homosexuality-debate-oquaye/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20200424150837",
+   "url": "https://citinewsroom.com/2018/05/mayor-of-greeces-second-largest-city-beaten-up/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20191016124414",
+   "url": "https://citinewsroom.com/2018/05/nhia-rot-no-need-to-panic-nhia-official/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20190822075352",
+   "url": "https://citinewsroom.com/2018/05/only-birth-certs-passports-accepted-for-identification-for-ghana-card/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20200424082826",
+   "url": "https://citinewsroom.com/2018/05/saturday-live-returns-this-weekend-on-citi-tv-citi-fm/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20210726014722",
+   "url": "https://citinewsroom.com/2018/05/two-jailed-for-impersonation-in-2018-wassce/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20211022225425",
+   "url": "https://citinewsroom.com/2018/06/2018-world-cup-croatia-stun-argentina-to-reach-last-16/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20190920231707",
+   "url": "https://citinewsroom.com/2018/06/anas-cant-silence-me-with-lawsuit-kennedy-agyapong/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20190722021701",
+   "url": "https://citinewsroom.com/2018/06/charlotte-osei-removal-scared-npp-trying-to-rig-2020-election-ndc/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20211201071904",
+   "url": "https://citinewsroom.com/2018/06/dr-dre-hit-with-25m-bill-for-beats-headphones/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20211201004150",
+   "url": "https://citinewsroom.com/2018/06/gfa-suspends-all-local-football-games/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20190920021313",
+   "url": "https://citinewsroom.com/2018/06/great-leaders-walk-off-the-stage-when-applause-is-loudest-article/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20211028200908",
+   "url": "https://citinewsroom.com/2018/06/kma-launches-project-to-clean-green-kumasi/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20200811214842",
+   "url": "https://citinewsroom.com/2018/06/nagrat-members-still-owed-some-arrears-carbonu/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20211128231330",
+   "url": "https://citinewsroom.com/2018/06/number-12-suspended-nsa-boss-sarfo-mensah-took-bribe-to-influence-u-17-player-selection/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20200215140943",
+   "url": "https://citinewsroom.com/2018/06/president-akufo-addo-sacks-gpha-boss/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20200925023024",
+   "url": "https://citinewsroom.com/2018/06/supreme-africa-holds-second-edition-of-kasaval-at-kasoa/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20200313234514",
+   "url": "https://citinewsroom.com/2018/06/well-lift-ban-on-small-scale-mining-soon-nana-addo/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20200423212259",
+   "url": "https://citinewsroom.com/2018/07/5-healthy-eating-hacks-for-an-active-lifestyle/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20190801020844",
+   "url": "https://citinewsroom.com/2018/07/asaba-2018-team-ghana-arrives-trains-ahead-of-competition/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20190903135127",
+   "url": "https://citinewsroom.com/2018/07/doctors-threaten-to-strike-from-august-6/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20190922232653",
+   "url": "https://citinewsroom.com/2018/07/fda-warns-pregnant-women-against-bleaching-pills/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20200814060927",
+   "url": "https://citinewsroom.com/2018/07/gospel-musician-hannah-aba-donkor-to-support-maternity-homes/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20191216022859",
+   "url": "https://citinewsroom.com/2018/07/injunction-suit-to-stop-appointment-of-new-ec-boss-dismissed/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20210522164445",
+   "url": "https://citinewsroom.com/2018/07/m-anifest-celebrates-azumah-nelson-in-new-music-video/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20200423160027",
+   "url": "https://citinewsroom.com/2018/07/newmont-ahafo-mine-reclamation-a-worthy-project-to-save-disturbed-ecosystems-article/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Citi Newsroom",
+   "timestamp": "20210429073534",
+   "url": "https://citinewsroom.com/2018/07/over-200-drones-procured-for-galamsey-fight/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210117050310",
+   "url": "https://nation.africa/kenya/news/-10-year-old-boy-allegedly-assaulted-school-bus-driver-3259652"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20201020201915",
+   "url": "https://nation.africa/kenya/news/-corrupt-police-officers-cover-up-lawbreakers-1902442"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20211211123818",
+   "url": "https://nation.africa/kenya/news/-dpp-noordin-haji-wins-jurist-of-the-year-award-3649390"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20201201130315",
+   "url": "https://nation.africa/kenya/news/-jubaland-electoral-dispute-stirs-up-kenya-somalia-tiff-3214814"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210406174522",
+   "url": "https://nation.africa/kenya/news/-mariru-song-hit-maker-albert-gacheru-dies-in-nairobi-3351006"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210208220450",
+   "url": "https://nation.africa/kenya/news/-prophet-owuor-church-taking-advantage-of-our-rich-sister-family-says-144842"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210202034012",
+   "url": "https://nation.africa/kenya/news/-tired-eight-to-five-job-selling-insurance-policies-3276560"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20200922090316",
+   "url": "https://nation.africa/kenya/news/10-things-about-bob-collymore-182292"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210715081851",
+   "url": "https://nation.africa/kenya/news/18-land-court-judges-moved-in-reshuffle-3473482"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20200930041615",
+   "url": "https://nation.africa/kenya/news/3-kenyans-in-sh252m-tanzania-robbery-case-acquitted-on-appeal-1912312"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20200919043210",
+   "url": "https://nation.africa/kenya/news/52-samples-taken-in-mutula-death-probe-860930"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210209090138",
+   "url": "https://nation.africa/kenya/news/a-father-s-cry-after-daughter-s-murder-by-rogue-matatu-crew-3284322"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20201106230538",
+   "url": "https://nation.africa/kenya/news/activists-protest-death-penalty-verdict-for-ruth-kamande-70056"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20211121091609",
+   "url": "https://nation.africa/kenya/news/africa/-al-shabaab-kill-somali-journalist-abdiaziz-guled-who-who-criticised-them-on-radio-3626212"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210122141059",
+   "url": "https://nation.africa/kenya/news/africa/-ethiopian-journalist-and-his-friend-shot-dead-in-tigray-3265212"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210103092546",
+   "url": "https://nation.africa/kenya/news/africa/-many-civilians-killed-in-niger-gun-attack-3245922"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20200917011320",
+   "url": "https://nation.africa/kenya/news/africa/-sudan-s-bashir-trial-adjourned-to-september-22-2016864"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20211003134311",
+   "url": "https://nation.africa/kenya/news/africa/-zulu-king-misizulu-kazwelithini-accused-of-fathering-incestuous-children-3571368"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210503045011",
+   "url": "https://nation.africa/kenya/news/africa/16-soldiers-killed-in-attack-in-west-niger-official-3385572"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210703083130",
+   "url": "https://nation.africa/kenya/news/africa/400-000-people-facing-famine-in-war-torn-tigray-un-3459514"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20201009225857",
+   "url": "https://nation.africa/kenya/news/africa/81-killed-in-violence-after-death-of-ethiopian-singer-hachalu-hundessa-1364114"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210831063831",
+   "url": "https://nation.africa/kenya/news/africa/activists-go-into-hiding-as-south-sudan-warns-against-protests-3532122"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210604075404",
+   "url": "https://nation.africa/kenya/news/africa/africa-s-covid-19-cases-near-4-87-million-3425102"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210416114420",
+   "url": "https://nation.africa/kenya/news/africa/african-union-somalia-agree-on-security-strategies-3364842"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20200830202949",
+   "url": "https://nation.africa/kenya/news/africa/al-shabaab-s-supreme-leader-replaced-due-to-sickness-somalia-spy-agency-says-1928024"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20211003020851",
+   "url": "https://nation.africa/kenya/news/africa/algeria-recalls-envoy-to-france-mohamed-antar-daoud-as-tensions-rise-3570904"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20201211132123",
+   "url": "https://nation.africa/kenya/news/africa/amnesty-accuses-nigeria-s-military-of-rights-abuses-deaths-of-10-000-civilians-3225790"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210427024312",
+   "url": "https://nation.africa/kenya/news/africa/antony-blinken-presses-ethiopia-on-humanitarian-disaster-in-tigray-3377800"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210517153055",
+   "url": "https://nation.africa/kenya/news/africa/at-least-26-killed-in-communal-clashes-road-attacks-in-south-sudan-3401748"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20211027220717",
+   "url": "https://nation.africa/kenya/news/africa/au-suspends-sudan-after-coup-as-african-activists-criticise-junta-3598146"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20201012235943",
+   "url": "https://nation.africa/kenya/news/africa/bishops-criticise-crackdown-on-dissent-by-zimbabwe-s-mnangagwa-1920624"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210125164414",
+   "url": "https://nation.africa/kenya/news/africa/bobi-wine-uganda-election-rigging-3254742"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210905043921",
+   "url": "https://nation.africa/kenya/news/africa/bubonic-plague-kills-44-children-in-drc-3538116"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20211028110117",
+   "url": "https://nation.africa/kenya/news/africa/burundi-violence-could-destabilise-region-us-warns-1092188"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210216050501",
+   "url": "https://nation.africa/kenya/news/africa/central-africa-militiaman-rambo-on-trial-for-war-crimes-3292700"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210423035529",
+   "url": "https://nation.africa/kenya/news/africa/chadians-plunged-into-the-unknown-with-deby-s-death-3373474"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20211028103822",
+   "url": "https://nation.africa/kenya/news/africa/climate-change-compounds-africa-s-enduring-refugee-problem-3599154"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20201117203103",
+   "url": "https://nation.africa/kenya/news/africa/congolese-singer-tshala-muana-freed-after-night-in-custody-over-controversial-song-3165398"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20200907154854",
+   "url": "https://nation.africa/kenya/news/africa/covid-19-ethiopia-declares-state-of-emergency-to-stem-spread-646580"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210625080813",
+   "url": "https://nation.africa/kenya/news/africa/covid-19-sierra-leone-probes-woman-s-death-after-vaccination-3449952"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20211001065908",
+   "url": "https://nation.africa/kenya/news/africa/crime-violence-in-south-africa-slide-back-to-pre-covid-19-levels-3568948"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20201120110526",
+   "url": "https://nation.africa/kenya/news/africa/death-toll-from-uganda-clashes-rises-to-29-3204796"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210401154028",
+   "url": "https://nation.africa/kenya/news/africa/djibouti-president-guelleh-set-to-run-for-fifth-term-3344278"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210129141728",
+   "url": "https://nation.africa/kenya/news/africa/dr-congo-mourns-as-127-feared-dead-in-boat-sinking-159518"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20200907123338",
+   "url": "https://nation.africa/kenya/news/africa/drc-s-tshisekedi-invites-region-s-presidents-to-peace-security-summit-1933812"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210911070202",
+   "url": "https://nation.africa/kenya/news/africa/efforts-under-way-to-end-somalia-leaders-spat-3546338"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210713010234",
+   "url": "https://nation.africa/kenya/news/africa/egypt-law-approves-dismissal-of-anti-govt-public-workers-3470838"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210402092125",
+   "url": "https://nation.africa/kenya/news/africa/egypt-to-seek-over-1bn-compensation-suez-canal-losses-3346154"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20210629115519",
+   "url": "https://nation.africa/kenya/news/africa/eswatini-denies-reports-of-king-mswati-iii-leaving-the-country-3454850"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Nation (Kenya)",
+   "timestamp": "20211114140430",
+   "url": "https://nation.africa/kenya/news/africa/ethiopia-conflict-a-sign-of-failed-politics-says-olusegun-obasanjo-3618676"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20210624175256",
+   "url": "https://www.kenyans.co.ke/news/10000-officers-be-deployed-during-obamas-visit"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190525064715",
+   "url": "https://www.kenyans.co.ke/news/19534-how-you-get-sexually-transmitted-infections-sti-sharing-lip-balms-and-touching-beards"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190421032258",
+   "url": "https://www.kenyans.co.ke/news/19763-kalonzo-musyokas-son-kennedy-musyoka-reveals-why-wiper-nominated-him-eala"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20210708045139",
+   "url": "https://www.kenyans.co.ke/news/20194-lugari-mp-ayub-savulas-bodyguard-stabbed-death-gang-lugari"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20201001134247",
+   "url": "https://www.kenyans.co.ke/news/20690-late-laikipia-senator-gg-kariuki-never-tasted-alcohol"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20181124231022",
+   "url": "https://www.kenyans.co.ke/news/21008-raila-odinga-wins-47-percent-against-uhuru-kenyattas-46-zogby-poll"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190115033528",
+   "url": "https://www.kenyans.co.ke/news/21225-former-budalangi-mp-raphael-wanjala-caught-camera-allegedly-handing-out-money"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20181209063329",
+   "url": "https://www.kenyans.co.ke/news/21558-voters-complain-over-suspected-ballot-paper-stuffing-mombasa"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190228200830",
+   "url": "https://www.kenyans.co.ke/news/22068-activist-okiyah-omtatah-files-constitutional-amendment-petition-kenyas-election-system"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190717113751",
+   "url": "https://www.kenyans.co.ke/news/22525-ntsa-car-logbooks-database-hacked-insurance-cartel"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20191120014318",
+   "url": "https://www.kenyans.co.ke/news/22856-chaos-jubilee-supporters-protest-outside-supreme-court-photos"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190920044808",
+   "url": "https://www.kenyans.co.ke/news/22982-supreme-courts-justice-isaac-lenaola-goes-after-dennis-itumbi"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20200807124911",
+   "url": "https://www.kenyans.co.ke/news/23313-embakasi-east-mp-babu-owino-forgives-nairobi-governor-mike-sonko"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20180127230619",
+   "url": "https://www.kenyans.co.ke/news/23628-ekuru-aukot-blasts-ktn-journalist"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20180826060623",
+   "url": "https://www.kenyans.co.ke/news/23890-chopper-crashes-lake-nakuru-photos"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20181212075501",
+   "url": "https://www.kenyans.co.ke/news/24291-dp-william-ruto-removed-government-list"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190820044351",
+   "url": "https://www.kenyans.co.ke/news/24781-tension-nairobi-gunmen-kill-4"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20200925140050",
+   "url": "https://www.kenyans.co.ke/news/25009-miguna-miguna-reveals-raila-odingas-biggest-mistake"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20181225091259",
+   "url": "https://www.kenyans.co.ke/news/25234-kiss-fms-adelle-onyango-receive-prince-william"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190107172543",
+   "url": "https://www.kenyans.co.ke/news/25655-itumbi-pens-romantic-poem-citizen-tvs-jackie-maribe"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190904025726",
+   "url": "https://www.kenyans.co.ke/news/25870-kenyan-football-coach-collapses-and-dies"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20180826064745",
+   "url": "https://www.kenyans.co.ke/news/26119-kenyans-share-hilarious-memes-after-sonko-igathe-split"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20180917081234",
+   "url": "https://www.kenyans.co.ke/news/26276-1-child-dead-4-critical-condition-after-govt-vaccine-backfires"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20180826071127",
+   "url": "https://www.kenyans.co.ke/news/26355-kethi-kilonzo-blasts-raila-over-swearing-plan"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20180826072342",
+   "url": "https://www.kenyans.co.ke/news/26476-gov-sonkos-remarks-sakaja-being-nasa-mole"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20191120140104",
+   "url": "https://www.kenyans.co.ke/news/26683-relief-linus-kaikai-larry-madowo-and-ken-mijungu-after-court-decision"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190106232400",
+   "url": "https://www.kenyans.co.ke/news/26959-revealed-richest-cs-nominee"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20201022124126",
+   "url": "https://www.kenyans.co.ke/news/27244-odm-appoints-edwin-sifuna-party-secretary-general"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190130200548",
+   "url": "https://www.kenyans.co.ke/news/27493-family-bypassed-knh-patient-claims-he-dead"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190717035849",
+   "url": "https://www.kenyans.co.ke/news/27751-dt-dobie-set-auction-interior-ministrys-vehicles-over-debts"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20191021162042",
+   "url": "https://www.kenyans.co.ke/news/27988-cambridge-analyticas-role-uhurus-election-david-murathe-explains"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20200610043805",
+   "url": "https://www.kenyans.co.ke/news/28139-police-beat-citizen-tv-journalist-during-miguna-standoff"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20210322144503",
+   "url": "https://www.kenyans.co.ke/news/28405-auditor-general-declares-knh-board-unconstitutional-new-report"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20181008164209",
+   "url": "https://www.kenyans.co.ke/news/28594-nairobi-governor-mike-sonko-splashes-100k-nyama-choma"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20181212042249",
+   "url": "https://www.kenyans.co.ke/news/28812-john-mbadi-dismisses-claims-odm-has-caused-poverty-nyanza"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20191221104851",
+   "url": "https://www.kenyans.co.ke/news/29074-100-cuban-medical-specialists-undergo-tests-health-cs-sicily-kariuki"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20181012010440",
+   "url": "https://www.kenyans.co.ke/news/29311-protests-supreme-court-cj-david-maraga-resign-over-james-nganga-case"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190521234634",
+   "url": "https://www.kenyans.co.ke/news/29531-14-killed-kitale-webuye-highway-accident"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190115221035",
+   "url": "https://www.kenyans.co.ke/news/29732-teachers-service-commission-tsc-announces-new-guidelines-hiring-college-tutors"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190125064710",
+   "url": "https://www.kenyans.co.ke/news/29910-video-uhuru-blasting-dp-ruto-public-surfaces"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20211008154418",
+   "url": "https://www.kenyans.co.ke/news/30206-mps-threaten-sanctions-against-health-ps-peter-tum-ignoring-summons"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20181020230157",
+   "url": "https://www.kenyans.co.ke/news/30389-lead-nys-investigator-julius-muia-dropped-over-allegations-involvement-corrupt-deals"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190905013920",
+   "url": "https://www.kenyans.co.ke/news/30551-saboti-mp-wants-small-planes-stopped-flying-passengers"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190503210750",
+   "url": "https://www.kenyans.co.ke/news/30681-uhuru-urges-13-newly-appointed-envoys-promote-investments-kenya"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20200628203308",
+   "url": "https://www.kenyans.co.ke/news/30827-kenyas-trending-topics-june-26-2018"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190110222144",
+   "url": "https://www.kenyans.co.ke/news/30965-dennis-itumbi-sends-citizen-tvs-jacque-maribe-special-message-after-engagement-party"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190519232407",
+   "url": "https://www.kenyans.co.ke/news/31114-ag-kihara-now-wants-politicians-facing-corruption-cases-step-aside"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20190105013051",
+   "url": "https://www.kenyans.co.ke/news/31244-mombasa-governor-hassan-joho-attends-strong-cities-global-summit-2018-australia"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20210302050735",
+   "url": "https://www.kenyans.co.ke/news/31352-education-cs-amina-mohameds-brother-yusuf-mohamed-jibril-dies-hospital"
+  },
+  {
+   "variety": "kenyan",
+   "source": "Kenyans.co.ke",
+   "timestamp": "20211208011000",
+   "url": "https://www.kenyans.co.ke/news/31433-why-ngina-kenyatta-privately-met-barack-obama"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20191210141615",
+   "url": "https://www.thehindu.com/news/10-year-jail-term-for-naroda-patiya-massacre-convicts-delhi-hc-bans-cutting-of-16500-trees-and-other-top-stories-of-june-25-2018/article24254624.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210126022558",
+   "url": "https://www.thehindu.com/news/45-per-cent-of-fukushima-children-had-thyroid-exposure-to-radiation/article2161471.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20180306131018",
+   "url": "https://www.thehindu.com/news/aadhaar-face-verification-amala-paul-tax-evasion-and-other-top-stories-of-the-day/article22444266.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20201108133147",
+   "url": "https://www.thehindu.com/news/agniiii-missile-testfired-successfully-by-sfc/article7108524.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210227085940",
+   "url": "https://www.thehindu.com/news/appeals-court-yoga-doesnt-bend-rules-on-religious-freedom/article7067628.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210120035956",
+   "url": "https://www.thehindu.com/news/australia-to-continue-talks-with-india-on-supply-of-uranium/article5135599.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20180518192907",
+   "url": "https://www.thehindu.com/news/bhattacharya-kids-to-return-court-decision-on-april-17/article3259191.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210506225922",
+   "url": "https://www.thehindu.com/news/black-money-conundrum/article6691251.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210226041221",
+   "url": "https://www.thehindu.com/news/call-drop-panel-to-submit-report-before-winter-session/article7604963.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20201112024844",
+   "url": "https://www.thehindu.com/news/child-marriage-on-rise-in-kerala-unicef/article6362755.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20201109041504",
+   "url": "https://www.thehindu.com/news/cities/100-lakes-to-be-cleaned/article23542427.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20201112024436",
+   "url": "https://www.thehindu.com/news/cities/aadhaar-seeding-proves-difficult/article17930733.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20201109023942",
+   "url": "https://www.thehindu.com/news/cities/b-tech-counselling-begins-at-vit/article23829848.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20200210123251",
+   "url": "https://www.thehindu.com/news/cities/bangalore/10-lakh-bond-to-hold-protests-riles-activists/article30780279.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210516015034",
+   "url": "https://www.thehindu.com/news/cities/bangalore/100-oxygenated-bed-facility-at-haj-bhavan-inaugurated/article34568101.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210611040738",
+   "url": "https://www.thehindu.com/news/cities/bangalore/1091-lakh-slum-dwellers-vaccinated-bbmp/article34784052.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210926193146",
+   "url": "https://www.thehindu.com/news/cities/bangalore/112-ev-charging-stations-ready-for-rollout/article30019804.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20180703223102",
+   "url": "https://www.thehindu.com/news/cities/bangalore/12-wards-chase-zero-score/article4870471.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20201112041519",
+   "url": "https://www.thehindu.com/news/cities/bangalore/13-arrested-for-illegally-hoarding-cattle/article19883106.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210801205314",
+   "url": "https://www.thehindu.com/news/cities/bangalore/14-rowdies-booked-for-possession-of-arms-drugs/article35672459.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210830192229",
+   "url": "https://www.thehindu.com/news/cities/bangalore/155-tb-cases-detected-among-covid-recovered-persons-and-their-contacts/article36192572.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20201109031652",
+   "url": "https://www.thehindu.com/news/cities/bangalore/17-of-cargo-exported-from-kia-is-pharmaceuticals/article25003251.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20191210084344",
+   "url": "https://www.thehindu.com/news/cities/bangalore/18monthold-comes-under-goods-vehicle/article8190533.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210603030812",
+   "url": "https://www.thehindu.com/news/cities/bangalore/2-foreigners-arrested-for-stealing-cars-from-showroom/article34711444.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20200803213348",
+   "url": "https://www.thehindu.com/news/cities/bangalore/20-detained-in-connection-with-rioting-at-hosa-guddadahalli-jj-nagar/article6769617.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210213043505",
+   "url": "https://www.thehindu.com/news/cities/bangalore/2000-crore-signal-free-corridor-proposed/article33823733.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210209025349",
+   "url": "https://www.thehindu.com/news/cities/bangalore/22-of-87105-targeted-frontline-workers-vaccinated-on-day-1/article33785616.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20180701182409",
+   "url": "https://www.thehindu.com/news/cities/bangalore/24hour-deadline-set-to-remove-hoardings-posters/article5757711.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20191124111300",
+   "url": "https://www.thehindu.com/news/cities/bangalore/26-30-vehicles-passing-through-toll-gates-in-state-have-fastag/article30064291.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210307064522",
+   "url": "https://www.thehindu.com/news/cities/bangalore/29-bonded-labourers-rescued/article30001127.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20201004064057",
+   "url": "https://www.thehindu.com/news/cities/bangalore/3-questions-for-ug-exam-and-one-pg-exam-dropped-in-clat/article32763105.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210410172845",
+   "url": "https://www.thehindu.com/news/cities/bangalore/31-year-old-with-single-digit-oxygen-saturation-dies-struggling-to-find-a-bed/article34290704.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210302035115",
+   "url": "https://www.thehindu.com/news/cities/bangalore/349-new-covid-19-cases-five-deaths-in-karnataka-on-march-1/article33966135.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210416162258",
+   "url": "https://www.thehindu.com/news/cities/bangalore/4-held-for-targeting-bus-passengers-in-bengaluru/article34322480.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20201015075329",
+   "url": "https://www.thehindu.com/news/cities/bangalore/402-crore-collected-in-fines-for-traffic-violations/article32837060.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20201112024315",
+   "url": "https://www.thehindu.com/news/cities/bangalore/45-year-old-man-ends-life/article18485225.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20201112042259",
+   "url": "https://www.thehindu.com/news/cities/bangalore/5-year-old-girl-sexually-assaulted/article18712531.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210809200639",
+   "url": "https://www.thehindu.com/news/cities/bangalore/5063-did-not-write-the-exam/article35827430.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210730195041",
+   "url": "https://www.thehindu.com/news/cities/bangalore/6-crore-worth-of-red-sanders-seized-at-kia/article35642238.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210410011901",
+   "url": "https://www.thehindu.com/news/cities/bangalore/6000-beds-to-be-made-available-in-the-next-10-days/article34285261.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20180526063811",
+   "url": "https://www.thehindu.com/news/cities/bangalore/6803-new-out-of-school-children-identified/article23996756.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210114061243",
+   "url": "https://www.thehindu.com/news/cities/bangalore/746-new-covid-19-cases-three-deaths-in-karnataka-on-january-13/article33570913.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20201112042024",
+   "url": "https://www.thehindu.com/news/cities/bangalore/80-year-old-dies-after-attack-by-bear/article18025502.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210930193720",
+   "url": "https://www.thehindu.com/news/cities/bangalore/933-new-covid-19-cases-14-deaths-in-karnataka/article36767072.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20201109012953",
+   "url": "https://www.thehindu.com/news/cities/bangalore/a-boot-full-of-goodies/article19242504.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20200712201802",
+   "url": "https://www.thehindu.com/news/cities/bangalore/a-cup-of-coffee-and-the-hindu/article31881102.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20180709140340",
+   "url": "https://www.thehindu.com/news/cities/bangalore/a-flood-of-compassion/article8022481.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20201112015847",
+   "url": "https://www.thehindu.com/news/cities/bangalore/a-journey-to-ravi-varmas-birthplace-kilimanoor/article18195942.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20180703225335",
+   "url": "https://www.thehindu.com/news/cities/bangalore/a-month-on-russell-market-still-lacks-power-supply/article3460050.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Hindu",
+   "timestamp": "20210212004744",
+   "url": "https://www.thehindu.com/news/cities/bangalore/a-picture-of-turmoil-for-transgenders/article2552218.ece"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20181123192720",
+   "url": "https://indianexpress.com/article/26-11/26-11-a-look-inside-nariman-house-5461816/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20181126090200",
+   "url": "https://indianexpress.com/article/26-11/stories-of-strength/26-11-mumbai-attack-anniversary-live-updates-amitabh-bachchan-devendra-fadnavis-stories-of-strength-5464393/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20191020184831",
+   "url": "https://indianexpress.com/article/26-11/stories-of-strength/2611-stories-of-strength-peace-in-because-peace-in-will-lead-to-peace-out-4397353/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20181125002433",
+   "url": "https://indianexpress.com/article/26-11/stories-of-strength/mumbai-attack-anniversary-fifth-column-a-decade-since-26-11-5463073/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20190208162423",
+   "url": "https://indianexpress.com/article/armyday/indian-army-capf-crpf-bsf-itbp-nsg-ndrf-5575422/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20190520081706",
+   "url": "https://indianexpress.com/article/auto-travel/bajaj-auto-defies-market-sentiment-slips-nearly-3-in-early-trade-5737569/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20190121122713",
+   "url": "https://indianexpress.com/article/auto-travel/bmw-launches-all-new-x4-model-in-india-check-price-specifications-5548650/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20180909045554",
+   "url": "https://indianexpress.com/article/auto-travel/cars/buggati-limited-series-edition-divo-sold-out-5326146/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20210531200903",
+   "url": "https://indianexpress.com/article/auto-travel/cars/how-electric-car-designers-are-reimagining-iconic-grilles-7337590/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20210620194810",
+   "url": "https://indianexpress.com/article/auto-travel/cars/mercedes-benz-rolls-out-made-in-india-glc-3057027/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20191024025222",
+   "url": "https://indianexpress.com/article/auto-travel/cars/volkswagen-deal-gives-some-diesel-car-owners-buyback-option-4438086/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20190909001429",
+   "url": "https://indianexpress.com/article/auto-travel/evelot-launches-indias-first-electric-quad-bike-e-scooters-5966736/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20181021210410",
+   "url": "https://indianexpress.com/article/auto-travel/himachal-pradesh-to-float-tender-electric-buses-within-fortnight-5409165/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20191010130114",
+   "url": "https://indianexpress.com/article/auto-travel/kia-motors-sales-units-september-bookings-6062647/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20190801093728",
+   "url": "https://indianexpress.com/article/auto-travel/maruti-suzuki-india-july-sales-5869205/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20181223125409",
+   "url": "https://indianexpress.com/article/auto-travel/novel-battery-could-charge-electric-vehicles-within-minutes-5506062/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20210330132529",
+   "url": "https://indianexpress.com/article/auto-travel/sponsored-auto-travel/har-boond-mein-bachat-tata-motors-brings-in-value-differentiation-in-bsvi-products-with-5l-turbotronn-engine-2-7244898/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20180208000832",
+   "url": "https://indianexpress.com/article/auto-travel/tata-motors-new-projects-leading-to-significant-uptick-in-cv-demand-5055490/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20191108160214",
+   "url": "https://indianexpress.com/article/bangalore/national-anthem-issue-bengaluru-police-file-fir-search-for-persons-involved-6108398/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20180113180127",
+   "url": "https://indianexpress.com/article/beyond-the-news/pm-modi-in-lucknow-for-yoga-day-why-it-is-politically-important-for-bjp-4713287/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20181028041027",
+   "url": "https://indianexpress.com/article/blogs/bengaluru-mass-molestation-sexual-assault-dear-chief-minister-siddaramaiah-sack-your-imbecilic-home-minister-g-parameshwara-4456582/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20190821132611",
+   "url": "https://indianexpress.com/article/blogs/growing-out-of-the-cocoon-2992228/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20200612063017",
+   "url": "https://indianexpress.com/article/blogs/nepal-envoy-deep-kumar-upadhyay-recalled-kp-sharma-oli-why-shoot-the-messenger-2790505/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20210828052911",
+   "url": "https://indianexpress.com/article/blogs/sports-blogs/bajrang-punia-neeraj-chopra-athletes-pakistan-propaganda-and-dirty-agenda-7474617/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20190721110520",
+   "url": "https://indianexpress.com/article/blogs/the-day-after-diwali-an-asthmatics-side-of-the-story-breath-by-painful-breath-3732438/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20180508155432",
+   "url": "https://indianexpress.com/article/bollywood/vicky-kaushal-on-his-role-in-raazi-5168373/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20210713081221",
+   "url": "https://indianexpress.com/article/books-and-literature/a-book-on-the-rise-of-indian-americans-inspired-by-kamala-harris-7402095/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20210803065357",
+   "url": "https://indianexpress.com/article/books-and-literature/a-road-not-taken-verified-cormac-mccarthy-account-is-fake-7435752/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20201108135747",
+   "url": "https://indianexpress.com/article/books-and-literature/actor-sameera-reddy-to-make-her-debut-as-an-author-7013150/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20211230060130",
+   "url": "https://indianexpress.com/article/books-and-literature/amanda-gorman-writes-end-of-year-poem-new-days-lyric-7697717/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20200616012944",
+   "url": "https://indianexpress.com/article/books-and-literature/ananya-pandays-favourite-book-is-chitra-banerjee-divakarunis-the-palace-of-illusions-6450296/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20211023091516",
+   "url": "https://indianexpress.com/article/books-and-literature/arundhathi-subramaniam-women-minority-india-spiritual-lineage-latest-book-women-who-wear-only-themselves-7586109/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20200824165730",
+   "url": "https://indianexpress.com/article/books-and-literature/author-lucy-ellmann-wins-james-tait-black-prize-for-ducks-newburyport-6566416/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20201119064515",
+   "url": "https://indianexpress.com/article/books-and-literature/barack-obama-memoir-off-to-record-setting-start-in-sales-7056852/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20201101032851",
+   "url": "https://indianexpress.com/article/books-and-literature/bhopal-based-literary-arts-fest-to-go-online-6908676/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20210720130627",
+   "url": "https://indianexpress.com/article/books-and-literature/book-captures-struggles-of-doctors-tough-relationship-with-patients-7413574/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20200911181638",
+   "url": "https://indianexpress.com/article/books-and-literature/book-on-batla-house-encounter-media-trial-builds-public-perception-case-outcome-becomes-immaterial-6589896/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20211209125015",
+   "url": "https://indianexpress.com/article/books-and-literature/book-sales-authors-publishers-followers-unreliable-7664512/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20200729112847",
+   "url": "https://indianexpress.com/article/books-and-literature/booker-longlist-2020-hilary-mantel-avni-doshi-6527034/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20201119085016",
+   "url": "https://indianexpress.com/article/books-and-literature/boris-johnson-greta-thunberg-to-be-parodied-in-the-first-ever-beano-comic-targeted-at-adults-7057089/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20210716180139",
+   "url": "https://indianexpress.com/article/books-and-literature/centre-for-fiction-longlist-7408007/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20201224110728",
+   "url": "https://indianexpress.com/article/books-and-literature/christmas-reading-list-7116903/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20200326070400",
+   "url": "https://indianexpress.com/article/books-and-literature/coronavirus-book-sales-6332318/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20201101025920",
+   "url": "https://indianexpress.com/article/books-and-literature/days-of-reckoning-arundhati-roy-book-6868939/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20210812105123",
+   "url": "https://indianexpress.com/article/books-and-literature/dolly-parton-and-james-patterson-are-working-9-to-5-on-a-novel-7450078/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20200407120831",
+   "url": "https://indianexpress.com/article/books-and-literature/dylan-thomas-prize-shortlist-6351623/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20201030013541",
+   "url": "https://indianexpress.com/article/books-and-literature/enola-holmes-5-instances-of-famous-stories-re-told-from-womens-perspectives-6629806/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20210608103131",
+   "url": "https://indianexpress.com/article/books-and-literature/fiction-memoirs-poems-spring-from-1000-word-challenge-7349072/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20200727133453",
+   "url": "https://indianexpress.com/article/books-and-literature/four-year-book-deal-525745/"
+  },
+  {
+   "variety": "indian",
+   "source": "The Indian Express",
+   "timestamp": "20211126094743",
+   "url": "https://indianexpress.com/article/books-and-literature/ghazala-wahab-book-born-a-muslim-some-truths-about-islam-in-india-7640965/"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210618122115",
+   "url": "https://www.livemint.com/news/1-lakh-youth-to-be-trained-under-customized-programme-for-frontline-workers-11624017270426.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20211022005210",
+   "url": "https://www.livemint.com/news/business-of-life/-covid-19-is-double-trouble-for-the-himalayan-population-11596706275035.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210929033346",
+   "url": "https://www.livemint.com/news/business-of-life/aggressive-women-vs-passionate-men-negotiating-a-tricky-serve-1542119869428.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200925075757",
+   "url": "https://www.livemint.com/news/business-of-life/bootcamps-are-fixing-the-coder-shortage-in-india-11598197912508.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210304180943",
+   "url": "https://www.livemint.com/news/business-of-life/digital-premieres-to-take-a-back-seat-as-cinemas-reopen-11614880348951.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20211130142118",
+   "url": "https://www.livemint.com/news/business-of-life/forgiveness-why-it-s-important-1541281956208.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20211015234014",
+   "url": "https://www.livemint.com/news/business-of-life/how-olympic-swimmer-anthony-ervin-rose-fell-and-rose-again-1541809276513.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210319045129",
+   "url": "https://www.livemint.com/news/business-of-life/leaders-need-to-absorb-fear-in-the-face-of-uncertainty/amp-11616084526336.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200716235611",
+   "url": "https://www.livemint.com/news/business-of-life/mint-lite-bengaluru-lockdown-oil-prices-un-hunger-report-other-news/amp-11594742411034.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200901020723",
+   "url": "https://www.livemint.com/news/business-of-life/mint-lite-covid-tally-abe-health-musk-s-big-reveal-india-uk-bus-others-11598544027398.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210107142354",
+   "url": "https://www.livemint.com/news/business-of-life/mint-lite-grammy-awards-hong-kong-crackdown-who-veganism-more-11609949648334.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20201206134503",
+   "url": "https://www.livemint.com/news/business-of-life/mint-lite-india-sip-inflow-un-covid-session-wfh-new-species-others-11606928223591.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210323192007",
+   "url": "https://www.livemint.com/news/business-of-life/mint-lite-new-zealand-oz-travel-bubble-india-net-zero-by-2050-more-11616427855776.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210125215818",
+   "url": "https://www.livemint.com/news/business-of-life/mint-lite-turkey-greece-talks-agent-orange-case-indian-drugmakers-more/amp-11611590463294.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200819020100",
+   "url": "https://www.livemint.com/news/business-of-life/ninjacart-s-10-000-steps-of-efficiency-from-farm-to-doorstep-11597588590708.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20211203194646",
+   "url": "https://www.livemint.com/news/business-of-life/premium-sound-1542031054135.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210119160237",
+   "url": "https://www.livemint.com/news/business-of-life/step-out-talk-and-listen-to-innovate/amp-11610636205885.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210106185149",
+   "url": "https://www.livemint.com/news/business-of-life/the-most-de-stressing-room-in-your-house-isn-t-a-room/amp-11609955080497.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20211205203728",
+   "url": "https://www.livemint.com/news/business-of-life/visual-aids-for-a-vocal-beginning-1540612645349.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210926030838",
+   "url": "https://www.livemint.com/news/business-of-life/yolo-fomo-jomo-why-gens-y-and-z-quit-1567429692504.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20201004071000",
+   "url": "https://www.livemint.com/news/delhi-govt-provided-over-60-000-oximeters-to-covid-19-patients-data-11601217980428.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210105072202",
+   "url": "https://www.livemint.com/news/georgias-senate-runoff-how-will-the-election-work-and-who-is-running-11609827982122.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210611054932",
+   "url": "https://www.livemint.com/news/india-far-ahead-of-us-in-financial-innovation-american-lawmaker-11623385754620.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20191209233623",
+   "url": "https://www.livemint.com/news/india/-a-fire-trap-delhi-building-had-one-door-was-full-of-combustible-material/amp-11575823163092.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200606203603",
+   "url": "https://www.livemint.com/news/india/-big-city-school-dreams-shattered-for-migrants-kids-as-families-move-back-home-11590341447144.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20201106134430",
+   "url": "https://www.livemint.com/news/india/-covid-19-pandemic-will-remain-a-watershed-in-history-like-wwii-pm-modi-at-india-italy-virtual-summit-11604669390089.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210612225236",
+   "url": "https://www.livemint.com/news/india/-efforts-on-to-increase-testing-to-1-mn-a-day/amp-11595899521664.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20201212055230",
+   "url": "https://www.livemint.com/news/india/-historic-pm-wani-scheme-will-revolutionise-tech-world-pm-modi-on-public-wi-fi-access-plan/amp-11607531304427.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20201101093553",
+   "url": "https://www.livemint.com/news/india/-india-must-offer-competitive-investment-incentives-to-attract-supply-chains-11604210870499.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200923220007",
+   "url": "https://www.livemint.com/news/india/-kashmir-still-a-burning-issue-turkish-president-erdogan-at-unga-2020-11600823006212.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200130184413",
+   "url": "https://www.livemint.com/news/india/-man-vs-wild-suffered-only-scratches-during-shoot-says-rajinikanth/amp-11580272563881.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200921024033",
+   "url": "https://www.livemint.com/news/india/-no-less-glorious-than-the-pyramids-or-the-taj-anand-mahindra-on-bihar-canal-man-11600062773960.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20190611182322",
+   "url": "https://www.livemint.com/news/india/-online-beggar-in-uae-makes-50-000-in-17-days/amp-1560157355321.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20190718143246",
+   "url": "https://www.livemint.com/news/india/-railways-needs-to-raise-capacity-to-handle-passenger-freight-traffic-1563353735503.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200502091659",
+   "url": "https://www.livemint.com/news/india/-shramik-special-train-fare-priced-at-sleeper-class-ticket-free-meals-provided/amp-11588343353971.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200712070745",
+   "url": "https://www.livemint.com/news/india/-there-s-a-vaccine-you-possess-anand-mahindra-to-amitabh-bachchan/amp-11594526165727.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20201027215519",
+   "url": "https://www.livemint.com/news/india/-we-are-working-day-and-night-india-races-to-have-coronavirus-vaccine-by-15th-august/amp-11593929050424.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200906173004",
+   "url": "https://www.livemint.com/news/india/-you-are-not-maharashtra-i-ll-come-to-mumbai-on-9-sept-kangana-to-raut-11599410040299.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200627162216",
+   "url": "https://www.livemint.com/news/india/1-330-fresh-covid-19-cases-in-delhi-take-tally-past-26-000-death-toll-at-708/amp-11591374645393.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200412011554",
+   "url": "https://www.livemint.com/news/india/10-000-people-in-bangalore-stamped-in-2-days-amid-rising-coronavirus-cases-11585041990507.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20201003100503",
+   "url": "https://www.livemint.com/news/india/10-things-you-must-know-about-atal-tunnel-world-s-longest-underground-highway-11600584472514.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210217035327",
+   "url": "https://www.livemint.com/news/india/103-coronavirus-cases-detected-in-one-bengaluru-apartment-complex-11613530580362.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210202060131",
+   "url": "https://www.livemint.com/news/india/12-children-in-maharashtra-given-sanitiser-instead-of-polio-drops-11612243830122.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210521235132",
+   "url": "https://www.livemint.com/news/india/13-naxals-killed-in-encounter-in-maharashtra-s-gadchiroli-11621600786022.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200605171718",
+   "url": "https://www.livemint.com/news/india/14-new-coronavirus-cases-reported-in-jharkhand-as-of-8-00-am-may-17/amp-11589687590847.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200512052425",
+   "url": "https://www.livemint.com/news/india/15-new-covid-19-cases-detected-in-telangana-ap-s-numbers-rise-by-56/amp-11588874251453.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20190920210001",
+   "url": "https://www.livemint.com/news/india/16-killed-in-blast-in-punjab-firecracker-factory-sunny-deol-expresses-grief/amp-1567600031436.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200411083538",
+   "url": "https://www.livemint.com/news/india/176-new-coronavirus-cases-reported-in-mp-as-of-8-00-am-apr-11/amp-11586574558998.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20210122052023",
+   "url": "https://www.livemint.com/news/india/1991-reforms-aimed-at-more-than-just-bop-crisis/amp-11611247422369.html"
+  },
+  {
+   "variety": "indian",
+   "source": "Mint",
+   "timestamp": "20200509142433",
+   "url": "https://www.livemint.com/news/india/2-liquor-addicts-die-after-trying-to-quench-thirst-with-sanitisers-11588647864583.html"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20180822015458",
+   "url": "https://www.bbc.co.uk/news/uk-10205174"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20201109010424",
+   "url": "https://www.bbc.co.uk/news/uk-10675653"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20180712070328",
+   "url": "https://www.bbc.co.uk/news/uk-10750077"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20180616074900",
+   "url": "https://www.bbc.co.uk/news/uk-10812825"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20191221152930",
+   "url": "https://www.bbc.co.uk/news/uk-10879273"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20181121233250",
+   "url": "https://www.bbc.co.uk/news/uk-10933191"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20201109025411",
+   "url": "https://www.bbc.co.uk/news/uk-10997724"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20210219062600",
+   "url": "https://www.bbc.co.uk/news/uk-11067286"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20210614232204",
+   "url": "https://www.bbc.co.uk/news/uk-11123834"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20201109034035",
+   "url": "https://www.bbc.co.uk/news/uk-11190583"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20201109031915",
+   "url": "https://www.bbc.co.uk/news/uk-11270257"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20190116132124",
+   "url": "https://www.bbc.co.uk/news/uk-11346001"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20191019003034",
+   "url": "https://www.bbc.co.uk/news/uk-11399273"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20190921131035",
+   "url": "https://www.bbc.co.uk/news/uk-11452171"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20200815032846",
+   "url": "https://www.bbc.co.uk/news/uk-11506500"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20201109033315",
+   "url": "https://www.bbc.co.uk/news/uk-11560312"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20190628150722",
+   "url": "https://www.bbc.co.uk/news/uk-11617421"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20181122173315",
+   "url": "https://www.bbc.co.uk/news/uk-11653639"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20201109003246",
+   "url": "https://www.bbc.co.uk/news/uk-11683903"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20200203110602",
+   "url": "https://www.bbc.co.uk/news/uk-11707316"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20200808084929",
+   "url": "https://www.bbc.co.uk/news/uk-11741867"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20181113235026",
+   "url": "https://www.bbc.co.uk/news/uk-11762838"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20210306170438",
+   "url": "https://www.bbc.co.uk/news/uk-11792706"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20210302090859",
+   "url": "https://www.bbc.co.uk/news/uk-11826256"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20181027030312",
+   "url": "https://www.bbc.co.uk/news/uk-11857820"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20211025142457",
+   "url": "https://www.bbc.co.uk/news/uk-11916549"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20190820043014",
+   "url": "https://www.bbc.co.uk/news/uk-11962415"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20180101004855",
+   "url": "https://www.bbc.co.uk/news/uk-11990088"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20191017003106",
+   "url": "https://www.bbc.co.uk/news/uk-12029464"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20201112031346",
+   "url": "https://www.bbc.co.uk/news/uk-12078056"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20200217232849",
+   "url": "https://www.bbc.co.uk/news/uk-12105654"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20190718050700",
+   "url": "https://www.bbc.co.uk/news/uk-12168715"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20210408175629",
+   "url": "https://www.bbc.co.uk/news/uk-12210403"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20210126002815",
+   "url": "https://www.bbc.co.uk/news/uk-12289294"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20190922144848",
+   "url": "https://www.bbc.co.uk/news/uk-12349621"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20201130024043",
+   "url": "https://www.bbc.co.uk/news/uk-12401756"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20190630003436",
+   "url": "https://www.bbc.co.uk/news/uk-12476706"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20210125031047",
+   "url": "https://www.bbc.co.uk/news/uk-12534020"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20201112021353",
+   "url": "https://www.bbc.co.uk/news/uk-12591591"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20191119180818",
+   "url": "https://www.bbc.co.uk/news/uk-12644723"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20210611011659",
+   "url": "https://www.bbc.co.uk/news/uk-12700802"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20190120220041",
+   "url": "https://www.bbc.co.uk/news/uk-12764039"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20210314191921",
+   "url": "https://www.bbc.co.uk/news/uk-12856002"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20191023031530",
+   "url": "https://www.bbc.co.uk/news/uk-12908241"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20201112004754",
+   "url": "https://www.bbc.co.uk/news/uk-13002740"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20190721111126",
+   "url": "https://www.bbc.co.uk/news/uk-13097243"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20190120191614",
+   "url": "https://www.bbc.co.uk/news/uk-13161431"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20181110175744",
+   "url": "https://www.bbc.co.uk/news/uk-13236617"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20201111205125",
+   "url": "https://www.bbc.co.uk/news/uk-13325440"
+  },
+  {
+   "variety": "british",
+   "source": "BBC News",
+   "timestamp": "20191207102534",
+   "url": "https://www.bbc.co.uk/news/uk-13389147"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211024022058",
+   "url": "https://www.independent.co.uk/news/uk/1-000-police-drafted-to-animal-port-1566585.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20190522210743",
+   "url": "https://www.independent.co.uk/news/uk/7-ways-british-people-are-actually-helping-refugees-right-now-10485992.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211202225150",
+   "url": "https://www.independent.co.uk/news/uk/aberdeenshire-military-aberdeen-uk-government-people-b1968506.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211206002722",
+   "url": "https://www.independent.co.uk/news/uk/adverts-scotland-scottish-government-people-angela-constance-b1970297.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20190505214237",
+   "url": "https://www.independent.co.uk/news/uk/alan-henning-murder-outpouring-of-tributes-following-brutal-murder-of-salford-father-of-two-in-9774318.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211209002438",
+   "url": "https://www.independent.co.uk/news/uk/alton-towers-crash-rollercoster-crash-victim-vicky-balch-has-leg-amputated-10349679.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211222234211",
+   "url": "https://www.independent.co.uk/news/uk/andrew-lloyd-webber-cinderella-covid-omicron-chancellor-b1980278.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20210516041913",
+   "url": "https://www.independent.co.uk/news/uk/annie-teriba-alleged-victims-say-oxford-student-accused-rape-painting-herself-victim-a6699941.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20200408104401",
+   "url": "https://www.independent.co.uk/news/uk/appeal-after-distressed-teenage-girl-turns-up-at-police-station-in-kent-amid-unusual-set-of-a6830691.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211230031603",
+   "url": "https://www.independent.co.uk/news/uk/army-irish-minister-government-british-b1983763.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20200105205145",
+   "url": "https://www.independent.co.uk/news/uk/assisted-dying-bill-could-create-death-squads-of-doctors-cancer-specialist-says-9611014.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211223132552",
+   "url": "https://www.independent.co.uk/news/uk/ava-white-liverpool-mia-archbishop-tiktok-b1981366.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20201108162326",
+   "url": "https://www.independent.co.uk/news/uk/ban-hiv-positive-immigrants-entering-uk-proposed-immigration-bill-tory-mps-9097297.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20210423074351",
+   "url": "https://www.independent.co.uk/news/uk/battle-airlines-how-dirty-tricks-campaign-was-run-martyn-gregory-reports-ba-s-dirty-tricks-campaign-which-he-uncovered-producer-director-thames-television-s-week-programme-1478010.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20180624065521",
+   "url": "https://www.independent.co.uk/news/uk/bbc-rivers-of-blood-in-full-enoch-powell-speech-ian-mcdiarmid-radio-50-years-a8301476.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211205071649",
+   "url": "https://www.independent.co.uk/news/uk/belfast-security-measures-accepted-as-normal-people-in-belfast-have-become-accustomed-to-police-checks-and-the-ring-of-steel-which-protects-the-city-s-commercial-heart-david-mckittrick-reports-1562036.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211206170349",
+   "url": "https://www.independent.co.uk/news/uk/betterup-covid-apple-oprah-winfrey-b1970631.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211213211453",
+   "url": "https://www.independent.co.uk/news/uk/birmingham-b1975373.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20181103211700",
+   "url": "https://www.independent.co.uk/news/uk/blair-soft-pedals-over-reversing-br-privatisation-1567308.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20180406101710",
+   "url": "https://www.independent.co.uk/news/uk/bomb-offer-exposed-1561874.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211224200442",
+   "url": "https://www.independent.co.uk/news/uk/boris-johnson-chris-hopson-england-nhs-sajid-javid-b1981337.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211222182355",
+   "url": "https://www.independent.co.uk/news/uk/boris-johnson-government-omicron-nicola-sturgeon-wales-b1980982.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211214200415",
+   "url": "https://www.independent.co.uk/news/uk/boris-johnson-mps-covid-geoffrey-cliftonbrown-commons-b1976134.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211209003723",
+   "url": "https://www.independent.co.uk/news/uk/boris-johnson-plan-b-omicron-mps-sajid-javid-b1972579.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211215103150",
+   "url": "https://www.independent.co.uk/news/uk/boris-johnson-prime-minister-tory-mps-parliament-grant-shapps-b1976448.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211204181235",
+   "url": "https://www.independent.co.uk/news/uk/bough-criticises-newspaper-expose-1548759.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20190611225410",
+   "url": "https://www.independent.co.uk/news/uk/brexit-eu-referendum-racism-racial-abuse-hate-crime-polish-latest-leave-immigration-a7105746.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20190202045546",
+   "url": "https://www.independent.co.uk/news/uk/brexit-explained/brexit-vote-no-deal-pound-value-sterling-euro-dollar-exchange-rate-theresa-may-a8751896.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20181216173330",
+   "url": "https://www.independent.co.uk/news/uk/brexit-theresa-may-negotiations-eu-referendum-result-leave-europe-a7158516.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20210819170045",
+   "url": "https://www.independent.co.uk/news/uk/britain-s-narrowest-home-goes-sale-ps235-000-north-london-9707708.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20180817030109",
+   "url": "https://www.independent.co.uk/news/uk/british-coal-pit-in-9m-pounds-comeback-1428499.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20180402184807",
+   "url": "https://www.independent.co.uk/news/uk/british-soldier-dead-george-partridge-diving-accident-death-engineer-regiment-a8285086.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211022104012",
+   "url": "https://www.independent.co.uk/news/uk/brush-seller-leaves-pounds-10m-to-charity-1543148.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20200609013442",
+   "url": "https://www.independent.co.uk/news/uk/cabinet-office-is-least-diverse-of-all-ministerial-departments-new-report-reveals-a6979671.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211215070405",
+   "url": "https://www.independent.co.uk/news/uk/camilla-trussell-trust-charles-prince-of-wales-church-b1976092.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211201162428",
+   "url": "https://www.independent.co.uk/news/uk/caravan-park-fire-kills-two-children-and-an-adult-in-surrey-9949476.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20210924162336",
+   "url": "https://www.independent.co.uk/news/uk/casino-robbed-1455008.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20200620004419",
+   "url": "https://www.independent.co.uk/news/uk/cereal-killer-caf-protest-a-blow-against-gentification-or-hitting-the-wrong-target-a6670896.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211216164338",
+   "url": "https://www.independent.co.uk/news/uk/charles-royal-navy-prince-of-wales-devon-somerset-b1977465.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20210201204423",
+   "url": "https://www.independent.co.uk/news/uk/child-criminal-who-received-adult-justice-the-law-allows-any-child-over-10-years-of-age-to-be-tried-on-a-criminal-charge-david-connett-reports-1474240.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20191107102559",
+   "url": "https://www.independent.co.uk/news/uk/chocolate-tea-marmite-expats-food-abroad-poll-a9187946.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211202060213",
+   "url": "https://www.independent.co.uk/news/uk/christmas-day-swimmers-dive-into-freezing-british-waters-for-charity-9945021.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20181120222701",
+   "url": "https://www.independent.co.uk/news/uk/churchman-in-sex-case-convicted-1491695.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20210808210919",
+   "url": "https://www.independent.co.uk/news/uk/clocks-go-forward-why-daylight-saving-complete-waste-time-10138600.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211030035446",
+   "url": "https://www.independent.co.uk/news/uk/conservation-tales-of-ecology-and-the-unexpected-1312245.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20190612190527",
+   "url": "https://www.independent.co.uk/news/uk/convicted-mp-gets-state-funded-post-1459897.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211130234949",
+   "url": "https://www.independent.co.uk/news/uk/council-leader-suspended-bobbianne-mcleod-b1967105.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211223163017",
+   "url": "https://www.independent.co.uk/news/uk/covid-belfast-northern-ireland-bangladeshi-rebecca-black-b1981308.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20201123111449",
+   "url": "https://www.independent.co.uk/news/uk/covid-lockdown-christmas-tiers-meaning-b1760204.html"
+  },
+  {
+   "variety": "british",
+   "source": "The Independent",
+   "timestamp": "20211224153710",
+   "url": "https://www.independent.co.uk/news/uk/covid-people-nhs-office-for-national-statistics-nhs-england-b1982081.html"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190821193049",
+   "url": "https://nairametrics.com/2019/01/01/economy-on-backburner-in-president-buharis-new-year-message/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190519234258",
+   "url": "https://nairametrics.com/2019/01/08/this-is-what-you-get-if-you-buy-this-january-2019-fgn-savings-bond/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20210928050058",
+   "url": "https://nairametrics.com/2019/01/14/market-economic-insight-the-weekly-brief-january-7th-11th-2018/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190524082628",
+   "url": "https://nairametrics.com/2019/01/17/nigerians-are-underbanked-tayo-oviosu/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190823101935",
+   "url": "https://nairametrics.com/2019/01/22/cbn-leaves-interest-rate-and-other-variables-unchanged/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20201108003244",
+   "url": "https://nairametrics.com/2019/01/25/may-baker-nigeria-plc-lists-additional-ordinary-shares-on-nse/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190819192437",
+   "url": "https://nairametrics.com/2019/01/29/mtn-nigeria-files-suit-against-kogi-state-government/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190915230250",
+   "url": "https://nairametrics.com/2019/02/02/bhh-podcast-andelas-100-million-reasons-to-smile/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190921053903",
+   "url": "https://nairametrics.com/2019/02/06/diamond-bank-customers-to-benefit-a-lot-from-merger-with-access-bank/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190418015942",
+   "url": "https://nairametrics.com/2019/02/11/court-warns-against-conclusion-of-9mobile-acquisition/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190719001644",
+   "url": "https://nairametrics.com/2019/02/14/who-will-win-nigerias-2019-presidential-election/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190609151527",
+   "url": "https://nairametrics.com/2019/02/20/bhh-podcast-how-do-smes-navigate-the-digital-marketing-landscape/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190716050433",
+   "url": "https://nairametrics.com/2019/02/25/stocks-to-watch-on-the-nse-week-to-date-march-1-2019/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190721032152",
+   "url": "https://nairametrics.com/2019/03/01/nnpc-says-over-48bn-investment-opportunities-in-nigerias-oil-and-gas-sector-exist/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190330084732",
+   "url": "https://nairametrics.com/2019/03/06/bulls-takes-a-bow-despite-positive-seplat-and-gt-results/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190716050135",
+   "url": "https://nairametrics.com/2019/03/10/visionscape-defaults-on-a-n4-5-billion-bond-coupon-payment/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190323035327",
+   "url": "https://nairametrics.com/2019/03/14/gt-bank-fy-2018-investor-call-highlights/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190401063611",
+   "url": "https://nairametrics.com/2019/03/19/access-bank-plc-holds-signing-ceremony-for-n15-billion-green-bond-issuance/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20210924111824",
+   "url": "https://nairametrics.com/2019/03/21/firs-boss-tunde-fowler-denies-pushing-for-increase-in-value-added-tax/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190327110344",
+   "url": "https://nairametrics.com/2019/03/25/nigerias-biggest-export-may-not-be-oil-but-its-citizens/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190401065306",
+   "url": "https://nairametrics.com/2019/03/28/ecobank-trans-international-fy-2018-results/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190404064609",
+   "url": "https://nairametrics.com/2019/04/01/folasope-babasola-aiyesimojus-appointment-at-uac-of-nigeria-to-takes-effect/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20210413235427",
+   "url": "https://nairametrics.com/2019/04/03/ipman-threatens-to-sell-petrol-above-ex-depot-price/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190407143744",
+   "url": "https://nairametrics.com/2019/04/07/dangote-had-to-withdraw-10m-to-confirm-he-was-wealthy/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20191207215559",
+   "url": "https://nairametrics.com/2019/04/10/network-operators-struggle-to-keep-users-as-porting-continues/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190417083548",
+   "url": "https://nairametrics.com/2019/04/15/gsk-commits-to-nigeria-with-local-manufacturing-partnership-with-fidson-healthcare-plc/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190418104016",
+   "url": "https://nairametrics.com/2019/04/18/daily-update-investors-oversubscribe-one-year-t-bill-by-7-times-offer/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190824032757",
+   "url": "https://nairametrics.com/2019/04/23/what-you-need-to-know-about-portfolio-diversification/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190428112311",
+   "url": "https://nairametrics.com/2019/04/26/how-jos-inspired-finnish-entrepreneur-mira-mehta-to-establish-famous-tomato-jos/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190501053135",
+   "url": "https://nairametrics.com/2019/04/30/protest-breakout-today-in-computer-village-over-attempt-to-introduce-an-iyaoloja/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190506210007",
+   "url": "https://nairametrics.com/2019/05/03/mtn-appoints-sanusi-lamido-as-non-executive-director/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190509065125",
+   "url": "https://nairametrics.com/2019/05/07/things-to-consider-when-investing-in-shares-2/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190512162918",
+   "url": "https://nairametrics.com/2019/05/11/cwg-austine-okere-teaches-the-importance-of-hiring-the-right-staff/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190516175758",
+   "url": "https://nairametrics.com/2019/05/15/cost-gains-boost-dangote-sugars-q12019-earnings-and-margins/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190611140712",
+   "url": "https://nairametrics.com/2019/05/17/warnings-signs-as-depot-owners-lament-over-high-cost-of-fuel/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20210918181436",
+   "url": "https://nairametrics.com/2019/05/21/why-you-cant-buy-mtn-shares-nse/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190524210706",
+   "url": "https://nairametrics.com/2019/05/24/sticky-cost-structure-mars-profit-margins/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190527183453",
+   "url": "https://nairametrics.com/2019/05/27/stocks-to-watch-on-the-nigerian-stock-exchange-wtd-may-31-2019/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190611221245",
+   "url": "https://nairametrics.com/2019/05/31/breaking-sec-has-ordered-oandos-ceo-to-resign/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190611061404",
+   "url": "https://nairametrics.com/2019/06/06/azuri-technology-to-invest-26-million-equity-in-solar-power/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20201231215953",
+   "url": "https://nairametrics.com/2019/06/09/techno-oil-commences-mass-production-of-locally-made-gas-cylinders/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190921054000",
+   "url": "https://nairametrics.com/2019/06/12/union-bank-shareholders-endorse-n54-4-billion-balance-sheet-reduction/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190702081725",
+   "url": "https://nairametrics.com/2019/06/16/corporate-actions-on-the-nigerian-stock-exchange-wtd-june-21-2019/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190717132326",
+   "url": "https://nairametrics.com/2019/06/18/stakeholder-explains-why-fg-should-provide-tax-waivers-for-startups/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190917171934",
+   "url": "https://nairametrics.com/2019/06/20/ubers-rival-swvl-wants-to-expand-into-nigeria-but-commercial-buses-pose-a-threat/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20200916223730",
+   "url": "https://nairametrics.com/2019/06/24/breaking-emefiele-unveils-5-year-plan-targets-double-digit-growth/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190826062315",
+   "url": "https://nairametrics.com/2019/06/26/first-bank-to-redeem-450-million-notes-ahead-of-maturity/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190721094046",
+   "url": "https://nairametrics.com/2019/06/28/monetize-old-share-certificates-locate-missing-stocks/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190717132845",
+   "url": "https://nairametrics.com/2019/07/01/top-5-travel-destinations-this-summer/"
+  },
+  {
+   "variety": "nigerian",
+   "source": "Nairametrics",
+   "timestamp": "20190918224248",
+   "url": "https://nairametrics.com/2019/07/03/nigerias-54gene-raises-4-5-million-to-enable-drug-production-on-african-dna/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20211207203758",
+   "url": "https://www.graphic.com.gh/news/education/12-kumasi-polytechnic-students-sacked.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190410220351",
+   "url": "https://www.graphic.com.gh/news/education/83-shss-delay-reopening-due-to-lack-of-feeding-grant.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20210312002743",
+   "url": "https://www.graphic.com.gh/news/education/african-mining-services-supports-child-education.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190629195504",
+   "url": "https://www.graphic.com.gh/news/education/awep-educates-pupils-of-dawhyenya-methodist-b-basic-school-on-environmental-pollution.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190717090948",
+   "url": "https://www.graphic.com.gh/news/education/cape-coast-library-introduces-electronic-reader-tablets.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190720113615",
+   "url": "https://www.graphic.com.gh/news/education/conduct-research-into-alternative-energy-sources-technical-education-institutions-charged.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20210509082831",
+   "url": "https://www.graphic.com.gh/news/education/don-t-be-slaves-to-mobile-phone-social-media-tandoh-advices-teacher-trainees.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20200611192316",
+   "url": "https://www.graphic.com.gh/news/education/education-minister-opoku-prempeh-wins-harvard-award.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20200102204753",
+   "url": "https://www.graphic.com.gh/news/education/first-atlantic-bank-donates-classroom-block-to-cape-coast-school-for-the-deaf.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190326130445",
+   "url": "https://www.graphic.com.gh/news/education/ges-deploys-technology-to-hasten-salary-payments.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190723132629",
+   "url": "https://www.graphic.com.gh/news/education/ghana-news-130-graduate-from-bluecrest-college.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20201202125935",
+   "url": "https://www.graphic.com.gh/news/education/ghana-news-back-to-school-in-midst-of-covid-19-outbreak.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190327115809",
+   "url": "https://www.graphic.com.gh/news/education/ghana-news-fire-destroys-dormitories-of-st-charles-minor-seminary-students-sent-home.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20201202121510",
+   "url": "https://www.graphic.com.gh/news/education/ghana-news-govt-releases-gh-354m-as-professional-devt-allowance-covers-all-teachers.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20211014194833",
+   "url": "https://www.graphic.com.gh/news/education/ghana-news-let-s-strategise-to-improve-educational-standards-n-regional-house-of-chiefs.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190716043228",
+   "url": "https://www.graphic.com.gh/news/education/ghana-news-prez-elated-by-students-strides-in-international-competitions.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190730224435",
+   "url": "https://www.graphic.com.gh/news/education/ghana-news-stakeholders-deliberate-on-new-tertiary-institutions-admission-system.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190813124901",
+   "url": "https://www.graphic.com.gh/news/education/ghana-news-uhas-estate-developer-to-address-accommodation-needs.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190403125823",
+   "url": "https://www.graphic.com.gh/news/education/ghana-news-writing-exam-questions-on-chalkboards-not-new-education-ministry.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190225235043",
+   "url": "https://www.graphic.com.gh/news/education/ghananews-gij-will-tighten-admission-requirements-rector.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190927035313",
+   "url": "https://www.graphic.com.gh/news/education/gnat-gives-november-ultimatum-for-payment-of-arrears.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20201107063548",
+   "url": "https://www.graphic.com.gh/news/education/graduate-teacher-recruitment-priority-for-special-teachers-high-demand-subject-areas.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190717125623",
+   "url": "https://www.graphic.com.gh/news/education/incorporate-anti-corruption-studies-in-schools-new-year-school.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20191009150218",
+   "url": "https://www.graphic.com.gh/news/education/knust-admits-22-011-fresh-students.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20191207173422",
+   "url": "https://www.graphic.com.gh/news/education/learning-skills-to-showcase-invention-and-innovation-at-5th-science-fair-on-may-25.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190808192810",
+   "url": "https://www.graphic.com.gh/news/education/motivate-teachers-for-better-results.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20191017170311",
+   "url": "https://www.graphic.com.gh/news/education/ngo-presents-smartphones-to-ges-to-boost-mobile-school-report-card.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20200110154027",
+   "url": "https://www.graphic.com.gh/news/education/only-2018-graduate-trainee-teachers-will-be-posted-ministry-of-education.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20191212134607",
+   "url": "https://www.graphic.com.gh/news/education/politics-ruining-education-system-aquinas-asst-head.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20211206195544",
+   "url": "https://www.graphic.com.gh/news/education/promote-open-distance-learning-prof-alabi-entreats-govt.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20210212154634",
+   "url": "https://www.graphic.com.gh/news/education/round-two-of-the-triple-s-challenge-held-in-accra.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20191009161701",
+   "url": "https://www.graphic.com.gh/news/education/six-unit-classroom-block-for-krobo-1-2-primary-school.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190922133809",
+   "url": "https://www.graphic.com.gh/news/education/students-of-zamse-senior-tech-sent-home-for-rioting.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20210416133801",
+   "url": "https://www.graphic.com.gh/news/education/teachers-parents-appeal-for-free-data.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190719123803",
+   "url": "https://www.graphic.com.gh/news/education/two-sign-mou-to-train-students-in-practical-skills.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190511164723",
+   "url": "https://www.graphic.com.gh/news/education/umat-organises-2nd-annual-public-lecture-on-governance.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20210818183959",
+   "url": "https://www.graphic.com.gh/news/education/utag-taking-steps-to-end-strike-returning-to-negotiation-table.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20210309095908",
+   "url": "https://www.graphic.com.gh/news/education/wassce-league-table-mfantsipim-achimota-presec-aburi-girls-out-of-top-10.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20210217122432",
+   "url": "https://www.graphic.com.gh/news/education/zenith-college-students-fume-over-graduation-delay.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20210811113847",
+   "url": "https://www.graphic.com.gh/news/general-news/10-year-old-allegedly-hangs-himself-in-kumasi.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190829100501",
+   "url": "https://www.graphic.com.gh/news/general-news/13-persons-arrested-over-attack-on-police-officers-in-northern-region.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190326144928",
+   "url": "https://www.graphic.com.gh/news/general-news/157-foreign-trained-ghanaian-doctors-fail-medical-dental-council-exams.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20180125160102",
+   "url": "https://www.graphic.com.gh/news/general-news/19-granted-bail-in-kwabenya-police-station-case.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20210209112212",
+   "url": "https://www.graphic.com.gh/news/general-news/2-die-2-injured-in-wenchi-motorcycles-crash.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20210921045724",
+   "url": "https://www.graphic.com.gh/news/general-news/2-week-ultimatum-for-kpeshie-lagoon-encroachers.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20200215142805",
+   "url": "https://www.graphic.com.gh/news/general-news/22-year-old-herbalist-remanded-for-defiling-girl-11.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20190711140129",
+   "url": "https://www.graphic.com.gh/news/general-news/2nd-african-evidence-to-action-conference-opens-at-university-of-ghana.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20180417123606",
+   "url": "https://www.graphic.com.gh/news/general-news/3-former-ministers-face-cid-over-alleged-double-salary-issue.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20201027212753",
+   "url": "https://www.graphic.com.gh/news/general-news/3-sda-students-boycott-wassce-twi-exam-slated-for-saturday.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "Graphic Online",
+   "timestamp": "20210623125115",
+   "url": "https://www.graphic.com.gh/news/general-news/35-foreigners-grabbed-for-online-fraud.html"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210301230730",
+   "url": "https://www.myjoyonline.com/007-james-bond-pop-up-channel-makes-grand-return-to-m-net-movies/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20211208014250",
+   "url": "https://www.myjoyonline.com/1-teacher-1-laptop-we-dont-want-locally-assembled-laptops-aggrieved-teachers/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210302042113",
+   "url": "https://www.myjoyonline.com/10-meter-wall-collapses-at-sofoline-interchange-project/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210301040815",
+   "url": "https://www.myjoyonline.com/10-traits-men-look-for-in-a-girlfriend/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210510083216",
+   "url": "https://www.myjoyonline.com/100-year-old-shipwreck-remains-wash-up-on-north-carolina-coast/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210225054618",
+   "url": "https://www.myjoyonline.com/11-ways-he-subconsciously-proves-his-true-undying-love-for-you/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210120134953",
+   "url": "https://www.myjoyonline.com/12-things-we-know-about-the-ghana-athletics-assoc-vs-natl-sports-authority-power-struggle/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210217061445",
+   "url": "https://www.myjoyonline.com/13-more-die-of-covid-19-active-cases-now-7850/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210226015651",
+   "url": "https://www.myjoyonline.com/14000-government-workers-face-january-salary-delays/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210831194012",
+   "url": "https://www.myjoyonline.com/15-travel-books-that-will-change-the-way-you-see-the-world/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210128082838",
+   "url": "https://www.myjoyonline.com/16-year-old-girl-allegedly-undergoes-100-cosmetic-procedures-in-3-years/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210716000611",
+   "url": "https://www.myjoyonline.com/18-major-achievements-by-second-lady-samira-bawumia-listed/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20211230214430",
+   "url": "https://www.myjoyonline.com/193-students-of-tamale-technical-university-rusticated-for-examination-malpractice/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210516095919",
+   "url": "https://www.myjoyonline.com/2-arrested-for-reporting-to-polling-station-drunk/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20211103184327",
+   "url": "https://www.myjoyonline.com/2-dead-after-7-storey-fall-at-abba-tribute-concert/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210128053441",
+   "url": "https://www.myjoyonline.com/2-injured-in-accident-near-akatsi-south-district-assembly/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210116183331",
+   "url": "https://www.myjoyonline.com/2-sacked-appointees-yet-to-refund-clothing-allowance-they-still-took-for-6mnths/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210615060521",
+   "url": "https://www.myjoyonline.com/20-girls-to-benefit-from-captain-one-golf-society-kids-project-in-kumasi/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210420125250",
+   "url": "https://www.myjoyonline.com/2010-census-should-be-devoid-of-partisan-politics-enumerators-told/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210301064454",
+   "url": "https://www.myjoyonline.com/2016-vgma-dblack-tips-stonebwoy-to-win-artiste-of-the-year/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210306025446",
+   "url": "https://www.myjoyonline.com/2019-edition-of-social-media-week-launched-in-accra/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210921014006",
+   "url": "https://www.myjoyonline.com/2020-census-delayed-new-date-to-be-announced/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210302180845",
+   "url": "https://www.myjoyonline.com/2020-vgma-it-was-re-union-for-nakorex/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210512050026",
+   "url": "https://www.myjoyonline.com/2021-budget-should-increase-taxes-on-tobacco-alcoholic-beverages-vald/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210602121216",
+   "url": "https://www.myjoyonline.com/2021-population-and-housing-census-activities-to-begin-3rd-week-in-june/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20211130225954",
+   "url": "https://www.myjoyonline.com/2022-budget-minoritys-concerns-will-be-addressed-finance-minister/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210421214406",
+   "url": "https://www.myjoyonline.com/20th-anniversary-multimedia-kumasi-returns-home-to-where-the-dream-started/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210210060004",
+   "url": "https://www.myjoyonline.com/23-schools-in-greater-accra-record-active-covid-19-cases/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210531025143",
+   "url": "https://www.myjoyonline.com/25-year-old-jailed-for-stealing-zoomlion-vehicle/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20211016123921",
+   "url": "https://www.myjoyonline.com/29-ghanaian-women-use-internet-6-less-than-men-report/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20211210064025",
+   "url": "https://www.myjoyonline.com/3-basic-schools-in-eastern-region-win-jan-binder-awards-for-clean-green-environment/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20211024094356",
+   "url": "https://www.myjoyonline.com/3-illegal-miners-die-in-a-pit-at-akyem-apinamang/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210519001128",
+   "url": "https://www.myjoyonline.com/3-people-in-norway-treated-for-unusual-symptoms-after-astrazeneca-covid-19-shots/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20211125084103",
+   "url": "https://www.myjoyonline.com/3-things-extroverts-need-to-know-about-loving-an-introvert/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20201229105020",
+   "url": "https://www.myjoyonline.com/30-year-old-man-drowns-at-aboadze/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210110231859",
+   "url": "https://www.myjoyonline.com/33-year-old-businessman-allegedly-killed-over-gold/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210420011038",
+   "url": "https://www.myjoyonline.com/381-contacts-of-6-coronavirus-patients-traced-ghana-health-service/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210313213309",
+   "url": "https://www.myjoyonline.com/3rd-year-upsa-student-stabbed-to-death-by-boyfriend/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210117121247",
+   "url": "https://www.myjoyonline.com/4-military-men-5-civilians-arrested-for-robbery/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210116233745",
+   "url": "https://www.myjoyonline.com/4-year-old-boy-washed-away-by-floods-at-ahwiaa/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210328164942",
+   "url": "https://www.myjoyonline.com/421-jhs-final-year-girls-out-of-school-after-covid-19-break/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20211027010428",
+   "url": "https://www.myjoyonline.com/4syte-music-video-awards-2019-glamorous-looks-from-the-red-carpet/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210423101740",
+   "url": "https://www.myjoyonline.com/5-foods-that-will-actually-improve-your-sex-life/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210730212347",
+   "url": "https://www.myjoyonline.com/5-okyeman-environmental-task-force-members-charged-with-robbery-and-unlawful-possession-of-firearms/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210515092317",
+   "url": "https://www.myjoyonline.com/5-togolese-arrested-at-aflao-after-registering-for-new-ghanaian-voters-id/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20211204142057",
+   "url": "https://www.myjoyonline.com/500-million-barrel-erin-block-claim-false-gnpc-ceo/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210117054133",
+   "url": "https://www.myjoyonline.com/55-year-old-solomon-kusi-named-2020-national-best-farmer/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20211206114011",
+   "url": "https://www.myjoyonline.com/6-arrested-for-illegal-ak47-transaction-police/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20211127110033",
+   "url": "https://www.myjoyonline.com/6-paramilitary-soldiers-sentenced-to-death-in-sudan/"
+  },
+  {
+   "variety": "ghanaian",
+   "source": "MyJoyOnline",
+   "timestamp": "20210804152758",
+   "url": "https://www.myjoyonline.com/6-years-of-activism-and-protection-for-children-in-the-digital-space-the-story-of-child-online-africa/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200102131246",
+   "url": "https://www.the-star.co.ke/news/2020-01-01-12-samburu-pupils-to-benefit-from-equitys-wings-to-fly/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200106154024",
+   "url": "https://www.the-star.co.ke/news/2020-01-05-eabl-to-collect-branded-bottles-in-keroche-suit/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200108144449",
+   "url": "https://www.the-star.co.ke/news/2020-01-07-cop-ku-student-deny-stealing-sh3m-alcohol-from--africa-spirits/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200108161740",
+   "url": "https://www.the-star.co.ke/news/2020-01-08-miguna-saga-is-the-height-of-impunity/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200111140304",
+   "url": "https://www.the-star.co.ke/news/2020-01-10-athi-river-residents-decry-delay-in-implementing-report-on-pollution/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200113141227",
+   "url": "https://www.the-star.co.ke/news/2020-01-12-dpp-wants-sonkos-bail-cancelled/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200115192956",
+   "url": "https://www.the-star.co.ke/news/2020-01-14-frequent-reshuffles-at-ministry-of-health-bad-uhuru-told/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200116134139",
+   "url": "https://www.the-star.co.ke/news/2020-01-15-the-undying-beauty-of-the-maasai-mara/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200118144813",
+   "url": "https://www.the-star.co.ke/news/2020-01-17-babu-owino-arrested-over-shooting-incident-in-kilimanis-b-club/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200119131602",
+   "url": "https://www.the-star.co.ke/news/2020-01-18-uhuru-raila-to-speak-about-handshake-in-washington-next-month/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200121170214",
+   "url": "https://www.the-star.co.ke/news/2020-01-20-raila-pens-emotional-tribute-on-jaramogis-anniversary/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200122150929",
+   "url": "https://www.the-star.co.ke/news/2020-01-21-top-5-5-ruto-allies-bbi-about-turn-bitange-love-story-employers-erotic-demands/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200124131816",
+   "url": "https://www.the-star.co.ke/news/2020-01-23-bbi-forum-at-mombasa-is-only-for-coast-people-governors-warn/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200125140009",
+   "url": "https://www.the-star.co.ke/news/2020-01-24-dci-kinoti-tells-off-sarah-cohen-asks-her-to-stop-sideshows/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200126132324",
+   "url": "https://www.the-star.co.ke/news/2020-01-25-turn-bbi-into-a-party-mp-kamket/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200128153630",
+   "url": "https://www.the-star.co.ke/news/2020-01-27-ruto-allies-in-jubilee-to-hold-bbi-rallies-countering-railas-team/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200129162148",
+   "url": "https://www.the-star.co.ke/news/2020-01-28-student-from-china-quarantined-in-coronavirus-scare/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200130152726",
+   "url": "https://www.the-star.co.ke/news/2020-01-29-uhuru-came-to-bahati-to-reprimand-bully-me--mp-ngujiri/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200201130031",
+   "url": "https://www.the-star.co.ke/news/2020-01-31-burma-meat-businessman-arrested-in-cattle-theft-syndicate/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200202130204",
+   "url": "https://www.the-star.co.ke/news/2020-02-01-photos-fire-razes-stalls-at-gikomba-market-yet-again/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200204150253",
+   "url": "https://www.the-star.co.ke/news/2020-02-03-lover-of-murdered-german-tourist-remanded-14-days/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200205163830",
+   "url": "https://www.the-star.co.ke/news/2020-02-04-mzee-moi-died-14-times-before-his-actual-death-lee-njiru/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200206155615",
+   "url": "https://www.the-star.co.ke/news/2020-02-05-nairobi-womens-hospital-blacklisted-by-all-insurers-pending-probe-aki/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200207132932",
+   "url": "https://www.the-star.co.ke/news/2020-02-06-smoker-suffers-burns-after-boat-explodes-in-lamu/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200208153843",
+   "url": "https://www.the-star.co.ke/news/2020-02-08-court-reduces-death-sentence-to-25-years-for-man-who-killed-fiancee-in-lodging/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200211171347",
+   "url": "https://www.the-star.co.ke/news/2020-02-10-kenyans-free-to-view-mois-body-for-an-extra-hour-parliament/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200212152224",
+   "url": "https://www.the-star.co.ke/news/2020-02-11-red-caps-maasai-beads-pomp-and-colour-at-moi-service-at-nyayo-stadium/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200213174205",
+   "url": "https://www.the-star.co.ke/news/2020-02-12-sameer-africa-employee-charged-with-stealing-tyres/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200214164348",
+   "url": "https://www.the-star.co.ke/news/2020-02-13-who-repatriation-guidelines-to-fight-coronavirus-spread/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200216161116",
+   "url": "https://www.the-star.co.ke/news/2020-02-15-rare-white-baby-rhino-discovered-in-nairobi-national-park/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200218144616",
+   "url": "https://www.the-star.co.ke/news/2020-02-17-lamu-abductees-released-after-month-in-captivity/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200219124654",
+   "url": "https://www.the-star.co.ke/news/2020-02-18-our-work-ends-at-investigations-says-ipoa/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200220164223",
+   "url": "https://www.the-star.co.ke/news/2020-02-19-top-5-5-nyoro-nominates-deputy-negative-coronavirus-tests-kenyan-in-race-for-commonwealth-award/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200222162445",
+   "url": "https://www.the-star.co.ke/news/2020-02-21-ex-kdf-soldier-peter-mugure-denied-bail-in-syombua-murder/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200223141703",
+   "url": "https://www.the-star.co.ke/news/2020-02-22-yatani-says-new-census-data-key-for-investors/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200224162849",
+   "url": "https://www.the-star.co.ke/news/2020-02-24-rba-in-fresh-bid-to-block-early-retirees-from-pension-funds/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200226182703",
+   "url": "https://www.the-star.co.ke/news/2020-02-25-why-are-you-always-angry-ledama-blames-ruto-for-his-arrest/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200228165522",
+   "url": "https://www.the-star.co.ke/news/2020-02-27-100-kenya-power-staff-sacked-over-criminal-activities/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200229150755",
+   "url": "https://www.the-star.co.ke/news/2020-02-28-kebs-contests-consent-over-impounded-goods/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200302133233",
+   "url": "https://www.the-star.co.ke/news/2020-03-01-four-firms-to-set-up-sh435-million-desalination-systems/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200303160626",
+   "url": "https://www.the-star.co.ke/news/2020-03-02-us-tv-host-steve-harvey-looking-for-kenyan-artist-after-pencil-drawing/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200305164425",
+   "url": "https://www.the-star.co.ke/news/2020-03-04-kisii-family-with-rare-eye-condition-gets-help-after-star-article/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200306160347",
+   "url": "https://www.the-star.co.ke/news/2020-03-05-young-single-women-magistrates-shouldnt-touch-child-custody--kaluma/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200309180633",
+   "url": "https://www.the-star.co.ke/news/2020-03-08-dont-be-misused-by-politicians-dp-ruto-tells-civil-servants/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200311152124",
+   "url": "https://www.the-star.co.ke/news/2020-03-10-dpp-wants-nomination-of-mwenda-quashed/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200312132232",
+   "url": "https://www.the-star.co.ke/news/2020-03-11-mombasa-orders-soap-sanitisers-in-schools-workplaces/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200314140234",
+   "url": "https://www.the-star.co.ke/news/2020-03-13-irish-tourists-trapped-in-hyacinth-choked-lake-for-8-hours/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200317171523",
+   "url": "https://www.the-star.co.ke/news/2020-03-16-covid-19-kenya-admits-20-patients-after-three-positive-cases/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200317174943",
+   "url": "https://www.the-star.co.ke/news/2020-03-17-we-must-all-cooperate-with-state-to-defeat-virus/"
+  },
+  {
+   "variety": "kenyan",
+   "source": "The Star (Kenya)",
+   "timestamp": "20200320133733",
+   "url": "https://www.the-star.co.ke/news/2020-03-19-defilement-suspect-denied-freedom-to-bury-mother/"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190102011350",
+   "url": "https://www.npr.org/2019/01/01/677390110/from-campbells-to-kellogg-s-classic-brands-are-feeling-the-crunch"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190101222915",
+   "url": "https://www.npr.org/2019/01/01/680667744/you-better-own-this-how-rami-malek-came-to-embody-freddie-mercury"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190101104154",
+   "url": "https://www.npr.org/2019/01/01/681239353/lawmakers-hope-new-house-day-care-will-keep-staff-on-capitol-hill"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190101112216",
+   "url": "https://www.npr.org/2019/01/01/681368083/california-housing-development-is-a-disaster-waiting-to-happen"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190101112225",
+   "url": "https://www.npr.org/2019/01/01/681368141/calif-law-requires-documents-involving-police-shootings-to-be-made-public"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190101115917",
+   "url": "https://www.npr.org/2019/01/01/681372663/tuesday-january-1st-2019"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190101173654",
+   "url": "https://www.npr.org/2019/01/01/681396879/fifteen-are-dead-after-landslide-in-indonesia"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190101234300",
+   "url": "https://www.npr.org/2019/01/01/681429911/right-wing-populist-jair-bolsonaro-sworn-in-as-president-of-brazil"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190102024708",
+   "url": "https://www.npr.org/2019/01/01/681442490/what-some-of-the-men-felled-by-the-metoo-movement-are-doing-now"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190102130104",
+   "url": "https://www.npr.org/2019/01/01/681442532/how-the-byrds-sweetheart-of-the-rodeo-became-a-classic-50-years-after-its-debut"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190103070713",
+   "url": "https://www.npr.org/2019/01/02/667063727/senate-confirms-trumps-census-bureau-director-nominee-steven-dillingham"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20200219124011",
+   "url": "https://www.npr.org/2019/01/02/679142670/americas-other-anthems"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190102130625",
+   "url": "https://www.npr.org/2019/01/02/681453958/unexpected-ways-the-government-shutdown-might-affect-you"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190102130502",
+   "url": "https://www.npr.org/2019/01/02/681535232/legendary-chocolatiers-leave-war-torn-syria-for-hungary"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190102143725",
+   "url": "https://www.npr.org/2019/01/02/681535274/major-trade-deal-takes-effect-without-u-s-participation"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190102181515",
+   "url": "https://www.npr.org/2019/01/02/681547346/democrats-announce-major-changes-to-u-s-house-rules"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190102201609",
+   "url": "https://www.npr.org/2019/01/02/681596386/after-romney-says-trump-has-caused-dismay-around-the-world-trump-hits-back"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190103020735",
+   "url": "https://www.npr.org/2019/01/02/681643633/from-use-of-power-to-mistrust-in-government-1968-lessons-still-resonate"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190104070524",
+   "url": "https://www.npr.org/2019/01/02/681744978/does-the-good-guy-with-a-gun-tagline-work-if-that-guy-is-black"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190102235054",
+   "url": "https://www.npr.org/2019/01/02/681752242/even-with-minimum-wage-increases-theres-a-huge-gap-in-the-cost-of-living"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190103144830",
+   "url": "https://www.npr.org/2019/01/02/681752284/fans-of-an-iconic-philly-rail-sign-are-rallying-to-save-it-from-retirement"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190103015800",
+   "url": "https://www.npr.org/2019/01/02/681775230/kentucky-police-escort-fresh-doughnuts-after-krispy-kreme-truck-fire"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190103141353",
+   "url": "https://www.npr.org/2019/01/03/679167999/cia-chief-pushes-for-more-spies-abroad-surveillance-makes-that-harder"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190103100706",
+   "url": "https://www.npr.org/2019/01/03/681825762/china-becomes-first-country-to-land-on-far-side-of-moon-state-media-announces"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190103214944",
+   "url": "https://www.npr.org/2019/01/03/681851493/does-it-matter-where-you-go-to-college-the-answer-it-depends"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190103141714",
+   "url": "https://www.npr.org/2019/01/03/681851549/standoff-trump-wants-5-billion-for-wall-democrats-offer-1-3-for-border-security"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190103161050",
+   "url": "https://www.npr.org/2019/01/03/681857132/north-korean-ambassador-to-italy-goes-into-hiding-says-intelligence-agency"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190103155827",
+   "url": "https://www.npr.org/2019/01/03/681877909/sailboat-from-u-s-teens-doomed-record-attempt-is-found-drifting-off-australia"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190104134552",
+   "url": "https://www.npr.org/2019/01/03/681931439/miguel-zen-n-feat-spektral-quartet-tiny-desk-concert"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190104003200",
+   "url": "https://www.npr.org/2019/01/03/681956995/number-of-migrant-deaths-in-mediterranean-fell-in-2018"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190104031139",
+   "url": "https://www.npr.org/2019/01/03/681995983/pennsylvania-makes-a-case-for-dairy-with-a-huge-butter-sculpture"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190104010913",
+   "url": "https://www.npr.org/2019/01/03/682021448/one-of-the-first-votes-of-the-new-congress-will-be-a-democratic-effort-to-end-sh"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190105063804",
+   "url": "https://www.npr.org/2019/01/03/682021516/the-most-expensive-u-s-soccer-player-ever-prepares-to-head-to-england"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190104140341",
+   "url": "https://www.npr.org/2019/01/03/682063015/weekly-roundup-thursday-january-3"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20200729144744",
+   "url": "https://www.npr.org/2019/01/04/678227272/what-it-looks-like-to-have-a-record-number-of-women-in-the-house-of-representatitch"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190719213926",
+   "url": "https://www.npr.org/2019/01/04/681969993/economists-on-screen-episode-4-stockholm"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190104102317",
+   "url": "https://www.npr.org/2019/01/04/682106384/police-release-sketch-of-man-wanted-in-slaying-of-child-in-texas"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190104135128",
+   "url": "https://www.npr.org/2019/01/04/682133688/u-s-faces-a-policy-dilemma-in-afghanistan-stay-or-leave"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190104135635",
+   "url": "https://www.npr.org/2019/01/04/682133730/partial-government-shutdown-hits-2-week-mark-and-counting"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190104134548",
+   "url": "https://www.npr.org/2019/01/04/682133774/partial-government-shutdown-hooks-alaskas-fishing-industry"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190104214056",
+   "url": "https://www.npr.org/2019/01/04/682168487/remembering-israeli-author-and-peace-activist-amos-oz"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190104194912",
+   "url": "https://www.npr.org/2019/01/04/682199762/7-killed-in-fiery-florida-wreck-including-5-children-headed-to-disney-world"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190105061909",
+   "url": "https://www.npr.org/2019/01/04/682268106/weekly-wrap-nancy-pelosis-return-retail-s-2019-outlook-what-s-the-deal-with-cbd"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190105002925",
+   "url": "https://www.npr.org/2019/01/04/682349993/former-industry-executives-hold-top-spots-in-several-federal-departments"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190105002949",
+   "url": "https://www.npr.org/2019/01/04/682350045/how-the-curious-case-of-paul-whelan-is-unfolding-between-the-u-s-and-russia"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190105002959",
+   "url": "https://www.npr.org/2019/01/04/682350087/what-fashion-trends-to-watch-in-2019"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190105172729",
+   "url": "https://www.npr.org/2019/01/05/682174745/fresh-air-weekend-vice-filmmaker-adam-mckay-driverless-cars"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190105172809",
+   "url": "https://www.npr.org/2019/01/05/682314361/freed-from-copyright-these-classic-works-are-yours-to-adapt"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190105135014",
+   "url": "https://www.npr.org/2019/01/05/682374202/an-eerie-silence-where-federal-land-agency-workers-are-furloughed"
+  },
+  {
+   "variety": "american",
+   "source": "NPR",
+   "timestamp": "20190105172238",
+   "url": "https://www.npr.org/2019/01/05/682394153/love-airline-food-united-has-the-cookbook-just-for-you"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190102014616",
+   "url": "https://www.cnn.com/2019/01/01/asia/hong-kong-democracy-benny-tai-intl/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190101184407",
+   "url": "https://www.cnn.com/2019/01/01/opinions/michelle-obama-most-admired-woman-mitchell/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190101204525",
+   "url": "https://www.cnn.com/2019/01/01/politics/positive-train-control-deadline/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190102011859",
+   "url": "https://www.cnn.com/2019/01/01/us/government-shutdown-national-parks-toilets-services/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190102134458",
+   "url": "https://www.cnn.com/2019/01/02/asia/emperor-akihito-final-new-years-speech-record-numbers-intl/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190102223208",
+   "url": "https://www.cnn.com/2019/01/02/entertainment/bob-einstein-dead/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190103001634",
+   "url": "https://www.cnn.com/2019/01/02/football/mo-salah-mido-egypt-liverpool-manchester-city-premier-league-spt-intl-gbr/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190102185732",
+   "url": "https://www.cnn.com/2019/01/02/investing/gas-prices-oil-economy-trump/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190102145829",
+   "url": "https://www.cnn.com/2019/01/02/opinions/navy-sailor-kiss-backlash-gets-it-wrong-campoamor/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190103010127",
+   "url": "https://www.cnn.com/2019/01/02/politics/donald-trump-democratic-house/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190103010111",
+   "url": "https://www.cnn.com/2019/01/02/politics/north-carolina-election-board-district-9-hearing-postpone/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190103020030",
+   "url": "https://www.cnn.com/2019/01/02/politics/trump-stock-market-anxiety/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190103033215",
+   "url": "https://www.cnn.com/2019/01/02/us/college-football-live-mascots-explainer-trnd/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190102224754",
+   "url": "https://www.cnn.com/2019/01/02/us/teen-shoots-friend-takes-own-life-trnd/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190103070525",
+   "url": "https://www.cnn.com/2019/01/03/asia/indonesia-anak-krakatau-satellite-images-intl/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190103080922",
+   "url": "https://www.cnn.com/2019/01/03/china/china-jack-the-ripper-gao-chengyong-executed-intl/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190104030538",
+   "url": "https://www.cnn.com/2019/01/03/entertainment/notebook-musical/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190104120453",
+   "url": "https://www.cnn.com/2019/01/03/health/no-deal-brexit-university-risks-gbr-intl/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190104062621",
+   "url": "https://www.cnn.com/2019/01/03/media/reliable-sources-01-03-18/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190104002934",
+   "url": "https://www.cnn.com/2019/01/03/perspectives/apple-china-warning/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190104002712",
+   "url": "https://www.cnn.com/2019/01/03/politics/drug-prices-trump/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190103181646",
+   "url": "https://www.cnn.com/2019/01/03/politics/impeachment-house-democrats-brad-sherman-trump/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190103121048",
+   "url": "https://www.cnn.com/2019/01/03/politics/nancy-pelosi-house-speaker-vote-new-congress/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190104064431",
+   "url": "https://www.cnn.com/2019/01/03/politics/trump-cabinet-meeting-afghanistan-soviet-union/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190103193910",
+   "url": "https://www.cnn.com/2019/01/03/sport/rugby-world-cup-south-africa-fagmie-solomons-spt-intl/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190103090634",
+   "url": "https://www.cnn.com/2019/01/03/us/cleveland-clinic-resident-anti-semitic-tweets/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190103171331",
+   "url": "https://www.cnn.com/2019/01/03/us/russia-paul-whelan-espionage-charge/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190104121239",
+   "url": "https://www.cnn.com/2019/01/04/asia/china-pla-navy-railgun-intl/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190104193152",
+   "url": "https://www.cnn.com/2019/01/04/entertainment/britney-spears-hiatus-dad-health/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190104132826",
+   "url": "https://www.cnn.com/2019/01/04/health/diet-exercise-weight-loss/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190104103050",
+   "url": "https://www.cnn.com/2019/01/04/investing/premarket-stocks-trading/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190105014457",
+   "url": "https://www.cnn.com/2019/01/04/politics/congress-open-kids-on-floor/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190104184538",
+   "url": "https://www.cnn.com/2019/01/04/politics/hillary-clinton-2020-meetings/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190104183427",
+   "url": "https://www.cnn.com/2019/01/04/politics/mike-pence-pay-raise-shutdown/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190105014659",
+   "url": "https://www.cnn.com/2019/01/04/politics/senate-syria-debate/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190105000814",
+   "url": "https://www.cnn.com/2019/01/04/sport/jared-allen-nfl-curling-team-spt-intl/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190104223343",
+   "url": "https://www.cnn.com/2019/01/04/us/florida-girl-sat-controversy/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190105215035",
+   "url": "https://www.cnn.com/2019/01/05/europe/france-protests/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190105134147",
+   "url": "https://www.cnn.com/2019/01/05/politics/dhs-border-control-presentation/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190106024907",
+   "url": "https://www.cnn.com/2019/01/05/sport/mikaela-shiffrin-skiing-world-cup-slalom-zagreb-spt-intl/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190105221438",
+   "url": "https://www.cnn.com/2019/01/05/us/weather-channel-app-suit/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190106185700",
+   "url": "https://www.cnn.com/2019/01/06/entertainment/kevin-spacey-arraign-nantucket-assault/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190106145502",
+   "url": "https://www.cnn.com/2019/01/06/middleeast/saudi-divorce-text-intl/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190106115200",
+   "url": "https://www.cnn.com/2019/01/06/politics/kevin-sweeney-resigns/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190106115152",
+   "url": "https://www.cnn.com/2019/01/06/us/shutdown-tsa-officer-family-impact/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190107191553",
+   "url": "https://www.cnn.com/2019/01/07/business/kroger-microsoft-cashierless-stores/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190107130813",
+   "url": "https://www.cnn.com/2019/01/07/entertainment/glenn-close-golden-globes-speech/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190107100224",
+   "url": "https://www.cnn.com/2019/01/07/health/flumist-not-as-effective-as-flu-shot-study/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190107211322",
+   "url": "https://www.cnn.com/2019/01/07/media/networks-trump-border-security-speech/index.html"
+  },
+  {
+   "variety": "american",
+   "source": "CNN",
+   "timestamp": "20190107130722",
+   "url": "https://www.cnn.com/2019/01/07/politics/alexandria-ocasio-cortez-trump-racist/index.html"
+  }
+ ]
+}

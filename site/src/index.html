@@ -1,66 +1,39 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chisel | A plain writing check for drafts written with AI</title>
-<meta name="description" content="Paste a draft and see the words that make it read like a machine wrote it: leftover chat replies, unfilled blanks, stock phrases. Your text stays in your browser.">
-<link rel="canonical" href="https://chisel.extrafemi.com/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Chisel | A plain writing check">
-<meta property="og:description" content="See the words that make a draft read like a machine wrote it. Open source, and your text stays in your browser.">
-<meta property="og:url" content="https://chisel.extrafemi.com/">
-<meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#1537c4">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/text.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-<script type="module" src="/app.js"></script>
-</head>
+{{HEAD}}
 <body>
-<a class="skip" href="#main">Skip to the content</a>
-<header class="bar">
-  <a class="brand" href="/">Chisel</a>
-  <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span><span class="sr">Menu</span></button>
-  <nav id="nav" aria-label="Main">
-    <a href="#try">Try it</a>
-    <a href="#catches">What it catches</a>
-    <a href="#strengths">Strengths</a>
-    <a href="#limits">Limits</a>
-    <a href="#use">Use it</a>
-    <a href="https://research.extrafemi.com/read/chisel">Paper</a>
-    <a href="https://github.com/obasaolorunfemi-ai/chisel">GitHub</a>
-  </nav>
-</header>
+{{HEADER}}
 
 <main id="main">
   <section class="hero" aria-labelledby="h-hero">
     <div class="hero-copy">
       <h1 id="h-hero">Find the words to cut.</h1>
       <div>
-        <p class="lead">Chisel marks what makes a draft read like a machine wrote it, and says why. Your text stays in your browser.</p>
-        <button type="button" class="btn" id="own">Check my own draft</button>
-      </div>
-    </div>
-
-    <div class="stage" id="try" data-ui>
-      <div class="pane">
-        <label for="draft">Your draft</label>
-        <textarea id="draft" spellcheck="false" rows="13">{{SAMPLE}}</textarea>
-        <div class="controls">
-          <button type="button" id="fix" class="btn">Apply the safe fixes</button>
-          <button type="button" id="restore" class="btn quiet" hidden>Restore my text</button>
-          <button type="button" id="clear" class="btn quiet">Clear</button>
+        <p class="lead">Chisel marks what makes a draft read like a machine wrote it, and says why. It works in your browser. No account, no code, and nothing you paste is sent anywhere.</p>
+        <div class="cta">
+          <a class="btn" href="/check/">Check a draft</a>
+          <a class="btn ghost" href="/developers/">For developers</a>
         </div>
       </div>
-      <div class="pane marked-pane">
-        <h2 class="pane-title">Marked</h2>
-        <p id="summary" class="summary" role="status"></p>
-        <div id="marked" class="marked" tabindex="0" aria-label="Your draft with signs marked"></div>
+    </div>
+    <div class="specimen" aria-labelledby="h-spec">
+      <p class="spec-label" id="h-spec">{{SPECIMEN_COUNT}} marks in one short paragraph, made by Chisel itself</p>
+      <p class="spec-text">{{SPECIMEN}}</p>
+      <ul class="legend" aria-label="What the colours mean">
+        <li><mark class="m-unambiguous">Unambiguous</mark> cut it</li>
+        <li><mark class="m-strong">Strong</mark> rewrite with the fact</li>
+        <li><mark class="m-weak">Weak</mark> take a second look</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="news" id="news" aria-labelledby="h-news">
+    <div class="intro reveal">
+      <h2 id="h-news">Scores are accusing people.</h2>
+      <p>Closed AI detectors give a number and no reason. Writers, students and whole kinds of English have paid for it. Chisel quotes every mark and says why.</p>
+    </div>
+    <div class="loop" data-ui>
+      <div class="loop-belt">
+{{NEWS}}
       </div>
-      <noscript><p class="pane">The check runs in your browser, so it needs JavaScript. The command line tool further down does the same job.</p></noscript>
-      <ol id="notes" class="notes" aria-label="Why each part is marked"></ol>
     </div>
   </section>
 
@@ -81,18 +54,12 @@
   <section class="catches" id="catches" aria-labelledby="h-catches">
     <div class="intro reveal">
       <h2 id="h-catches">What it catches</h2>
-      <p>Switch any line off and the marks in your draft above change with it.</p>
+      <p>{{RULE_COUNT}} rules in six families, from pack {{PACK_VERSION}}. Open a family to see every rule in it, and whether it is rising or fading.</p>
     </div>
-    <ul class="switches">
-{{BANDS}}
+    <ul class="drops">
+{{CATCHES}}
     </ul>
-    <details class="all">
-      <summary>See all {{RULE_COUNT}} rules in pack {{PACK_VERSION}}</summary>
-      <p>The rules come from the public Wikipedia guide to the signs of AI writing and from the pattern lists of two open source projects. Words go out of fashion as models change, so each one says whether it is rising or fading.</p>
-      <div class="rules">
-{{GROUPS}}
-      </div>
-    </details>
+    <p class="drops-note">The rules come from the public Wikipedia guide to the signs of AI writing and from the pattern lists of two open source projects. Words go out of fashion as models change, so the rules update themselves.</p>
   </section>
 
   <section class="strengths" id="strengths" aria-labelledby="h-strengths">
@@ -127,49 +94,12 @@
     </div>
   </section>
 
-  <section class="use" id="use" aria-labelledby="h-use">
-    <div class="use-copy reveal">
-      <h2 id="h-use">Run it yourself.</h2>
-      <p>Free and open source, with no other dependencies. It fetches new rules by itself, at most once a day, and still works offline.</p>
-    </div>
-    <div class="first-step reveal" data-ui>
-      <div class="segmented" role="group" aria-label="How you want to use it">
-        <button type="button" data-tab="lib" aria-pressed="true">In code</button>
-        <button type="button" data-tab="cli" aria-pressed="false">Command line</button>
-      </div>
-      <div data-panel="lib">
-<pre><code id="c-lib">npm install @extrafemi-ai/chisel
-
-import { createChisel } from '@extrafemi-ai/chisel';
-const chisel = createChisel();
-await chisel.refresh(); // new rules, if any
-for (const f of chisel.lint(draft).findings) {
-  console.log(f.line, f.severity, f.text);
-}</code></pre>
-      </div>
-      <div data-panel="cli" hidden>
-<pre><code id="c-cli">npx @extrafemi-ai/chisel lint draft.md</code></pre>
-      </div>
-      <button type="button" class="btn dark" id="copy">Copy</button>
-      <p class="copied" role="status"></p>
-    </div>
+  <section class="go" aria-labelledby="h-go">
+    <h2 id="h-go" class="reveal">Paste a draft. See every mark and the reason for it.</h2>
+    <a class="btn dark big" href="/check/">Check a draft</a>
   </section>
 </main>
 
-<footer>
-  <svg class="blocks" viewBox="0 0 612 160" role="img" aria-label="Chisel" preserveAspectRatio="xMidYMax meet">
-    <g class="b"><path d="M0 28 28 0H98V160H0Z"/><path d="M102 40 122 20H200V160H102Z"/><path d="M204 60 224 40H262V160H204Z"/><path d="M266 12 290 0H364V160H266Z" transform="translate(0 0)"/><path d="M368 34 390 12H466V160H368Z"/><path d="M470 52 492 30H612V160H470Z"/></g>
-    <g class="l"><text x="49" y="140">C</text><text x="151" y="140">h</text><text x="233" y="140">i</text><text x="315" y="140">s</text><text x="417" y="140">e</text><text x="541" y="140">l</text></g>
-  </svg>
-  <div class="foot-row">
-    <p>Open source under the MIT licence, from <a href="https://labs.extrafemi.com">Extrafemi Labs</a>.</p>
-    <nav aria-label="Footer">
-      <a href="https://research.extrafemi.com/read/chisel">Technical paper</a>
-      <a href="https://github.com/obasaolorunfemi-ai/chisel">Source code</a>
-      <a href="https://www.npmjs.com/package/@extrafemi-ai/chisel">npm package</a>
-      <a href="https://github.com/obasaolorunfemi-ai/chisel/security">Report a security problem</a>
-    </nav>
-  </div>
-</footer>
+{{FOOTER}}
 </body>
 </html>

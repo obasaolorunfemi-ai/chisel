@@ -1,0 +1,79 @@
+{{HEAD}}
+<body class="checker">
+{{HEADER}}
+
+<main id="main">
+  <section class="page-head" aria-labelledby="h-check">
+    <h1 id="h-check">Check a draft</h1>
+    <p class="lead">Paste your writing below. Chisel marks what reads like a machine wrote it and says why, so you know what to change. It runs in this page: nothing you paste is sent anywhere.</p>
+  </section>
+
+  <div class="desk" data-ui>
+    <section class="sheet write" aria-labelledby="h-write">
+      <div class="sheet-head">
+        <h2 id="h-write"><span class="step">1</span> Your writing</h2>
+        <div class="tools">
+          <button type="button" class="btn quiet small" id="sample">Use the example</button>
+          <label class="btn quiet small file">Open a text file<input type="file" id="file" accept=".txt,.md,.markdown,text/plain,text/markdown"></label>
+          <button type="button" class="btn quiet small" id="clear">Clear</button>
+        </div>
+      </div>
+      <label for="draft" class="sr">Your writing</label>
+      <textarea id="draft" spellcheck="true" rows="14" placeholder="Paste or type your writing here.">{{SAMPLE}}</textarea>
+      <p class="meta" id="words" aria-live="polite"></p>
+      <div class="field"{{ENGLISH_HIDDEN}}>
+        <label for="variety">My English</label>
+        <span class="select"><select id="variety" aria-describedby="variety-help"><option value="">Any kind</option>{{VARIETIES}}</select></span>
+        <p id="variety-help">Words that are ordinary in your English stay marked but never count as a strong sign.</p>
+      </div>
+      <details class="drop settings">
+        <summary><strong>What to look for</strong><span>All six families are on. Add a house style if you write for one.</span></summary>
+        <ul class="switches">
+{{SWITCHES}}
+        </ul>
+      </details>
+    </section>
+
+    <section class="sheet result" aria-labelledby="h-result">
+      <div class="sheet-head">
+        <h2 id="h-result"><span class="step">2</span> What Chisel found</h2>
+      </div>
+      <p id="summary" class="summary" role="status"></p>
+      <ul class="tally" aria-label="Marks by strength">
+        <li class="t-unambiguous"><b id="n-unambiguous">0</b> unambiguous<span>cut them</span></li>
+        <li class="t-strong"><b id="n-strong">0</b> strong<span>rewrite with the fact</span></li>
+        <li class="t-weak"><b id="n-weak">0</b> weak<span>worth a second look</span></li>
+      </ul>
+      <div id="marked" class="marked" tabindex="0" aria-label="Your writing with signs marked. Select a mark to see why."></div>
+      <div class="controls">
+        <button type="button" id="fix" class="btn">Apply the safe fixes</button>
+        <button type="button" id="restore" class="btn quiet" hidden>Undo</button>
+        <button type="button" id="copy-text" class="btn quiet">Copy my writing</button>
+      </div>
+      <p class="meta" id="copied" role="status"></p>
+    </section>
+
+    <noscript><p class="sheet">The check runs in your browser, so it needs JavaScript switched on.</p></noscript>
+
+    <section class="sheet why" aria-labelledby="h-why">
+      <div class="sheet-head">
+        <h2 id="h-why"><span class="step">3</span> Why each part is marked</h2>
+        <p class="meta">Select a mark in your writing to jump to its reason.</p>
+      </div>
+      <ol id="notes" class="notes"></ol>
+    </section>
+  </div>
+
+  <section class="mind" aria-labelledby="h-mind">
+    <h2 id="h-mind">Before you act on a mark</h2>
+    <div class="tiles">
+      <div class="tile"><h3>A mark is not proof</h3><p>People write these phrases too. A mark says the wording is worth another look, never who wrote it.</p></div>
+      <div class="tile"><h3>Fix the point, not only the word</h3><p>A stock phrase often hides a missing fact. Put the fact in, and the phrase goes by itself.</p></div>
+      <div class="tile"><h3>No score, on purpose</h3><p>Chisel never gives a percentage. Scores without reasons are how people get wrongly accused.</p></div>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}
+</body>
+</html>

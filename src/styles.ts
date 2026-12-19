@@ -92,3 +92,39 @@ export function marketingStyle(o: MarketingStyleOptions = {}): Profile {
 }
 
 function uniq(xs: string[]): string[] { const seen = new Set<string>(); return xs.filter((x) => { const k = x.trim().toLowerCase(); if (!k || seen.has(k)) return false; seen.add(k); return true; }); }
+
+/* A style for writing that American readers will read. It is about audience, not about AI and not about correct English.
+   Every item here is correct in the kinds of English that use it, such as Nigerian, Ghanaian, Kenyan, Indian or British English.
+   Some American readers take a few of them, "delve" most of all, as a sign that a machine wrote the text. That is their reading,
+   not a fact about the writer, so the style is opt in, its findings are weak, and it never makes a check fail. */
+const AMERICAN: { id: string; pattern: string; use: string; note?: string }[] = [
+  { id: 'delve', pattern: '\\bdelv(?:e|es|ed|ing)\\b', use: '"look at", "go into" or "study"', note: 'Since 2024 many American readers take "delve" as a sign of AI writing, though it is ordinary in Nigerian and other formal English.' },
+  { id: 'kindly', pattern: '\\bkindly\\s+(?:send|note|find|revert|confirm|advise|forward|let|share|reply|respond|call|contact|ensure|treat|do)\\b', use: '"please"' },
+  { id: 'do-the-needful', pattern: '\\bdo\\s+the\\s+needful\\b', use: 'say what you need done' },
+  { id: 'revert', pattern: '\\brevert(?:ing)?\\s+(?:back\\s+)?to\\s+(?:me|us|you|him|her|them)\\b', use: '"reply to" or "get back to"' },
+  { id: 'prepone', pattern: '\\bprepon(?:e|ed|es|ing)\\b', use: '"bring forward" or "move up"' },
+  { id: 'updation', pattern: '\\bupdation\\b', use: '"update" or "updating"' },
+  { id: 'discuss-about', pattern: '\\bdiscuss(?:es|ed|ing)?\\s+about\\b', use: '"discuss" on its own' },
+  { id: 'as-at', pattern: '\\bas\\s+at\\s+(?:\\d|today|now|the\\s+end|the\\s+close|january|february|march|april|may|june|july|august|september|october|november|december)', use: '"as of"' },
+];
+
+export interface AmericanReadersOptions {
+  /** The name shown in findings. Default "american readers". */
+  name?: string;
+  /** Leave items out by id, for example ["kindly"]. */
+  except?: string[];
+}
+
+/** Opt in. Marks words and phrases American readers may find unusual, or read as machine written, with the usual American wording.
+ *  Findings are weak and say they are about the audience. Nothing here is a sign of AI, and nothing here is wrong English. */
+export function americanReaders(o: AmericanReadersOptions = {}): Profile {
+  const skip = new Set(o.except ?? []);
+  return {
+    name: o.name ?? 'american readers',
+    constructions: AMERICAN.filter((a) => !skip.has(a.id)).map((a) => ({
+      id: a.id, pattern: a.pattern, max: 0, severity: 'weak' as const,
+      sign: 'Wording American readers may find unusual',
+      message: `${a.note ? `${a.note} ` : ''}This is correct English, and only a choice of audience: for American readers, ${a.use} is the usual wording. It is not a sign of AI.`,
+    })),
+  };
+}

@@ -7,9 +7,10 @@ const STATUS = { active: 'In use', rising: 'Rising', fading: 'Fading' };
 
 export const shownRules = (pack) => pack.rules.filter((r) => r.status !== 'candidate' && r.status !== 'retired');
 
-export function groupsHtml(pack) {
+// Pass `only` (a list of group names) to list just those groups.
+export function groupsHtml(pack, only) {
   const groups = new Map();
-  for (const r of shownRules(pack)) (groups.get(r.group) ?? groups.set(r.group, []).get(r.group)).push(r);
+  for (const r of shownRules(pack)) if (!only || only.includes(r.group)) (groups.get(r.group) ?? groups.set(r.group, []).get(r.group)).push(r);
   return [...groups].map(([name, list]) => `      <div class="group"><h3>${esc(cap(name))}</h3><ul>
 ${list.map((r) => `        <li>${esc(plain(r.sign))}<span>${esc(cap(r.severity))}. ${esc(STATUS[r.status] ?? '')}.</span></li>`).join('\n')}
       </ul></div>`).join('\n');

@@ -1,0 +1,59 @@
+{{HEAD}}
+<body>
+{{HEADER}}
+
+<main id="main">
+  <section class="use" id="use" aria-labelledby="h-use">
+    <div class="use-copy">
+      <h1 id="h-use">Run it yourself.</h1>
+      <p>Free and open source, with no other dependencies. It fetches new rules by itself, at most once a day, and still works offline.</p>
+    </div>
+    <div class="first-step" data-ui>
+      <div class="segmented" role="group" aria-label="How you want to use it">
+        <button type="button" data-tab="lib" aria-pressed="true">In code</button>
+        <button type="button" data-tab="cli" aria-pressed="false">Command line</button>
+      </div>
+      <div data-panel="lib">
+<pre><code id="c-lib">npm install @extrafemi-ai/chisel
+
+import { createChisel } from '@extrafemi-ai/chisel';
+const chisel = createChisel();
+await chisel.refresh(); // new rules, if any
+for (const f of chisel.lint(draft).findings) {
+  console.log(f.line, f.severity, f.text);
+}</code></pre>
+      </div>
+      <div data-panel="cli" hidden>
+<pre><code id="c-cli">npx @extrafemi-ai/chisel lint draft.md</code></pre>
+      </div>
+      <button type="button" class="btn dark" id="copy">Copy</button>
+      <p class="copied" role="status"></p>
+    </div>
+  </section>
+
+  <section class="dev" aria-labelledby="h-dev">
+    <div class="dev-grid">
+      <div>
+        <h2 id="h-dev">How it updates</h2>
+        <p>The rules are data, in a pack with a hash. <code>createChisel()</code> and the <code>chisel</code> command ask <code>chisel.extrafemi.com/pack.json</code> for a newer pack at most once a day, and only use one that checks out. <code>lint()</code> on its own never touches the network.</p>
+        <p>A weekly job reads the Wikipedia guide to the signs of AI writing and adds newly listed phrases as weak marks only. Nothing becomes strong without passing the false alarm test on human writing from before 2022.</p>
+        <p>To pin the rules, use <code>--offline</code>, <code>CHISEL_OFFLINE=1</code> or <code>{ refreshUrl: false }</code>.</p>
+      </div>
+      <div>
+        <h2>Useful options</h2>
+        <dl class="opts">
+          <dt><code>--variety nigerian</code></dt><dd>Words the pack has measured as ordinary in that kind of English never count towards a strong mark. The model check is told too.</dd>
+          <dt><code>--profile american</code></dt><dd>Marks wording American readers may find unusual, as a choice of audience, never as a sign of AI.</dd>
+          <dt><code>--profile marketing</code></dt><dd>Extra bans for sales copy, as a house style.</dd>
+          <dt><code>--fix</code></dt><dd>Applies only the mechanical fixes, such as a showy verb or a tracking tag.</dd>
+          <dt><code>chisel pack</code></dt><dd>Shows the pack in use, its rules and the kinds of English it has measured.</dd>
+        </dl>
+        <p><a href="https://github.com/obasaolorunfemi-ai/chisel#readme">Read the full guide on GitHub</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}
+</body>
+</html>
