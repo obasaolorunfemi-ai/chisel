@@ -7,12 +7,14 @@ export default {
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     let body;
     try {
-      const res = await fetch(SOURCE, { cf: { cacheTtl: 3600, cacheEverything: true }, signal: AbortSignal.timeout(5000) });
+      // A new address every ten minutes: Cloudflare kept serving one cached answer for over a day, so the cache key itself now
+      // changes. GitHub ignores the query string.
+      const res = await fetch(`${SOURCE}?ten=${Math.floor(Date.now() / 600000)}`, { cf: { cacheTtl: 600, cacheEverything: true }, signal: AbortSignal.timeout(5000) });
       if (res.ok) body = res.body;
     } catch { /* fall back below */ }
     if (!body) return env.ASSETS.fetch(request);
     return new Response(request.method === 'HEAD' ? null : body, {
-      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*', 'x-content-type-options': 'nosniff' },
+      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=600', 'access-control-allow-origin': '*', 'x-content-type-options': 'nosniff' },
     });
   },
 };
