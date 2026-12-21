@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "chisel-default",
-  "version": "2026.12.15",
-  "generatedAt": "2026-12-15T02:07:56.887Z",
+  "version": "2026.12.21",
+  "generatedAt": "2026-12-21T15:44:55.715Z",
   "sources": [
     {
       "name": "Wikipedia: Signs of AI writing",
@@ -19,8 +19,8 @@
     },
     {
       "name": "Wikipedia: Signs of AI writing, watched weekly",
-      "revision": 1389877657,
-      "retrieved": "2026-12-15"
+      "revision": 1391471667,
+      "retrieved": "2026-12-21"
     }
   ],
   "models": [
@@ -1365,5 +1365,5 @@
     "Do not fix only the signs. Many point to problems (invented citations, empty claims) that remain after the wording is changed.",
     "Word lists decay within months as models change. Check generatedAt before you rely on this pack."
   ],
-  "hash": "sha256:98dd0c040a22857aa6d498b907a24228a2f807cd0b1c4f6bdfc6d300f1ab3fde"
+  "hash": "sha256:f480cf21c37c5889fd9d36b136efad5fea88a541c96c8cca7b44103f0c7e0cca"
 }
