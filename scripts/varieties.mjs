@@ -60,11 +60,11 @@ const results = corpora.map((c) => ({
 
 // Words ordinary in a kind of English: in at least 3% of its articles and at least twice as often as in American and British news.
 const inner = results.filter((r) => r.id === 'american' || r.id === 'british');
-const base = (w) => inner.length ? inner.reduce((s, r) => s + r.rates[w] * r.n, 0) / inner.reduce((s, r) => s + r.n, 0) : 0;
+const base = (w) => inner.length ? inner.reduce((s, r) => s + r.rates[w] * r.plain.n, 0) / inner.reduce((s, r) => s + r.plain.n, 0) : 0;
 const suggestions = {};
 for (const r of results) {
   if (['wikipedia', 'american', 'british'].includes(r.id)) continue;
-  suggestions[r.id] = vocabWords.filter((w) => r.rates[w] >= 0.03 && r.rates[w] * r.n >= 3 && r.rates[w] >= 2 * base(w)).sort((a, b) => r.rates[b] - r.rates[a]);
+  suggestions[r.id] = vocabWords.filter((w) => r.rates[w] >= 0.03 && r.rates[w] * r.plain.n >= 3 && r.rates[w] >= 2 * base(w)).sort((a, b) => r.rates[b] - r.rates[a]);
 }
 
 const lines = [];

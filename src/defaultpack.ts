@@ -1368,5 +1368,21 @@ export const DEFAULT_PACK: Rulepack = {
     "Do not fix only the signs. Many point to problems (invented citations, empty claims) that remain after the wording is changed.",
     "Word lists decay within months as models change. Check generatedAt before you rely on this pack."
   ],
-  "hash": "sha256:f480cf21c37c5889fd9d36b136efad5fea88a541c96c8cca7b44103f0c7e0cca"
+  "varieties": {
+    "ghanaian": {
+      "name": "Ghanaian English",
+      "words": [
+        "enhance"
+      ],
+      "evidence": "Measured 2026-12-21 on 73 news articles from Graphic Online, Citi Newsroom and MyJoyOnline (2018 to 2021): \"enhance\" in 8.2% of them, in none of 69 American and British articles."
+    },
+    "indian": {
+      "name": "Indian English",
+      "words": [
+        "highlighting"
+      ],
+      "evidence": "Measured 2026-12-21 on 62 news articles from The Hindu, The Indian Express and Mint (2018 to 2021): \"highlighting\" in 4.8% of them, in none of 69 American and British articles."
+    }
+  },
+  "hash": "sha256:4343fea77d1de3fd50ea56c7374899bd8e4f1e5866fe6f5720fe4bbae5d4ce0c"
 } as unknown as Rulepack;
