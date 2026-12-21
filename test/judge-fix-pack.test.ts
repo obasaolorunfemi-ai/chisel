@@ -57,14 +57,15 @@ describe('fix', () => {
     expect(factsPreserved('See https://a.org/x.', 'See the page.').ok).toBe(false);
   });
   it('refuses a rewrite that changes a number, and returns the original', async () => {
-    const orig = 'It stands as a testament to the 12 workers who built it.';
+    // A chat leftover makes the text worth rewriting; a stock phrase alone is only a weak sign.
+    const orig = 'It stands as a testament to the 12 workers who built it. I hope this helps!';
     const r = await rewrite(orig, { model: async () => 'It honours the 20 workers who built it.' });
     expect(r.changed).toBe(false);
     expect(r.text).toBe(orig);
     expect(r.refused).toMatch(/numbers/);
   });
   it('accepts a rewrite that keeps the facts and lints cleaner', async () => {
-    const orig = 'It stands as a testament to the 12 workers who built it.';
+    const orig = 'It stands as a testament to the 12 workers who built it. I hope this helps!';
     const r = await rewrite(orig, { model: async () => 'It was built by 12 workers.' });
     expect(r.changed).toBe(true);
     expect(r.after.findings.length).toBeLessThan(r.before.findings.length);

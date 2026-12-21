@@ -34,8 +34,9 @@ describe('stock phrases and sentence shapes', () => {
   it('finds inflated significance and vague attribution', () => {
     const t = 'The founding marked a pivotal moment. It stands as a testament to local resolve. Experts argue it shaped discussions about trade.';
     const r = lint(t);
-    expect(r.ok).toBe(false);
     expect(r.findings.map((f) => f.group)).toEqual(expect.arrayContaining(['inflated significance', 'vague wording']));
+    // Both are weak: as strong signs they fired on more than 2% of human news from before 2022 in some kinds of English.
+    for (const id of ['significance-stock', 'vague-attribution']) expect(r.findings.find((f) => f.ruleId === id)?.severity).toBe('weak');
   });
   it('finds the despite challenges ending', () => {
     expect(ids('Despite its many challenges, the town continues to thrive.')).toContain('challenges-outline');

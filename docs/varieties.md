@@ -1,16 +1,16 @@
 # False alarms by kind of English
 
-Pack chisel-default 2026.12.21. Writing by people from before 2022. A passage is about 1,500 words; a news article is one passage. Limit for any one rule: 2% of passages.
+Pack chisel-default 2026.12.21.2. Writing by people from before 2022. A passage is about 1,500 words; a news article is one passage. Limit for any one rule: 2% of passages.
 
 | writing | passages | words | any strong sign | AI vocabulary strong | read as its own kind of English |
 |---|---:|---:|---:|---:|---:|
-| Wikipedia (reference prose) | 224 | 300,575 | 2.7% | 0.0% | n/a |
+| Wikipedia (reference prose) | 224 | 300,575 | 0.0% | 0.0% | n/a |
 | American English | 20 | 13,836 | 5.0% | 5.0% | n/a |
-| British English | 49 | 29,519 | 4.1% | 0.0% | n/a |
-| Ghanaian English | 73 | 41,423 | 4.1% | 0.0% | 4.1% any, 0.0% vocabulary |
-| Indian English | 62 | 41,848 | 6.5% | 0.0% | 6.5% any, 0.0% vocabulary |
-| Kenyan English | 65 | 31,136 | 1.5% | 0.0% | n/a |
-| Nigerian English | 92 | 51,135 | 4.3% | 0.0% | n/a |
+| British English | 49 | 29,519 | 0.0% | 0.0% | n/a |
+| Ghanaian English | 73 | 41,423 | 0.0% | 0.0% | 0.0% any, 0.0% vocabulary |
+| Indian English | 62 | 41,848 | 1.6% | 0.0% | 1.6% any, 0.0% vocabulary |
+| Kenyan English | 65 | 31,136 | 0.0% | 0.0% | n/a |
+| Nigerian English | 92 | 51,135 | 3.3% | 0.0% | n/a |
 
 ## Rules that fired as strong or unambiguous
 
@@ -19,9 +19,7 @@ Pack chisel-default 2026.12.21. Writing by people from before 2022. A passage is
 | challenges-outline | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 1.1% |
 | chat-leftover | 0.0% | 0.0% | 0.0% | 0.0% | 1.6% | 0.0% | 1.1% |
 | sentence-initial-additionally | 0.0% | **5.0%** | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| significance-stock | 1.3% | 0.0% | 0.0% | **4.1%** | 1.6% | 0.0% | 0.0% |
 | sycophantic-opener | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 1.1% |
-| vague-attribution | 1.3% | 0.0% | **4.1%** | 0.0% | **3.2%** | 1.5% | 1.1% |
 | vocab-2023 | 0.0% | **5.0%** | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 | vocab-2024 | 0.0% | **5.0%** | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 

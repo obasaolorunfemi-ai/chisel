@@ -4,8 +4,8 @@ import type { Rulepack } from './types.js';
 export const DEFAULT_PACK: Rulepack = {
   "schema": 1,
   "name": "chisel-default",
-  "version": "2026.12.21",
-  "generatedAt": "2026-12-21T15:44:55.715Z",
+  "version": "2026.12.21.2",
+  "generatedAt": "2026-12-21T22:44:29.000Z",
   "sources": [
     {
       "name": "Wikipedia: Signs of AI writing",
@@ -19,11 +19,6 @@ export const DEFAULT_PACK: Rulepack = {
     {
       "name": "Aboudjem/humanizer-skill, pattern catalogue (MIT)",
       "retrieved": "2026-12-08"
-    },
-    {
-      "name": "Wikipedia: Signs of AI writing, watched weekly",
-      "revision": 1391471667,
-      "retrieved": "2026-12-21"
     }
   ],
   "models": [
@@ -303,16 +298,12 @@ export const DEFAULT_PACK: Rulepack = {
         "\\bcontribut(?:es|ing) to the (?:broader|wider|rich|growing)\\b",
         "\\b(?:was|is|were|are) part of a (?:broader|wider|larger) (?:movement|trend|effort)\\b"
       ],
-      "severity": "strong",
+      "severity": "weak",
       "status": "active",
       "era": {
         "from": "2023-01"
       },
-      "escalate": {
-        "at": 1,
-        "to": "strong"
-      },
-      "message": "A stock phrase that claims importance without saying what the importance is. Replace it with the specific fact.",
+      "message": "A stock phrase that claims importance without saying what the importance is. News writers use these too, so it is a weak sign. Replace it with the specific fact.",
       "source": {
         "name": "Wikipedia: Signs of AI writing",
         "section": "Content: Undue emphasis on significance, legacy, and broader trends",
@@ -453,12 +444,12 @@ export const DEFAULT_PACK: Rulepack = {
       "match": [
         "\\b(?:industry reports?|observers have (?:cited|noted|pointed out)|experts (?:argue|say|believe|suggest)|some critics argue|critics (?:argue|say)|several (?:publications|sources have))\\b"
       ],
-      "severity": "strong",
+      "severity": "weak",
       "status": "active",
       "era": {
         "from": "2023-01"
       },
-      "message": "Gives an opinion or a claim to a vague group. Name the source or cut the sentence.",
+      "message": "Gives an opinion or a claim to a vague group. Reporters write this too, so it is a weak sign. Name the source or cut the sentence.",
       "source": {
         "name": "Wikipedia: Signs of AI writing",
         "section": "Content: Vague attributions and overgeneralization of opinions",
@@ -1384,5 +1375,5 @@ export const DEFAULT_PACK: Rulepack = {
       "evidence": "Measured 2026-12-21 on 62 news articles from The Hindu, The Indian Express and Mint (2018 to 2021): \"highlighting\" in 4.8% of them, in none of 69 American and British articles."
     }
   },
-  "hash": "sha256:4343fea77d1de3fd50ea56c7374899bd8e4f1e5866fe6f5720fe4bbae5d4ce0c"
+  "hash": "sha256:98adeb0fb9b9cfc439b8e6ccae5538ee8d075d36f167f05df1bb04ed37eb511b"
 } as unknown as Rulepack;

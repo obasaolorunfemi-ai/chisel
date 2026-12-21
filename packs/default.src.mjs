@@ -20,8 +20,8 @@ const HUM = (section) => ({ name: 'Open humanizer pattern lists', section, licen
 export const pack = {
   schema: 1,
   name: 'chisel-default',
-  version: '2026.12.21',
-  generatedAt: '2026-12-21T09:00:00.000Z',
+  version: '2026.12.21.2',
+  generatedAt: '2026-12-21T22:44:29.000Z',
   sources: [
     { name: 'Wikipedia: Signs of AI writing', revision: 1389877657, retrieved: '2026-12-06' },
     { name: 'brandonwise/humanizer, pattern catalogue (MIT)', retrieved: '2026-12-08' },
@@ -120,8 +120,9 @@ export const pack = {
         r`\bfocal point\b`, r`\bforms? part of the wider\b`, r`\bcontribut(?:es|ing) to the (?:broader|wider|rich|growing)\b`,
         r`\b(?:was|is|were|are) part of a (?:broader|wider|larger) (?:movement|trend|effort)\b`,
       ],
-      severity: 'strong', status: 'active', era: { from: '2023-01' }, escalate: { at: 1, to: 'strong' },
-      message: 'A stock phrase that claims importance without saying what the importance is. Replace it with the specific fact.',
+      // Weak since pack 2026.12.21.2: as strong it fired on 4.1% of Ghanaian news from before 2022, over the 2% limit (docs/varieties.md).
+      severity: 'weak', status: 'active', era: { from: '2023-01' },
+      message: 'A stock phrase that claims importance without saying what the importance is. News writers use these too, so it is a weak sign. Replace it with the specific fact.',
       source: SRC('Content: Undue emphasis on significance, legacy, and broader trends'),
     },
     {
@@ -168,8 +169,9 @@ export const pack = {
     {
       id: 'vague-attribution', group: 'vague wording', sign: 'An opinion given to no one in particular', kind: 'pattern',
       match: [r`\b(?:industry reports?|observers have (?:cited|noted|pointed out)|experts (?:argue|say|believe|suggest)|some critics argue|critics (?:argue|say)|several (?:publications|sources have))\b`],
-      severity: 'strong', status: 'active', era: { from: '2023-01' },
-      message: 'Gives an opinion or a claim to a vague group. Name the source or cut the sentence.',
+      // Weak since pack 2026.12.21.2: as strong it fired on 4.1% of British and 3.2% of Indian news from before 2022, over the 2% limit (docs/varieties.md).
+      severity: 'weak', status: 'active', era: { from: '2023-01' },
+      message: 'Gives an opinion or a claim to a vague group. Reporters write this too, so it is a weak sign. Name the source or cut the sentence.',
       source: SRC('Content: Vague attributions and overgeneralization of opinions'),
     },
     {

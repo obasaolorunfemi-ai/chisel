@@ -1,5 +1,12 @@
 # Changelog
 
+## Pack 2026.12.21.2 (2026-12-21)
+
+Rules only; no new release of the package is needed, since clients fetch the pack.
+
+- Two rules are now weak: stock phrases that claim importance (`significance-stock`), and an opinion given to a vague group (`vague-attribution`). As strong signs they fired on human news from before 2022 above the 2% limit: 4.1% of Ghanaian articles, and 4.1% of British and 3.2% of Indian articles. They are still marked, and `rewrite` no longer starts on them alone.
+- On the Wikipedia baseline no passage now shows a strong sign (it was 6 of 224). Three rules still fire on 1 of the 20 American news articles; that sample is too small to act on.
+
 ## 0.3.0 (2026-12-19)
 
 **Kinds of English.** Words that models overuse are often ordinary in the formal English of Nigeria, Ghana, Kenya, India and elsewhere ("delve" is the best known case). `lint(text, { variety: 'nigerian' })` and `--variety nigerian` keep those words as weak marks that never count towards a strong one, and `judge(text, { variety })` tells the model check the writer's English. A pack lists its measured varieties under a new optional `varieties` field, which 0.2.0 ignores. A variety the pack has not measured adds a note and changes nothing.
