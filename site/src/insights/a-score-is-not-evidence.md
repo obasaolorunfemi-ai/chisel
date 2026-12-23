@@ -240,6 +240,27 @@ A model trained on the web is not yet a chatbot. To make it answer politely, com
 
 In April 2024 Alex Hern of [The Guardian](https://www.theguardian.com/technology/2024/apr/16/techscape-ai-gadgest-humane-ai-pin-chatgpt) put the pieces together. "Delve", the word that had become a joke about ChatGPT, is far more common in Nigerian business English than in British or American English. If the people writing and rating the model's answers wrote that way, the model would learn to as well. His conclusion: if AI writing sounds like African English, then African English will sound like AI writing. This is a hypothesis, not a measured result: no model maker has published who rated its answers or how they wrote. But it fits what Chisel measured in news written before ChatGPT, shown in the word table above: "enhance" in 8.2% of Ghanaian articles and in none of the British or American ones.
 
+### The academic side: research sold for training
+
+Academic writing is in the training data too, and some of it was sold. In May 2024 Taylor & Francis, which owns Routledge, gave Microsoft access to its content for AI. [Inside Higher Ed](https://www.insidehighered.com/news/faculty-issues/research/2024/07/29/taylor-francis-ai-deal-sets-worrying-precedent) reported a $10 million first payment, with more over the next three years. Authors told [The Bookseller](https://thebookseller.com/news/academic-authors-shocked-after-taylor--francis-sells-access-to-their-research-to-microsoft-ai) that they had not been told, could not opt out and would receive no extra payment. In July 2024 its parent company Informa said a second deal would take [AI-related revenues to $75m+ in 2024](https://www.informa.com/globalassets/documents/investor-relations/2024/informa-2024-half-year-results.pdf). Wiley reported a [$23 million content rights project for training GenAI large language models](https://newsroom.wiley.com/press-releases/press-release-details/2024/Wiley-Reports-Fourth-Quarter-and-Fiscal-Year-2024-Results/default.aspx) in the same year, and [Wiley, Oxford University Press and Cambridge University Press](https://thebookseller.com/news/wiley-cambridge-university-press-and-oxford-university-press-confirm-ai-partnerships) confirmed AI work, with terms for authors that varied.
+
+```chart
+title: Two academic publishers reported tens of millions from AI deals in 2024
+subtitle: Revenue from licensing content to AI companies, as each publisher reported it, in millions of US dollars.
+unit: US$ million
+decimals: 0
+source: Informa, 2024 half year results (July 2024) | https://www.informa.com/globalassets/documents/investor-relations/2024/informa-2024-half-year-results.pdf
+source: Wiley, fourth quarter and fiscal year 2024 results (June 2024) | https://newsroom.wiley.com/press-releases/press-release-details/2024/Wiley-Reports-Fourth-Quarter-and-Fiscal-Year-2024-Results/default.aspx
+note: Taylor & Francis's figure is Informa's forecast for calendar 2024, stated as "$75m+". Wiley's is one project in its fiscal year to April 2024; it later reported a second, $21 million project in fiscal 2025.
+data:
+*Taylor & Francis (Informa), expected | 75
+Wiley, one project | 23
+```
+
+The research these deals sell is concentrated. Five publishers, among them Elsevier, Wiley, Springer and Taylor & Francis, published [more than half of all papers in 2013](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0127502), and 70% in the social sciences.
+
+This matters for detectors in two ways. First, formal academic prose is part of what the models learned to write, so a careful scholar's own style can look like the machine's. That is what happened in the thesis case, where a supervisor's published paper scored higher on Pangram than the student's chapter. Second, the authors were not asked and were not paid. Their writing helped train the models, and writing like theirs is now what gets flagged.
+
 ### Where the two meet
 
 A detector is trained to tell the two sides apart. If its "human" side is mostly American web writing, and its "AI" side is a register shaped by formal English from Africa and Asia, then the line it draws runs between American writers and everyone else. The tests agree. Stanford researchers found that seven detectors called 61% of essays by second language writers AI, while judging essays by American eighth graders [almost perfectly](https://arxiv.org/abs/2304.02819). They traced the error to word choice: less varied vocabulary reads as "predictable", and predictable reads as machine. Black teenagers in the United States were also nearly three times as likely as white teenagers to report being wrongly flagged, according to the Common Sense Media survey in the timeline above.
@@ -248,9 +269,10 @@ A detector is trained to tell the two sides apart. If its "human" side is mostly
 | --- | --- | --- |
 | Web text the model reads | Mostly hosted in the United States, nine tenths English | Dodge et al. 2021; GPT-3; Llama 2 |
 | Cleaning that text | Removes minority dialects at higher rates | Dodge et al. 2021 |
+| Academic text licensed to AI firms | Research from five large, mostly English language publishers; authors not asked or paid | Larivière et al. 2015; Informa 2024; Wiley 2024 |
 | Teaching it to answer politely | Outsourced, in part, to workers in Kenya and elsewhere in Africa | TIME 2023; BBC 2023 and 2026; The Guardian 2024 |
 | What a detector learns as "human" | The same web text | How detectors are built |
-| Who gets flagged | Second language writers and writers of other Englishes | Liang et al. 2023; Common Sense Media 2024 |
+| Who gets flagged | Second language writers, writers of other Englishes, and formal academic prose | Liang et al. 2023; Common Sense Media 2024 |
 
 This is the strongest argument against using detectors as evidence. The error is not random noise that falls on everyone equally. It falls on the writers whose English the training data left out, and whose register the chatbots borrowed.
 
