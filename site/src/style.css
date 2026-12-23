@@ -463,3 +463,15 @@ footer { background: var(--cobalt); color: var(--white); padding: var(--s4) var(
 .essay-body .tl-who { font-size: 0.95rem; }
 .tl-play { width: auto; padding: 0 var(--s2); font-size: var(--small); font-weight: 600; letter-spacing: 0; }
 .tl-card { flex: none; }
+
+/* Crossfade: numbered boxes on what changed, a key, and links to the copies */
+.xf .xf-marks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.xf-mark rect { fill: rgba(255, 210, 31, 0.32); stroke: var(--red); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.xf-mark circle { fill: var(--red); stroke: var(--white); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.xf-mark text { fill: var(--white); font-size: 23px; font-weight: 700; font-family: inherit; }
+.xf-key { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.xf-key li { display: flex; gap: 0.6rem; align-items: baseline; }
+.xf-n { flex: none; display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--red); color: var(--white); font-weight: 700; font-size: 0.8rem; transform: translateY(0.15rem); }
+.xf-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: var(--s2) 0 0; font-weight: 600; }
+.xf-links a::after { content: " \2197"; }
+@media (prefers-reduced-motion: reduce) { .xf .s { position: relative; } }

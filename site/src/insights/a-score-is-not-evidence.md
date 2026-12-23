@@ -67,9 +67,20 @@ The wording stood from April 2025 until December 2026, when the list was shared 
 3. A note at the top called the post "now outdated" and pointed to newer research. By [19:21 UTC](https://web.archive.org/web/20261222192107/https://www.pangram.com/blog/comprehensive-guide-to-spotting-ai-writing-patterns) it also said that "some phrasing and clarity changes" had been made.
 
 ```compare
-Before | /insights/pangram-guide-before.jpg | Pangram's guide as archived at 00:56 UTC on 22 December 2026. The list is introduced as words "that do not appear in human text", followed by a link to an AI detection tool.
-After | /insights/pangram-guide-after.jpg | The same page as archived at 19:21 UTC on 22 December 2026. A note calls the post outdated, the line now reads "do not appear as frequently in human text", and the link to the detector is gone.
-caption: Pangram's guide before and after 22 December 2026, from the Internet Archive's copies at 00:56 and 19:21 UTC. Hover or focus to pause.
+size: 1279 640
+Before | /insights/pangram-guide-before.jpg | Pangram's guide as archived at 00:56 UTC on 22 December 2026. The list is introduced as words "that do not appear in human text", followed by a sentence sending readers to an AI detection tool.
+After | /insights/pangram-guide-after.jpg | The same page as archived at 19:21 UTC on 22 December 2026. A note calls the post outdated, the line now reads "do not appear as frequently in human text", and the sentence about the detection tool is gone.
+mark: Before | 1 | 816,389,130,24 284,419,96,24
+mark: Before | 2 | 380,419,550,24 284,449,182,24
+mark: After | 1 | 926,531,24,24 284,561,82,24
+mark: After | 3 | 282,268,716,116
+key: 1 | "do not appear in human text" became "do not appear **as frequently** in human text".
+key: 2 | The sentence sending readers to an AI detection tool, linked to Pangram's own, was removed.
+key: 3 | A note was added at the top calling the post "now outdated".
+link: Before: archived copy, 00:56 UTC | https://web.archive.org/web/20261222005655/https://www.pangram.com/blog/comprehensive-guide-to-spotting-ai-writing-patterns
+link: After: archived copy, 19:21 UTC | https://web.archive.org/web/20261222192107/https://www.pangram.com/blog/comprehensive-guide-to-spotting-ai-writing-patterns
+link: The page as it is now | https://www.pangram.com/blog/comprehensive-guide-to-spotting-ai-writing-patterns
+caption: Pangram's guide before and after 22 December 2026, from the Internet Archive's copies at 00:56 and 19:21 UTC. The numbered boxes mark what changed. Hover or focus to pause.
 ```
 
 The new wording is closer to what a word count can show. But the note does not say what the page claimed before, so a reader arriving now sees the softer claim and no record of the stronger one. The guide also points to a newer page, [9 Signs of AI Writing](https://www.pangram.com/signs-of-ai-writing). The companion post, [Introducing Pangram's AI Phrases](https://www.pangram.com/blog/pangram-ai-phrases), returned a 404 error on 23 December 2026.

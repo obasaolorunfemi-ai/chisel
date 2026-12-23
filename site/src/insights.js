@@ -124,18 +124,37 @@ ${r.outcome ? `<p class="tl-out"><span>Outcome</span> ${inline(r.outcome)}</p>` 
 </div>`;
 }
 
-/** A ```compare fence: "Before | src | alt" and "After | src | alt" lines, then "caption: …". Crossfades between the two. */
+/** A ```compare fence: crossfades two screenshots and marks what changed.
+ *  "Before | src | alt" and "After | src | alt" (the first is shown first); "size: W H" (the images' pixel size);
+ *  "mark: Before | 1 | x,y,w,h x,y,w,h" boxes in image pixels, numbered; "key: 1 | text" explains a number;
+ *  "link: label | url" links under the figure; "caption: text". */
 function compare(block) {
   const lines = block.split('\n').slice(1, -1);
-  const shots = lines.filter((l) => !l.startsWith('caption:')).map((l) => l.split('|').map((c) => c.trim()));
-  const caption = lines.find((l) => l.startsWith('caption:'))?.slice(8).trim() ?? '';
+  const field = (k) => lines.filter((l) => l.startsWith(`${k}:`)).map((l) => l.slice(k.length + 1).split('|').map((c) => c.trim()));
+  const shots = lines.filter((l) => !/^(size|mark|key|link|caption):/.test(l)).map((l) => l.split('|').map((c) => c.trim()));
+  const [w, h] = (field('size')[0]?.[0] ?? '1280 640').split(/\s+/).map(Number);
+  const caption = field('caption')[0]?.join('|') ?? '';
+  const marks = field('mark');
+  const keys = field('key');
+  const links = field('link');
+  const overlay = (name) => {
+    const ms = marks.filter((m) => m[0] === name);
+    if (!ms.length) return '';
+    return `<svg class="xf-marks" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${ms.map(([, n, boxes]) => {
+      const rs = boxes.split(/\s+/).map((b) => b.split(',').map(Number));
+      const first = rs.reduce((a, r) => (r[0] < a[0] ? r : a));
+      return `<g class="xf-mark">${rs.map(([x, y, bw, bh]) => `<rect x="${x - 3}" y="${y - 3}" width="${bw + 6}" height="${bh + 6}" rx="4"/>`).join('')}<circle cx="${first[0] - 28}" cy="${first[1] + 12}" r="19"/><text x="${first[0] - 28}" y="${first[1] + 20}" text-anchor="middle">${esc(n)}</text></g>`;
+    }).join('')}</svg>`;
+  };
   const [a, b] = shots;
   return `<figure class="xf-fig">
 <div class="xf" tabindex="0" role="group" aria-label="${esc(a[0])} and ${esc(b[0])}">
-<div class="s sa"><img src="${esc(a[1])}" alt="${esc(a[0])}: ${esc(a[2])}" loading="lazy" decoding="async"></div>
-<div class="s sb"><img src="${esc(b[1])}" alt="${esc(b[0])}: ${esc(b[2])}" loading="lazy" decoding="async"></div>
+<div class="s sa"><img src="${esc(a[1])}" alt="${esc(a[0])}: ${esc(a[2])}" loading="lazy" decoding="async">${overlay(a[0])}</div>
+<div class="s sb"><img src="${esc(b[1])}" alt="${esc(b[0])}: ${esc(b[2])}" loading="lazy" decoding="async">${overlay(b[0])}</div>
 <div class="xf-tags" aria-hidden="true"><span class="xt ca">${esc(a[0])}</span><span class="xt cb">${esc(b[0])}</span></div>
 </div>
+${keys.length ? `<ol class="xf-key">${keys.map(([n, t]) => `<li><span class="xf-n" aria-hidden="true">${esc(n)}</span><span>${inline(t)}</span></li>`).join('')}</ol>` : ''}
+${links.length ? `<p class="xf-links">${links.map(([t, u]) => `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join('')}</p>` : ''}
 ${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}
 </figure>`;
 }
