@@ -10,6 +10,12 @@ export const INSIGHTS = [
     date: '23 December 2026',
     kicker: 'Essay',
     summary: 'Detectors answer “did a machine write this?” with a number, and people are judged on it. The record since 2023, what goes wrong, who pays, and what a linter that quotes its reasons can and cannot do.',
+    seoTitle: 'A score is not evidence: why AI detectors flag human writing',
+    description: 'Why AI detectors such as Pangram flag human writing, why second language and African English writers pay most, and what to check instead.',
+    published: '2026-12-23',
+    modified: '2026-12-23',
+    author: 'Olorunfemi Obasa',
+    tags: ['AI detectors', 'AI detection false positives', 'Pangram', 'Turnitin', 'academic integrity', 'Nigerian English', 'African English', 'second language writers', 'AI training data', 'linter'],
   },
 ];
 

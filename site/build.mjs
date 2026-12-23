@@ -131,7 +131,9 @@ ${BLOCKS.map(([d, x, ch, cx, cy]) => `    <g class="k"><path d="${d}"/><text x="
   </div>
 </footer>`;
 
-function head({ title, description, path, type = 'website' }) {
+const SITE = 'https://chisel.extrafemi.com';
+const attr = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+function head({ title, description, path, type = 'website', image = '/insights/chisel-card.jpg', imageAlt = 'Chisel: a plain writing check for drafts written with AI', article, ld = [] }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -144,7 +146,24 @@ function head({ title, description, path, type = 'website' }) {
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="https://chisel.extrafemi.com${path}">
-<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Chisel">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="${SITE}${image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${attr(imageAlt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="${SITE}${image}">
+<meta name="twitter:image:alt" content="${attr(imageAlt)}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+${article ? `<meta property="article:published_time" content="${article.published}">
+<meta property="article:modified_time" content="${article.modified}">
+<meta property="article:author" content="${attr(article.author)}">
+${article.tags.map((t) => `<meta property="article:tag" content="${attr(t)}">`).join('\n')}
+<meta name="author" content="${attr(article.author)}">` : ''}
+${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 <meta name="theme-color" content="#1537c4">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/headline.woff2" as="font" type="font/woff2" crossorigin>
@@ -184,7 +203,23 @@ const essays = INSIGHTS.map((i) => ({ ...i, ...renderEssay(readFileSync(new URL(
 for (const f of readdirSync(new URL('src/insights/', here))) if (/\.(png|jpe?g|webp)$/.test(f)) copyFileSync(new URL(`src/insights/${f}`, here), new URL(`insights/${f}`, out));
 for (const e of essays) {
   const path = `/insights/${e.slug}/`;
-  writeFileSync(new URL(`insights/${e.slug}/index.html`, out), `${head({ title: `${e.title} | Chisel`, description: e.summary, path, type: 'article' })}
+  writeFileSync(new URL(`insights/${e.slug}/index.html`, out), `${head({
+    title: `${e.seoTitle ?? e.title} | Chisel`, description: e.description ?? e.summary, path, type: 'article',
+    image: `/insights/${e.slug}-card.jpg`, imageAlt: `${e.title}: ${e.standfirst ?? ''}`,
+    article: { published: e.published, modified: e.modified ?? e.published, author: e.author, tags: e.tags ?? [] },
+    ld: [
+      { '@context': 'https://schema.org', '@type': 'Article', headline: e.title, alternativeHeadline: e.standfirst, description: e.description ?? e.summary,
+        image: [`${SITE}/insights/${e.slug}-card.jpg`], datePublished: e.published, dateModified: e.modified ?? e.published,
+        author: [{ '@type': 'Person', name: e.author, url: 'https://research.extrafemi.com' }],
+        publisher: { '@type': 'Organization', name: 'Extrafemi', url: 'https://extrafemi.com' },
+        mainEntityOfPage: `${SITE}${path}`, url: `${SITE}${path}`, inLanguage: 'en', isAccessibleForFree: true, keywords: (e.tags ?? []).join(', '),
+        isPartOf: { '@type': 'WebSite', name: 'Chisel', url: SITE } },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Chisel', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Insights', item: `${SITE}/insights/` },
+        { '@type': 'ListItem', position: 3, name: e.title, item: `${SITE}${path}` }] },
+    ],
+  })}
 <body>
 ${header('insights')}
 <main id="main">
@@ -229,7 +264,7 @@ ${footer}
 writeFileSync(new URL('404.html', out), `${head({ title: 'Page not found | Chisel', description: 'That page is not here.', path: '/404' })}\n<body>\n${header('')}\n<main id="main"><section class="page-head"><h1>That page is not here.</h1><p class="lead"><a href="/">Go to the Chisel home page</a> or <a href="/check/">check a draft</a>.</p></section></main>\n${footer}\n</body>\n</html>\n`);
 writeFileSync(new URL('favicon.svg', out), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#1537c4"/><path d="M8 14 14 8H24V24H8Z" fill="#ffd21f"/></svg>\n');
 writeFileSync(new URL('robots.txt', out), 'User-agent: *\nAllow: /\nSitemap: https://chisel.extrafemi.com/sitemap.xml\n');
-writeFileSync(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...PAGES.map((p) => p.path), '/insights/', ...INSIGHTS.map((i) => `/insights/${i.slug}/`)].map((p) => `<url><loc>https://chisel.extrafemi.com${p}</loc></url>`).join('')}</urlset>\n`);
+writeFileSync(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...PAGES.map((p) => p.path), '/insights/', ...INSIGHTS.map((i) => `/insights/${i.slug}/`)].map((p) => `<url><loc>https://chisel.extrafemi.com${p}</loc>${(INSIGHTS.find((i) => `/insights/${i.slug}/` === p) ?? {}).modified ? `<lastmod>${INSIGHTS.find((i) => `/insights/${i.slug}/` === p).modified}</lastmod>` : ''}</url>`).join('')}</urlset>\n`);
 // The check runs in the browser. The page may only talk to its own site, to fetch the current rules.
 writeFileSync(new URL('_headers', out), `/*
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
