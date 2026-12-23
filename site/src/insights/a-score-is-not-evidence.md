@@ -12,7 +12,7 @@ AI writing detectors answer the question "did a machine write this?" with a numb
 
 This essay sets out three findings.
 
-1. **A score cannot be checked.** The person accused gets a percentage, not a reason. They have nothing to point at and nothing to rebut.
+1. **A score cannot be checked.** The person accused gets a percentage, not a reason. They have nothing to point at and nothing to rebut. A better detector does not fix this: it makes wrong flags rarer and harder to argue with.
 2. **"Human writing" usually means American writing.** About half the web text behind the models is hosted in the United States, and over 89% of it is English. The chatbot's polite register was then tuned in part by low paid workers in Africa. A detector that learns "human" from the first and "AI" from the second will point at writers from the global south. In news written before ChatGPT, words that guides call signs of AI, such as "crucial", "robust" and "enhance", are ordinary in Nigerian, Ghanaian and Indian papers.
 3. **The market profits from the fear on both sides.** Some companies sell a detector and a "humanizer" that rewrites text to get past detectors. The honest writer pays in both directions.
 
@@ -162,6 +162,35 @@ Latino teens | 10
 All teens | 10
 White teens | 7
 ```
+
+## Even the best detector
+
+Pangram did best in the Authors Guild's test, it has the lowest published false alarm rate, and it is the tool behind many of the public accusations above. That is not a contradiction. It shows the problem is the idea, not one vendor.
+
+**Ten clean results prove little.** When a test finds no errors in some number of tries, the real error rate could still be as high as about three divided by that number. Statisticians call this the [rule of three](https://en.wikipedia.org/wiki/Rule_of_three_(statistics)). Pangram's 0% on ten articles is consistent with a false alarm rate as high as 30%. To show a rate of 1 in 10,000 the same way, a tester would need about 30,000 human texts with no false alarms. Pangram's own figure of 12 in 62,971 is a test of that size, but it was run by the maker, on texts the maker chose.
+
+**Whether a flag means anything depends on a rate nobody publishes for you.** Imagine 10,000 students, of whom 500 used AI, and a detector that catches 90% of them. How many of the students it flags wrote the work themselves depends on the false alarm rate:
+
+```chart
+title: With the same detector skill, the share of flagged students who are innocent runs from almost none to two in three
+subtitle: Of the students a detector flags, the share who wrote the work themselves. A worked example: 10,000 students, 500 of whom used AI, and a detector that catches 90% of them. Only the false alarm rate changes.
+unit: % of flagged students who are innocent
+decimals: 1
+source: Worked example by the author; false alarm rates from the chart above
+note: At Pangram's advertised rate almost every flag in this example is correct. The rate a given writer faces, though, is the rate for their kind of writing, and that is rarely published.
+data:
+*Pangram, advertised (1 in 10,000) | 0.2
+Pangram, academic writing (12 in 62,971) | 0.4
+Turnitin, claimed at launch (1 in 100) | 17.4
+Originality.ai, stated (2.8 in 100) | 37.2
+OpenAI's classifier (9 in 100) | 65.5
+```
+
+A detector's rate is an average over the texts it was tested on. It says nothing about the rate for one group of writers. The best known test by group, the Stanford study, found seven detectors calling 61% of second language essays AI while judging American essays almost perfectly. Pangram was not one of the seven, and no one has published its rate for Nigerian, Ghanaian or Indian English, for second language writers, or for text polished with a tool like Grammarly. An accused student cannot tell which rate applies to them.
+
+**A better reputation makes a score harder to question.** In the thesis case, the student ran their supervisor's own published paper through Pangram and it scored higher than the chapter. The supervisor questioned where the PDF came from, not the score. AFP found Pangram screenshots behind near daily accusations on social media. The more a tool is trusted, the more its number is treated as the end of the question, and the less anyone asks for a reason it cannot give.
+
+So a better detector makes wrong flags rarer. It does not make a wrong flag any easier to answer when one falls on you, and its reputation makes it harder.
 
 ## Whose English the machines learned
 
