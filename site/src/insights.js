@@ -91,25 +91,30 @@ ${draw(360, 64, 'narrow')}
 }
 
 const KIND = { case: 'Wrongly flagged', test: 'Test of the tools', response: 'Step taken afterwards' };
-/** A ```timeline fence: one entry a line, "date | kind | tool | who | what | outcome | source | url", newest first. */
+/** A ```timeline fence: one entry a line, "date | kind | tool | who | what | outcome | source | url", newest first in the source.
+ *  Drawn as a horizontal track, oldest on the left, so it reads in time order. */
 function timeline(block) {
   const rows = block.split('\n').slice(1, -1).filter((l) => l.trim()).map((l) => {
     const [date, kind, tool, who, what, outcome, source, url] = l.split('|').map((c) => (c ?? '').trim());
     return { date, kind: KIND[kind] ? kind : 'case', tool, who, what, outcome, source, url, year: date.slice(-4) };
-  });
-  const years = [...new Set(rows.map((r) => r.year))];
+  }).reverse();
   const counts = Object.keys(KIND).map((k) => [k, rows.filter((r) => r.kind === k).length]);
   const legend = `<ul class="tl-key">${counts.map(([k, n]) => `<li class="tl-${k}"><span class="tl-dot" aria-hidden="true"></span>${KIND[k]} <b>${n}</b></li>`).join('')}</ul>`;
-  const entry = (r) => `<li class="tl-item tl-${r.kind}">
+  const entry = (r, i) => `<li class="tl-item tl-${r.kind}${i === 0 || rows[i - 1].year !== r.year ? ' tl-first' : ''}">
+<p class="tl-yr" aria-hidden="true">${r.year}</p>
 <span class="tl-dot" aria-hidden="true"></span>
-<p class="tl-when"><time>${esc(r.date)}</time> <span class="tl-tool">${esc(r.tool)}</span> <span class="tl-kind">${KIND[r.kind]}</span></p>
+<div class="tl-card">
+<p class="tl-when"><time>${esc(r.date)}</time> <span class="tl-tool">${esc(r.tool)}</span></p>
+<p class="tl-kind">${KIND[r.kind]}</p>
 <h3 class="tl-who">${inline(r.who)}</h3>
 <p>${inline(r.what)}</p>
 ${r.outcome ? `<p class="tl-out"><span>Outcome</span> ${inline(r.outcome)}</p>` : ''}
 <p class="tl-src"><a href="${esc(r.url)}" rel="noopener">${esc(r.source)}</a></p>
+</div>
 </li>`;
-  return `<div class="timeline">${legend}
-${years.map((y) => `<section class="tl-year"><h3 class="tl-y">${y}<span>${rows.filter((r) => r.year === y).length} entries</span></h3><ol class="tl-list">${rows.filter((r) => r.year === y).map(entry).join('\n')}</ol></section>`).join('\n')}
+  return `<div class="timeline">
+<div class="tl-bar">${legend}<div class="tl-nav"><button type="button" class="tl-btn" data-tl="-1" aria-label="Earlier entries">&larr;</button><button type="button" class="tl-btn" data-tl="1" aria-label="Later entries">&rarr;</button></div></div>
+<ol class="tl-track" tabindex="0" aria-label="Timeline, ${rows[0].year} to ${rows.at(-1).year}, oldest first">${rows.map(entry).join('\n')}</ol>
 </div>`;
 }
 

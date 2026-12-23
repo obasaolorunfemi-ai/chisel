@@ -13,14 +13,14 @@ AI writing detectors answer the question "did a machine write this?" with a numb
 This essay sets out three findings.
 
 1. **A score cannot be checked.** The person accused gets a percentage, not a reason. They have nothing to point at and nothing to rebut.
-2. **"Human writing" usually means some humans.** Word lists and models built from one kind of English treat other kinds as suspect. In news written before ChatGPT, words that guides call signs of AI, such as "crucial", "robust" and "enhance", are ordinary in Nigerian, Ghanaian and Indian papers.
+2. **"Human writing" usually means American writing.** About half the web text behind the models is hosted in the United States, and over 89% of it is English. The chatbot's polite register was then tuned in part by low paid workers in Africa. A detector that learns "human" from the first and "AI" from the second will point at writers from the global south. In news written before ChatGPT, words that guides call signs of AI, such as "crucial", "robust" and "enhance", are ordinary in Nigerian, Ghanaian and Indian papers.
 3. **The market profits from the fear on both sides.** Some companies sell a detector and a "humanizer" that rewrites text to get past detectors. The honest writer pays in both directions.
 
 The essay then describes Chisel, an open source linter that takes the other side of the trade. It gives no score. Every finding quotes the words, names the rule and says why. The writer can say which kind of English they write. Chisel catches far less AI writing than detectors claim to, and it says so. Its claim is narrower: its findings can be checked, and a score cannot.
 
 ## The record so far
 
-Since 2023, detectors, and teachers using chatbots as detectors, have wrongly flagged students, novelists, academics, prize winners, freelance writers and whole kinds of English. The timeline below runs newest first. Each entry was reported by a news outlet, a university or a researcher, and links to that report. Red marks a person or group wrongly flagged, blue a test of the tools, and gold a step taken afterwards by a maker or a university.
+Since 2023, detectors, and teachers using chatbots as detectors, have wrongly flagged students, novelists, academics, prize winners, freelance writers and whole kinds of English. The timeline below runs from 2023 on the left to now on the right; use the arrows or scroll sideways. Each entry was reported by a news outlet, a university or a researcher, and links to that report. Red marks a person or group wrongly flagged, blue a test of the tools, and gold a step taken afterwards by a maker or a university.
 
 ```timeline
 22 Dec 2026 | response | Pangram | Pangram's own guide to AI words | The guide had said its listed words "do not appear in human text". After the list spread on X and XDA quoted it, the line was softened and the post marked outdated. | Wording changed without saying what it was | Wayback Machine, before and after | https://web.archive.org/web/2026*/https://www.pangram.com/blog/comprehensive-guide-to-spotting-ai-writing-patterns
@@ -28,6 +28,7 @@ Since 2023, detectors, and teachers using chatbots as detectors, have wrongly fl
 14 Dec 2026 | case | Pangram | A Caine Prize winner, a debut novelist and a New York Times columnist | Scores posted online led to public accusations, near daily by AFP's count. | The Caine Prize committee found the story was its author's own | AFP via phys.org | https://phys.org/news/2026-12-ai-detector-pangram-scandals-roil.html
 Dec 2026 | case | Pangram | Academics' own published work | Scholars said Pangram marked their writing as AI, including a poem it scored 100%. | | The Chronicle of Higher Education | https://www.chronicle.com/article/should-academics-trust-pangram
 Dec 2026 | case | Pangram | A novelist seeking an agent | An agent ran her sample chapters through Pangram without asking her. | Turned down | Fast Company | https://www.fastcompany.com/91651662/what-can-you-do-if-youre-falsely-accused-of-using-ai-this-writers-story-is-a-warning
+3 Sep 2026 | case | Pangram | A master's student and their supervisor's own paper | A supervisor's Pangram check gave a thesis chapter a high AI score, despite months of notes and version history. The student ran the supervisor's own published paper through Pangram, and it scored higher. | The supervisor questioned where the PDF came from, not the score | The Daily Dot, on a Reddit post | https://dailydot.com/student-accused-of-using-ai-turns-the-tables-on-professors-own-paper
 31 Oct 2026 | case | Several | People flagged by detectors | People flagged were rarely shown why. One maker said short texts are where its tool goes wrong. | | NPR | https://www.npr.org/2026/10/31/nx-s1-5963520/ai-writing-detectors-pangram
 22 Jun 2026 | case | A detector | Jamir Nazir, Commonwealth Short Story Prize winner | His story was reported to have scored 100% AI. | The Commonwealth Foundation found AI was not used and upheld the win | The Blog Herald | https://blogherald.com/blogging-news/n-a-commonwealth-short-story-prize-winner-was-accused-of-using-ai-to-write-his-entry-and-the-prize-committee-still-hasnt-said-whether-that-changes-the-win/
 26 May 2026 | test | Five detectors | Ten articles written before ChatGPT | Pangram scored all ten at 0%. ZeroGPT scored one obituary at 76%; Sidekicker.ai scored every article 71% to 100%. | | The Authors Guild | https://authorsguild.org/news/can-ai-detectors-be-trusted/
@@ -159,6 +160,68 @@ Latino teens | 10
 All teens | 10
 White teens | 7
 ```
+
+## Whose English the machines learned
+
+A detector has to learn two things: what human writing looks like, and what machine writing looks like. Both lessons come from data, and the data has an address.
+
+### The human side: mostly American web text
+
+Large language models are trained first on text scraped from the web. The best documented example is C4, the cleaned Common Crawl corpus used to train Google's T5 and many later models. When [Dodge and colleagues](https://arxiv.org/abs/2104.08758) traced where its pages are hosted, 51.3% were in the United States. For every 100 pages hosted in the US there were 3.4 in India, 0.1 in the Philippines, 0.06 in Pakistan and 0.03 in Nigeria.
+
+```chart
+title: Half of C4's web pages are hosted in the United States
+subtitle: Pages in the C4 training corpus hosted in each country, for every 100 hosted in the United States. By IP location of the host.
+unit: pages per 100 US pages
+decimals: 2
+source: Dodge et al., Documenting Large Webtext Corpora, EMNLP 2021 | https://arxiv.org/abs/2104.08758
+note: Hosting is not authorship: a Nigerian paper can sit on a US server. The study reports these countries only as ratios to the United States; the full breakdown is in its appendix.
+data:
+*United States | 100
+India | 3.4
+Philippines | 0.1
+Pakistan | 0.06
+Nigeria | 0.03
+```
+
+The same study found that C4's word blocklist removed text in African American English and Hispanic aligned English at what the authors call "substantially higher rates": 42% and 32% of the documents in those dialects. Cleaning the data made it narrower as well as cleaner.
+
+The models themselves are mostly English. OpenAI reported that [GPT-3's training data](https://arxiv.org/abs/2005.14165) was 93% English by word count. Meta reported that [Llama 2's pretraining data](https://arxiv.org/abs/2307.09288) was 89.7% English, and warned that the model "will perform best for English-language use cases".
+
+```chart
+title: Nine words in ten that the models learned from are English
+subtitle: Share of training data in English, as reported by the model makers.
+unit: % of training data
+decimals: 1
+source: Brown et al., GPT-3, section 3.3 | https://arxiv.org/abs/2005.14165
+source: Touvron et al., Llama 2, table 10 | https://arxiv.org/abs/2307.09288
+note: GPT-3 is measured by word count, Llama 2 by documents identified as English. Neither paper says which kinds of English.
+data:
+GPT-3 (2020) | 93
+Llama 2 (2023) | 89.7
+```
+
+None of these papers say which English. But a corpus that is half American by hosting, and filtered in ways that remove minority dialects, will treat American written English as the normal case.
+
+### The machine side: a voice tuned in the global south
+
+A model trained on the web is not yet a chatbot. To make it answer politely, companies pay people to write model answers and rate its replies, a step called reinforcement learning from human feedback. Much of that work is outsourced. [TIME reported in January 2023](https://time.com/6247678/openai-chatgpt-kenya-workers/) that OpenAI used workers in Kenya, through the contractor Sama, who took home between about $1.32 and $2 an hour.
+
+In April 2024 Alex Hern of [The Guardian](https://www.theguardian.com/technology/2024/apr/16/techscape-ai-gadgest-humane-ai-pin-chatgpt) put the pieces together. "Delve", the word that had become a joke about ChatGPT, is far more common in Nigerian business English than in British or American English. If the people writing and rating the model's answers wrote that way, the model would learn to as well. His conclusion: if AI writing sounds like African English, then African English will sound like AI writing. This is a hypothesis, not a measured result: no model maker has published who rated its answers or how they wrote. But it fits what Chisel measured in news written before ChatGPT, shown in the word table above: "enhance" in 8.2% of Ghanaian articles and in none of the British or American ones.
+
+### Where the two meet
+
+A detector is trained to tell the two sides apart. If its "human" side is mostly American web writing, and its "AI" side is a register shaped by formal English from Africa and Asia, then the line it draws runs between American writers and everyone else. The tests agree. Stanford researchers found that seven detectors called 61% of essays by second language writers AI, while judging essays by American eighth graders [almost perfectly](https://arxiv.org/abs/2304.02819). They traced the error to word choice: less varied vocabulary reads as "predictable", and predictable reads as machine. Black teenagers in the United States were also nearly three times as likely as white teenagers to report being wrongly flagged, according to the Common Sense Media survey in the timeline above.
+
+| Stage | Whose writing shaped it | Evidence |
+| --- | --- | --- |
+| Web text the model reads | Mostly hosted in the United States, nine tenths English | Dodge et al. 2021; GPT-3; Llama 2 |
+| Cleaning that text | Removes minority dialects at higher rates | Dodge et al. 2021 |
+| Teaching it to answer politely | Outsourced, in part, to workers in Kenya and elsewhere in Africa | TIME 2023; The Guardian 2024 |
+| What a detector learns as "human" | The same web text | How detectors are built |
+| Who gets flagged | Second language writers and writers of other Englishes | Liang et al. 2023; Common Sense Media 2024 |
+
+This is the strongest argument against using detectors as evidence. The error is not random noise that falls on everyone equally. It falls on the writers whose English the training data left out, and whose register the chatbots borrowed.
 
 ## Detectors and humanizers: one market, two sides
 

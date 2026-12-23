@@ -17,7 +17,7 @@ for (const [name, family] of [['headline', 'stack-sans-headline'], ['text', 'sta
   copyFileSync(new URL(`node_modules/@fontsource-variable/${family}/files/${family}-latin-wght-normal.woff2`, root), new URL(`fonts/${name}.woff2`, out));
   copyFileSync(new URL(`node_modules/@fontsource-variable/${family}/LICENSE`, root), new URL(`fonts/${name}-LICENSE.txt`, out));
 }
-for (const f of ['style.css', 'app.js', 'rules.js']) copyFileSync(new URL(`src/${f}`, here), new URL(f, out));
+for (const f of ['style.css', 'app.js', 'rules.js', 'essay.js']) copyFileSync(new URL(`src/${f}`, here), new URL(f, out));
 // The copy served if the live one cannot be fetched.
 copyFileSync(new URL('packs/default.json', root), new URL('pack.json', out));
 
@@ -196,8 +196,8 @@ ${header('insights')}
     <p class="byline">${esc(e.byline)}</p>
   </header>
   <div class="essay-wrap">
-    <nav class="essay-toc" aria-label="In this essay"><p>In this essay</p><ol>${e.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>
     <div class="essay-body">
+      <details class="essay-toc"><summary>In this essay: ${e.toc.length} sections</summary><nav aria-label="In this essay"><ol>${e.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav></details>
       <p class="essay-meta">${e.meta}</p>
 ${e.html}
     </div>
@@ -205,6 +205,7 @@ ${e.html}
 </article>
 </main>
 ${footer}
+<script src="/essay.js" defer></script>
 </body>
 </html>
 `);
