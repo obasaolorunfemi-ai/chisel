@@ -420,3 +420,46 @@ footer { background: var(--cobalt); color: var(--white); padding: var(--s4) var(
 .tl-card { font-size: var(--small); line-height: 1.45; }
 .essay-body .tl-who { font-size: 1rem; }
 .essay-body .tl-track { gap: 0; }
+
+/* Essay header, centred */
+.essay-head { text-align: center; }
+.essay-head h1, .essay-head .lead { margin-inline: auto; }
+
+/* Timeline: square cards */
+.essay-body .tl-track { grid-auto-columns: 17rem; scroll-behavior: smooth; }
+.tl-card { aspect-ratio: 1 / 1; display: flex; flex-direction: column; overflow: hidden; }
+.tl-card .tl-src { margin-top: auto; padding-top: 0.4rem; }
+.tl-kind { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tl-play { font-size: 0.8rem; letter-spacing: -0.1em; }
+@media (prefers-reduced-motion: reduce) { .essay-body .tl-track { scroll-behavior: auto; } }
+
+/* Before and after crossfade (as on extrafemi.com) */
+.xf-fig { margin: var(--s4) 0; }
+.xf { --cycle: 9s; position: relative; display: block; aspect-ratio: 1279 / 640; border: 1px solid var(--ice); overflow: hidden; background: var(--white); }
+.xf .s { position: absolute; inset: 0; }
+.xf .s img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.xf .sa { opacity: 1; animation: xfa var(--cycle) ease-in-out infinite; }
+.xf .sb { opacity: 0; animation: xfb var(--cycle) ease-in-out infinite; }
+.xf-tags { position: absolute; left: 10px; top: 10px; display: flex; gap: 4px; z-index: 3; padding: 4px; border-radius: 999px; background: rgba(10, 16, 51, 0.8); }
+.xt { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); padding: 4px 10px; border-radius: 999px; opacity: 0.55; }
+.xt.ca { animation: xca var(--cycle) ease-in-out infinite; }
+.xt.cb { animation: xcb var(--cycle) ease-in-out infinite; }
+.xf:hover .s, .xf:focus-visible .s, .xf:hover .xt, .xf:focus-visible .xt { animation-play-state: paused; }
+.xf:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+.xf-fig figcaption { font-size: var(--small); margin-top: var(--s1); }
+@keyframes xfa { 0%, 36% { opacity: 1; } 48%, 88% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes xfb { 0%, 36% { opacity: 0; } 48%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes xca { 0%, 36% { opacity: 1; background: var(--yellow); color: var(--navy); } 48%, 88% { opacity: 0.55; background: transparent; color: var(--white); } 100% { opacity: 1; background: var(--yellow); color: var(--navy); } }
+@keyframes xcb { 0%, 36% { opacity: 0.55; background: transparent; color: var(--white); } 48%, 88% { opacity: 1; background: var(--yellow); color: var(--navy); } 100% { opacity: 0.55; background: transparent; color: var(--white); } }
+@media (prefers-reduced-motion: reduce) {
+  .xf { aspect-ratio: auto; }
+  .xf .s { position: relative; inset: auto; opacity: 1; animation: none; }
+  .xf .s img { height: auto; }
+  .xf .sb { border-top: 2px solid var(--navy); }
+  .xf-tags { display: none; }
+}
+.essay-body .tl-track { grid-auto-columns: 18.5rem; }
+.tl-card { font-size: 0.8125rem; line-height: 1.4; padding: 0.9rem; }
+.essay-body .tl-who { font-size: 0.95rem; }
+.tl-play { width: auto; padding: 0 var(--s2); font-size: var(--small); font-weight: 600; letter-spacing: 0; }
+.tl-card { flex: none; }

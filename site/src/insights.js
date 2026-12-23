@@ -113,9 +113,25 @@ ${r.outcome ? `<p class="tl-out"><span>Outcome</span> ${inline(r.outcome)}</p>` 
 </div>
 </li>`;
   return `<div class="timeline">
-<div class="tl-bar">${legend}<div class="tl-nav"><button type="button" class="tl-btn" data-tl="-1" aria-label="Earlier entries">&larr;</button><button type="button" class="tl-btn" data-tl="1" aria-label="Later entries">&rarr;</button></div></div>
+<div class="tl-bar">${legend}<div class="tl-nav"><button type="button" class="tl-btn tl-play" aria-pressed="false" aria-label="Pause the timeline">Pause</button><button type="button" class="tl-btn" data-tl="-1" aria-label="Earlier entries">&larr;</button><button type="button" class="tl-btn" data-tl="1" aria-label="Later entries">&rarr;</button></div></div>
 <ol class="tl-track" tabindex="0" aria-label="Timeline, ${rows[0].year} to ${rows.at(-1).year}, oldest first">${rows.map(entry).join('\n')}</ol>
 </div>`;
+}
+
+/** A ```compare fence: "Before | src | alt" and "After | src | alt" lines, then "caption: …". Crossfades between the two. */
+function compare(block) {
+  const lines = block.split('\n').slice(1, -1);
+  const shots = lines.filter((l) => !l.startsWith('caption:')).map((l) => l.split('|').map((c) => c.trim()));
+  const caption = lines.find((l) => l.startsWith('caption:'))?.slice(8).trim() ?? '';
+  const [a, b] = shots;
+  return `<figure class="xf-fig">
+<div class="xf" tabindex="0" role="group" aria-label="${esc(a[0])} and ${esc(b[0])}">
+<div class="s sa"><img src="${esc(a[1])}" alt="${esc(a[0])}: ${esc(a[2])}" loading="lazy" decoding="async"></div>
+<div class="s sb"><img src="${esc(b[1])}" alt="${esc(b[0])}: ${esc(b[2])}" loading="lazy" decoding="async"></div>
+<div class="xf-tags" aria-hidden="true"><span class="xt ca">${esc(a[0])}</span><span class="xt cb">${esc(b[0])}</span></div>
+</div>
+${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}
+</figure>`;
 }
 
 /** Render an essay: returns its title, standfirst, byline, the meta line and the body HTML. */
@@ -132,6 +148,7 @@ export function renderEssay(md) {
     if (b.startsWith('{{nodata}}')) b = b.slice(10).trim();
     if (b.startsWith('```chart')) return chart(b, ++figures);
     if (b.startsWith('```timeline')) return timeline(b);
+    if (b.startsWith('```compare')) return compare(b);
     const h = b.match(/^(#{2,3})\s+(.*)$/);
     if (h) {
       const id = h[2].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
