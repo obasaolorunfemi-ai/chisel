@@ -1,0 +1,121 @@
+// Insights: essays written in the same markdown as Extrafemi Research, so one file serves both sites.
+// Supports headings, paragraphs, lists, pipe tables, images, links, bold, italics, code, and ```chart fences
+// (title / subtitle / unit / decimals / series / source / note / data rows "label | value [| value]", a leading * marks the row to look at).
+// Charts are drawn as SVG at build time with presentation attributes only, because the site's policy allows no inline styles.
+import { esc } from './rules.js';
+
+export const INSIGHTS = [
+  {
+    slug: 'a-score-is-not-evidence',
+    date: '23 December 2026',
+    kicker: 'Essay',
+    summary: 'Detectors answer “did a machine write this?” with a number, and people are judged on it. The record since 2023, what goes wrong, who pays, and what a linter that quotes its reasons can and cannot do.',
+  },
+];
+
+const inline = (s) => esc(s)
+  .replace(/`([^`]+)`/g, '<code>$1</code>')
+  .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img src="$2" alt="$1" loading="lazy">')
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u}"${/^https?:/.test(u) && !u.startsWith('https://chisel.extrafemi.com') ? ' rel="noopener"' : ''}>${t}</a>`)
+  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  .replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:]|$)/g, '$1<em>$2</em>');
+
+const cells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+const numeric = (s) => /^-?[\d,.]+%?$/.test(s);
+
+function table(lines) {
+  const head = cells(lines[0]);
+  const rows = lines.slice(2).map(cells);
+  const num = head.map((_, i) => rows.every((r) => numeric(r[i] ?? '')));
+  return `<div class="table-wrap"><table>
+<thead><tr>${head.map((h, i) => `<th${num[i] ? ' class="num"' : ''} scope="col">${inline(h)}</th>`).join('')}</tr></thead>
+<tbody>
+${rows.map((r) => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td${num[i] ? ' class="num"' : ''}>${inline(c)}</td>`).join('')}</tr>`).join('\n')}
+</tbody></table></div>`;
+}
+
+const fmt = (v, d) => v.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+function chart(block, n) {
+  const lines = block.split('\n').slice(1, -1);
+  const meta = {};
+  const rows = [];
+  let data = false;
+  for (const line of lines) {
+    if (!data) {
+      if (/^data:\s*$/i.test(line)) { data = true; continue; }
+      const m = line.match(/^([a-z]+):\s*(.*)$/i);
+      if (m) (meta[m[1].toLowerCase()] ??= []).push(m[2].trim());
+      continue;
+    }
+    if (!line.trim()) continue;
+    const parts = line.split('|').map((s) => s.trim());
+    rows.push({ label: parts[0].replace(/^\*\s*/, ''), hi: parts[0].startsWith('*'), v: parts.slice(1).map((x) => Number(x.replace(/,/g, ''))) });
+  }
+  const d = Number(meta.decimals?.[0] ?? 0);
+  const unit = meta.unit?.[0] ?? '';
+  const pct = unit.startsWith('%');
+  const pair = rows[0].v.length === 2;
+  const series = (meta.series?.[0] ?? '').split('|').map((s) => s.trim()).filter(Boolean);
+  const max = Math.max(...rows.flatMap((r) => r.v)) || 1;
+  const show = (v) => `${fmt(v, d)}${pct ? '%' : ''}`;
+  // Two drawings of the same rows: a wide one, and a narrow one for phones so the words stay readable.
+  const draw = (W, R, cls) => {
+  const L = 0, barH = 18, gap = pair ? 4 : 0, labelH = 22, rowGap = 14;
+  const rowH = labelH + barH + (pair ? gap + barH : 0) + rowGap;
+  const H = rows.length * rowH + (pair ? 30 : 0);
+  const x = (v) => (v / max) * (W - L - R);
+  let y = pair ? 30 : 0;
+  const legend = pair ? `<g class="legend"><rect x="0" y="4" width="14" height="14" class="bar-a"/><text x="20" y="16">${esc(series[0] ?? 'A')}</text><rect x="${W / 2}" y="4" width="14" height="14" class="bar-b"/><text x="${W / 2 + 20}" y="16">${esc(series[1] ?? 'B')}</text></g>` : '';
+  const body = rows.map((r) => {
+    const top = y; y += rowH;
+    const bars = r.v.map((v, i) => {
+      const by = top + labelH + i * (barH + gap);
+      const w = Math.max(x(v), 2);
+      const cls = pair ? (i === 0 ? 'bar-a' : 'bar-b') : (r.hi ? 'bar-hi' : 'bar');
+      return `<rect x="${L}" y="${by}" width="${w.toFixed(1)}" height="${barH}" class="${cls}"><title>${esc(r.label)}${pair ? `, ${esc(series[i] ?? '')}` : ''}: ${show(v)}</title></rect><text x="${(L + w + 8).toFixed(1)}" y="${by + 14}" class="val">${show(v)}</text>`;
+    }).join('');
+    return `<g><text x="${L}" y="${top + 15}" class="lbl${r.hi ? ' hi' : ''}">${esc(r.label)}</text>${bars}</g>`;
+  }).join('\n');
+  return `<svg class="${cls}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(meta.title?.[0] ?? '')}">${legend}\n${body}\n</svg>`;
+  };
+  const sources = (meta.source ?? []).map((s) => { const [name, url] = s.split('|').map((t) => t.trim()); return url ? `<a href="${esc(url)}" rel="noopener">${esc(name)}</a>` : esc(name); });
+  const head = pair ? `<th scope="col">${esc(series[0] ?? 'A')}</th><th scope="col">${esc(series[1] ?? 'B')}</th>` : `<th scope="col">${esc(unit)}</th>`;
+  return `<figure class="chart" id="figure-${n}">
+<figcaption><span class="fig-n">Figure ${n}</span><strong>${esc(meta.title?.[0] ?? '')}</strong>${meta.subtitle ? `<span class="sub">${esc(meta.subtitle[0])}</span>` : ''}</figcaption>
+${draw(760, 90, 'wide')}
+${draw(360, 64, 'narrow')}
+<details><summary>The numbers</summary><div class="table-wrap"><table><thead><tr><th scope="col"></th>${head}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${esc(r.label)}</th>${r.v.map((v) => `<td class="num">${show(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>
+<p class="fig-source">Unit: ${esc(unit)}. Source: ${sources.join('; ')}.${meta.note ? ` ${esc(meta.note.join(' '))}` : ''}</p>
+</figure>`;
+}
+
+/** Render an essay: returns its title, standfirst, byline, the meta line and the body HTML. */
+export function renderEssay(md) {
+  const [top, ...rest] = md.split(/\n---\n/);
+  const topLines = top.trim().split('\n').filter(Boolean);
+  const [title, standfirst = ''] = topLines[0].replace(/^#\s+/, '').split(' | ');
+  const byline = topLines[1] ?? '';
+  const meta = topLines.slice(2).join(' ');
+  const blocks = rest.join('\n---\n').split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+  let figures = 0;
+  const toc = [];
+  const html = blocks.map((b) => {
+    if (b.startsWith('{{nodata}}')) b = b.slice(10).trim();
+    if (b.startsWith('```chart')) return chart(b, ++figures);
+    const h = b.match(/^(#{2,3})\s+(.*)$/);
+    if (h) {
+      const id = h[2].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      if (h[1] === '##') toc.push([id, h[2]]);
+      return `<h${h[1].length} id="${id}">${inline(h[2])}</h${h[1].length}>`;
+    }
+    const lines = b.split('\n');
+    if (lines.length > 1 && /^\|[\s:|-]+\|$/.test(lines[1].trim())) return table(lines);
+    if (/^!\[/.test(b)) { const m = b.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/); return `<figure class="shot"><img src="${esc(m[2])}" alt="${esc(m[1])}" loading="lazy"><figcaption>${esc(m[1])}</figcaption></figure>`; }
+    if (lines.every((l) => /^- /.test(l))) return `<ul>${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;
+    if (lines.every((l) => /^\d+\. /.test(l))) return `<ol>${lines.map((l) => `<li>${inline(l.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>`;
+    if (/^- /.test(lines[1] ?? '') && lines.slice(1).every((l) => /^- /.test(l))) return `<p>${inline(lines[0])}</p><ul>${lines.slice(1).map((l) => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;
+    return `<p>${inline(lines.join(' '))}</p>`;
+  }).join('\n');
+  return { title, standfirst, byline, meta: inline(meta.replace(/^\*|\*$/g, '')), html, toc };
+}

@@ -4,12 +4,13 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, readdirSy
 import { DEFAULT_PACK, lint } from '../dist/index.js';
 import { esc, groupsHtml, shownRules } from './src/rules.js';
 import { NEWS } from './src/news.js';
+import { INSIGHTS, renderEssay } from './src/insights.js';
 
 const here = new URL('.', import.meta.url);
 const root = new URL('..', here);
 const out = new URL('public/', here);
 rmSync(out, { recursive: true, force: true });
-for (const dir of ['lib/', 'fonts/', 'check/', 'developers/']) mkdirSync(new URL(dir, out), { recursive: true });
+for (const dir of ['lib/', 'fonts/', 'check/', 'developers/', 'insights/', ...INSIGHTS.map((i) => `insights/${i.slug}/`)]) mkdirSync(new URL(dir, out), { recursive: true });
 
 for (const f of readdirSync(new URL('dist/', root))) if (f.endsWith('.js')) copyFileSync(new URL(`dist/${f}`, root), new URL(`lib/${f}`, out));
 for (const [name, family] of [['headline', 'stack-sans-headline'], ['text', 'stack-sans-text']]) {
@@ -95,6 +96,7 @@ const NAV = [
   ['/#news', 'Why', ''],
   ['/#catches', 'What it catches', ''],
   ['/#limits', 'Limits', ''],
+  ['/insights/', 'Insights', 'insights'],
   ['/developers/', 'Developers', 'developers'],
   ['https://research.extrafemi.com/read/chisel', 'Paper', ''],
   ['https://github.com/obasaolorunfemi-ai/chisel', 'GitHub', ''],
@@ -120,6 +122,7 @@ ${BLOCKS.map(([d, x, ch, cx, cy]) => `    <g class="k"><path d="${d}"/><text x="
     <nav aria-label="Footer">
       <a href="/check/">Check a draft</a>
       <a href="/developers/">For developers</a>
+      <a href="/insights/">Insights</a>
       <a href="https://research.extrafemi.com/read/chisel">Technical paper</a>
       <a href="https://github.com/obasaolorunfemi-ai/chisel">Source code</a>
       <a href="https://www.npmjs.com/package/@extrafemi-ai/chisel">npm package</a>
@@ -128,7 +131,7 @@ ${BLOCKS.map(([d, x, ch, cx, cy]) => `    <g class="k"><path d="${d}"/><text x="
   </div>
 </footer>`;
 
-function head({ title, description, path }) {
+function head({ title, description, path, type = 'website' }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -137,7 +140,7 @@ function head({ title, description, path }) {
 <title>${title}</title>
 <meta name="description" content="${description}">
 <link rel="canonical" href="https://chisel.extrafemi.com${path}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${type}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="https://chisel.extrafemi.com${path}">
@@ -176,10 +179,56 @@ for (const p of PAGES) {
   writeFileSync(new URL(p.out, out), html);
 }
 
+// Insights: essays shared with Extrafemi Research, one markdown file each in src/insights/.
+const essays = INSIGHTS.map((i) => ({ ...i, ...renderEssay(readFileSync(new URL(`src/insights/${i.slug}.md`, here), 'utf8')) }));
+for (const f of readdirSync(new URL('src/insights/', here))) if (/\.(png|jpe?g|webp)$/.test(f)) copyFileSync(new URL(`src/insights/${f}`, here), new URL(`insights/${f}`, out));
+for (const e of essays) {
+  const path = `/insights/${e.slug}/`;
+  writeFileSync(new URL(`insights/${e.slug}/index.html`, out), `${head({ title: `${e.title} | Chisel`, description: e.summary, path, type: 'article' })}
+<body>
+${header('insights')}
+<main id="main">
+<article class="essay">
+  <header class="essay-head">
+    <p class="kicker"><a href="/insights/">Insights</a> · ${e.kicker} · ${e.date}</p>
+    <h1>${esc(e.title)}</h1>
+    ${e.standfirst ? `<p class="lead">${esc(e.standfirst)}</p>` : ''}
+    <p class="byline">${esc(e.byline)}</p>
+  </header>
+  <div class="essay-wrap">
+    <nav class="essay-toc" aria-label="In this essay"><p>In this essay</p><ol>${e.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>
+    <div class="essay-body">
+      <p class="essay-meta">${e.meta}</p>
+${e.html}
+    </div>
+  </div>
+</article>
+</main>
+${footer}
+</body>
+</html>
+`);
+}
+writeFileSync(new URL('insights/index.html', out), `${head({ title: 'Insights | Chisel', description: 'Essays on AI writing detectors, the people they flag, and what can be checked instead.', path: '/insights/' })}
+<body>
+${header('insights')}
+<main id="main">
+<section class="page-head"><h1>Insights</h1><p class="lead">Essays on AI writing detectors, the people they flag, and what can be checked instead. Every number links to where it came from.</p></section>
+<section class="essay-list">
+<ul>
+${essays.map((e) => `  <li><article><p class="kicker">${e.kicker} · ${e.date}</p><h2><a href="/insights/${e.slug}/">${esc(e.title)}</a></h2><p>${esc(e.summary)}</p></article></li>`).join('\n')}
+</ul>
+</section>
+</main>
+${footer}
+</body>
+</html>
+`);
+
 writeFileSync(new URL('404.html', out), `${head({ title: 'Page not found | Chisel', description: 'That page is not here.', path: '/404' })}\n<body>\n${header('')}\n<main id="main"><section class="page-head"><h1>That page is not here.</h1><p class="lead"><a href="/">Go to the Chisel home page</a> or <a href="/check/">check a draft</a>.</p></section></main>\n${footer}\n</body>\n</html>\n`);
 writeFileSync(new URL('favicon.svg', out), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#1537c4"/><path d="M8 14 14 8H24V24H8Z" fill="#ffd21f"/></svg>\n');
 writeFileSync(new URL('robots.txt', out), 'User-agent: *\nAllow: /\nSitemap: https://chisel.extrafemi.com/sitemap.xml\n');
-writeFileSync(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${PAGES.map((p) => `<url><loc>https://chisel.extrafemi.com${p.path}</loc></url>`).join('')}</urlset>\n`);
+writeFileSync(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...PAGES.map((p) => p.path), '/insights/', ...INSIGHTS.map((i) => `/insights/${i.slug}/`)].map((p) => `<url><loc>https://chisel.extrafemi.com${p}</loc></url>`).join('')}</urlset>\n`);
 // The check runs in the browser. The page may only talk to its own site, to fetch the current rules.
 writeFileSync(new URL('_headers', out), `/*
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
@@ -188,4 +237,4 @@ writeFileSync(new URL('_headers', out), `/*
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000
 `);
-console.log(`site/public built: ${PAGES.length} pages, ${rules.length} rules, pack ${DEFAULT_PACK.version}`);
+console.log(`site/public built: ${PAGES.length + 1 + INSIGHTS.length} pages, ${rules.length} rules, pack ${DEFAULT_PACK.version}`);

@@ -75,6 +75,15 @@ What this means in practice:
 
 Sources: [GPTZero terms](https://gptzero.me/terms-of-use.html), [GPTZero developers](https://gptzero.me/developers), [GPTZero on Copyleaks](https://gptzero.me/news/gptzero-ai-detection-benchmarking-the-industry-standard-in-accuracy-transparency-and-fairness/), [Pangram terms](https://www.pangram.com/terms-of-service), [Pangram pricing](https://www.pangram.com/pricing), [Pangram API](https://pangram.com/solutions/api), [Originality.ai terms](https://originality.ai/terms-and-conditions), [Originality.ai pricing](https://originality.ai/pricing), [Copyleaks API docs](https://docs.copyleaks.com), [ZeroGPT terms](https://www.zerogpt.com/terms-of-use), [ZeroGPT pricing](https://www.zerogpt.com/pricing).
 
+## What has been reported about detectors
+
+Checked on 23 December 2026. These are other people's findings, not this benchmark's, and are listed so the numbers below are read alongside them.
+
+- **Pangram's score moves with small edits.** XDA Developers reported that changing one year in a passage moved Pangram's AI score from 74.66% to 13.61%, and that the same article scored 73.11% on Pangram 4.0 and 55.80% on 4.1. These are the author's own scans. XDA also found Pangram's own figures for academic writing at about 1 in 5,250 false alarms, against the 1 in 10,000 it advertises. ([XDA, 21 December 2026](https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/))
+- **Scores are used as accusations.** AFP found Pangram screenshots behind near-daily public accusations, including a Caine Prize winner whose story the prize committee later found to be human-written. ([AFP via phys.org, 14 December 2026](https://phys.org/news/2026-12-ai-detector-pangram-scandals-roil.html))
+- **Pangram's list of AI words gives no method and no kinds of English.** Its [guide](https://www.pangram.com/blog/comprehensive-guide-to-spotting-ai-writing-patterns) says humans use words such as "crucial" and "pivotal" less than AI does, without naming the human writing it compared. In the news measured for Chisel, "crucial" is in 3% to 5% of Nigerian, Ghanaian, Indian and British articles (`docs/varieties.md`). The guide was marked corrected and outdated on 22 December 2026.
+- **Detectors flag non-native writers more often.** Seven detectors misclassified most essays by non-native English writers as AI, while reading native writers' essays correctly ([Liang et al., Patterns, 2023](https://arxiv.org/abs/2304.02819)).
+
 ## Limits
 
 Read these before quoting any number on this page.

@@ -310,3 +310,61 @@ footer { background: var(--cobalt); color: var(--white); padding: var(--s4) var(
   .loop { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--cobalt) var(--ice); }
   .loop-set[aria-hidden] { display: none; }
 }
+
+/* Insights: long essays. One reading column, a contents list beside it on wide screens, charts drawn as flat bars. */
+.essay-head { background: var(--cobalt); color: var(--white); padding: var(--s4) var(--pad) var(--s5); }
+.essay-head h1 { font-size: clamp(2.4rem, 1rem + 4vw, 5.5rem); line-height: 1; font-weight: 300; max-width: 22ch; margin-bottom: var(--s3); }
+.essay-head .lead { max-width: 46ch; }
+.kicker { font-size: var(--small); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--s2); }
+.byline { margin: 0; font-weight: 500; }
+.essay-wrap { display: grid; grid-template-columns: minmax(12rem, 16rem) minmax(0, 46rem); gap: var(--s4); padding: var(--s4) var(--pad) var(--s5); justify-content: center; }
+.essay-toc { position: sticky; top: var(--s2); align-self: start; font-size: var(--small); }
+.essay-toc p { font-weight: 600; margin-bottom: var(--s1); }
+.essay-toc ol { margin: 0; padding-left: 1.2em; display: grid; gap: 0.4rem; }
+.essay-meta { font-size: var(--small); border-left: 0.3rem solid var(--yellow); padding-left: var(--s2); }
+.essay-body h2 { font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.6rem); margin: var(--s4) 0 var(--s2); scroll-margin-top: var(--s2); }
+.essay-body h3 { margin: var(--s3) 0 var(--s1); }
+.essay-body ul, .essay-body ol { margin: 0 0 var(--s2); padding-left: 1.3em; display: grid; gap: var(--s1); }
+.essay-body a { color: var(--cobalt); }
+.table-wrap { overflow-x: auto; margin: 0 0 var(--s3); border-top: 0.2rem solid var(--navy); }
+.essay-body table { border-collapse: collapse; width: 100%; font-size: var(--small); }
+.essay-body th, .essay-body td { text-align: left; vertical-align: top; padding: 0.55rem 0.6rem 0.55rem 0; border-bottom: 1px solid var(--ice); }
+.essay-body thead th { font-weight: 600; }
+.essay-body tbody th { font-weight: 500; }
+.essay-body .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chart { margin: var(--s3) 0 var(--s4); padding: var(--s3); background: #f4f6ff; }
+.chart figcaption { display: grid; gap: 0.35rem; margin-bottom: var(--s2); }
+.chart .fig-n { font-size: var(--small); text-transform: uppercase; letter-spacing: 0.08em; color: var(--cobalt); }
+.chart figcaption strong { font: 500 clamp(1.15rem, 1rem + 0.5vw, 1.45rem)/1.2 "Head", sans-serif; }
+.chart .sub { font-size: var(--small); }
+.chart svg { width: 100%; height: auto; display: block; font: 400 15px "Text", sans-serif; }
+.chart .lbl { fill: var(--navy); }
+.chart .lbl.hi { font-weight: 600; }
+.chart .val { fill: var(--navy); font-variant-numeric: tabular-nums; }
+.chart .bar { fill: var(--sky); }
+.chart .bar-hi, .chart .bar-a { fill: var(--cobalt); }
+.chart .bar-b { fill: var(--yellow); }
+.chart .legend text { fill: var(--navy); }
+.chart details { margin-top: var(--s2); font-size: var(--small); }
+.chart summary { cursor: pointer; font-weight: 500; }
+.chart .table-wrap { margin: var(--s1) 0 0; }
+.fig-source { font-size: var(--small); margin: var(--s2) 0 0; }
+.shot { margin: var(--s3) 0 var(--s4); }
+.shot img { width: 100%; height: auto; display: block; border: 1px solid var(--ice); }
+.shot figcaption { font-size: var(--small); margin-top: var(--s1); }
+.essay-list { padding: var(--s4) var(--pad) var(--s5); }
+.essay-list ul { list-style: none; margin: 0 auto; padding: 0; max-width: 60rem; }
+.essay-list li { border-top: 0.2rem solid var(--navy); padding: var(--s3) 0; }
+.essay-list h2 { font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem); margin-bottom: var(--s2); }
+.essay-list h2 a { text-decoration: none; }
+.essay-list h2 a:hover { text-decoration: underline; }
+@media (max-width: 60rem) {
+  .essay-wrap { grid-template-columns: minmax(0, 1fr); }
+  .essay-toc { position: static; }
+}
+.chart svg.narrow { display: none; }
+@media (max-width: 40rem) {
+  .chart { padding: var(--s2); margin-inline: calc(var(--pad) * -1); }
+  .chart svg.wide { display: none; }
+  .chart svg.narrow { display: block; }
+}
