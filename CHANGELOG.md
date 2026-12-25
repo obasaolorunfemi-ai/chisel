@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+**Normal for me.** A writer can dismiss a mark and it stays off for them. `createDismissals({ storage })` remembers dismissals on the person's own device, and `lint(text, { dismissed })` leaves them out before anything is counted. Nothing is sent anywhere. Unambiguous signs cannot be dismissed, and no full sentence is ever stored. The checker at chisel.extrafemi.com/check/ has a button for it on each mark, and a list to undo it.
+
 ## Pack 2026.12.21.2 (2026-12-21)
 
 Rules only; no new release of the package is needed, since clients fetch the pack.

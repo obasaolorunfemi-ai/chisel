@@ -101,6 +101,23 @@ A kind of English the pack has not measured gives a note and changes nothing. Wi
 
 The lists come from measurement, not from a guess about who writes how: news from before 2022, captured by the Internet Archive, run through every rule (`scripts/regional-baseline.mjs`, `scripts/varieties.mjs`). [docs/varieties.md](docs/varieties.md) has the numbers.
 
+## Normal for me
+
+A writer can say a mark is normal for them, and it stays off for them. Nothing is sent anywhere, and the rules do not change for anyone else.
+
+```js
+import { createDismissals, lint } from '@extrafemi-ai/chisel';
+
+const mine = createDismissals({ storage: localStorage });
+const report = lint(draft, { dismissed: mine.list });
+mine.add(report.findings[0]);  // null if it cannot be dismissed
+mine.remove(mine.list[0]);     // or mine.clear()
+```
+
+- Dismissed wording counts towards nothing, so it cannot help push other words up to a strong mark. `report.dismissed` says how many marks were left out.
+- Short wording, such as "delve", is remembered as it is. For a longer match, or one with a number or an address in it, only the rule is remembered, so no sentence of the writer's is ever stored.
+- An unambiguous sign cannot be dismissed. A pasted chat reply is a mistake in the text, not a way of writing.
+
 ## Where the signs come from
 
 The first source is the English Wikipedia field guide *Signs of AI writing* (text under CC BY-SA 4.0). Further habits follow ideas in the pattern lists of [brandonwise/humanizer](https://github.com/brandonwise/humanizer) and [Aboudjem/humanizer-skill](https://github.com/Aboudjem/humanizer-skill) (both MIT). The rules here are our own paraphrase and patterns, each tagged with where it came from. We did not take those projects' scores, or anything meant for getting past detectors. That guide is descriptive: it lists observations, not rules, and it says its own word lists decay. Chisel keeps that caveat in every report.

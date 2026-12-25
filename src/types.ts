@@ -99,6 +99,8 @@ export interface Report {
   words: number;
   /** The kind of English the text was read as, when one was given. */
   variety?: { id: string; name: string };
+  /** How many marks were left out because the person dismissed them. Absent when none were. */
+  dismissed?: number;
   pack: PackInfo;
   warnings: string[];
 }

@@ -11,6 +11,7 @@ export { applyFixes, rewrite, factsPreserved, factsOf, type RewriteResult, type 
 export { verifyPack, validatePack, hashPack, canonical, packInfo, refreshPack, loadStored, type PackStorage, type RefreshResult } from './pack.js';
 export { profileFindings, mergeProfiles, type Profile, type ProfileConstruction } from './profile.js';
 export { marketingStyle, MARKETING_BANNED, NO_LONG_DASHES, americanReaders, type MarketingStyleOptions, type AmericanReadersOptions } from './styles.js';
+export { createDismissals, dismissalFor, type Dismissal, type DismissalStorage } from './dismiss.js';
 export { DEFAULT_PACK };
 
 export interface ChiselOptions extends VerifyOptions {

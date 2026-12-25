@@ -57,10 +57,16 @@
 
     <section class="sheet why" aria-labelledby="h-why">
       <div class="sheet-head">
-        <h2 id="h-why"><span class="step">3</span> Why each part is marked</h2>
-        <p class="meta">Select a mark in your writing to jump to its reason.</p>
+        <h2 id="h-why" tabindex="-1"><span class="step">3</span> Why each part is marked</h2>
+        <p class="meta">Select a mark in your writing to jump to its reason. If the wording is normal for you, say so and it will not be marked again.</p>
       </div>
+      <p class="meta" id="mine-said" role="status"></p>
       <ol id="notes" class="notes"></ol>
+      <details class="drop settings" id="mine" hidden>
+        <summary><strong>Normal for me</strong><span id="mine-count"></span></summary>
+        <ul class="mine-list" id="mine-list"></ul>
+        <p class="mine-all"><button type="button" class="btn small" id="mine-clear">Forget them all</button></p>
+      </details>
     </section>
   </div>
 

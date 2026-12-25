@@ -1,6 +1,6 @@
 // One script for every page. Each part runs only where its elements are. The checker uses the same library people install,
 // and nothing typed or opened in it is sent anywhere.
-import { lint, applyFixes, marketingStyle, americanReaders, refreshPack, DEFAULT_PACK } from '/lib/index.js';
+import { lint, applyFixes, marketingStyle, americanReaders, createDismissals, dismissalFor, refreshPack, DEFAULT_PACK } from '/lib/index.js';
 
 const $ = (id) => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,6 +20,10 @@ if ($('draft')) {
   const SAMPLE = draft.defaultValue;
   // Page text carries no hyphens or long dashes.
   const plain = (s) => s.replace(/"-ing"/g, '“ing”').replace(/\s*[—–]\s*/g, ', ');
+  // What this person said is normal for them, kept in this browser only. A browser may refuse storage; then it lasts until the page closes.
+  let storage;
+  try { storage = localStorage; } catch { /* blocked */ }
+  const mine = createDismissals({ storage });
   let pack = DEFAULT_PACK;
   let before = null;
 
@@ -28,9 +32,13 @@ if ($('draft')) {
   const styleOf = (f) => f.ruleId.split(':')[0];
   const check = () => {
     const variety = english.value || undefined;
-    const full = lint(draft.value, { pack, format: 'plain', variety });
+    const full = lint(draft.value, { pack, format: 'plain', variety, dismissed: mine.list });
     // Each house style is checked on its own (no rules, only the style), so its findings keep its name for the switch counts.
-    for (const profile of styles()) full.findings.push(...lint(draft.value, { pack, format: 'plain', include: [], profile }).findings);
+    for (const profile of styles()) {
+      const extra = lint(draft.value, { pack, format: 'plain', include: [], profile, dismissed: mine.list });
+      full.findings.push(...extra.findings);
+      full.dismissed = (full.dismissed ?? 0) + (extra.dismissed ?? 0);
+    }
     full.findings.sort((a, b) => a.start - b.start || RANK[b.severity] - RANK[a.severity]);
     const groups = new Set(switches.filter((s) => s.checked && s.dataset.groups).flatMap((s) => s.dataset.groups.split('|')));
     // A newer pack may bring a family of signs this page has no switch for. It goes with the model habits.
@@ -93,7 +101,7 @@ if ($('draft')) {
     summary.textContent = !text.trim()
       ? 'Paste some writing to check it.'
       : !findings.length
-        ? 'No signs found. That does not tell you who wrote it.'
+        ? (report.dismissed ? 'Nothing left to look at. You marked the rest as normal for you.' : 'No signs found. That does not tell you who wrote it.')
         : `${findings.length} ${findings.length === 1 ? 'mark' : 'marks'} to look at.`;
     const words = text.trim() ? text.trim().split(/\s+/).length : 0;
     $('words').textContent = `${words.toLocaleString('en-GB')} ${words === 1 ? 'word' : 'words'}`;
@@ -101,11 +109,56 @@ if ($('draft')) {
     notes.replaceChildren(...findings.map((f) => el('li', {},
       el('mark', { className: `level m-${f.severity}` }, LABEL[f.severity]),
       el('q', {}, f.text),
-      el('p', {}, plain(f.message)))));
+      el('p', {}, plain(f.message)),
+      ...dismissButton(f))));
     if (!findings.length) notes.replaceChildren(el('li', { className: 'none' }, text.trim() ? 'Nothing to explain. A clean result does not mean a person wrote it.' : 'Reasons appear here once there is writing to check.'));
 
     fix.disabled = applyFixes(text, report, pack).applied.length === 0;
   };
+
+  // "Normal for me": short wording is remembered as it is. For a whole sentence the kind of mark is, so no sentence is ever stored.
+  const signOf = (id) => pack.rules.find((r) => r.id === id)?.sign ?? id.split(':').slice(1).join(' ').replace(/[-]/g, ' ');
+  const nameOf = (d) => (d.text === undefined ? `This kind of mark (${plain(signOf(d.ruleId))})` : `“${d.text}”`);
+  const dismissButton = (f) => {
+    const d = dismissalFor(f);
+    if (!d) return [];
+    const b = el('button', { type: 'button', className: 'btn small normal' }, d.text === undefined ? 'Stop marking this kind' : 'Normal for me', el('span', { className: 'sr' }, `: ${f.text}`));
+    b.addEventListener('click', () => {
+      const at = [...notes.children].indexOf(b.closest('li'));
+      mine.add(f);
+      render();
+      renderMine();
+      $('mine-said').textContent = `${nameOf(d)} will not be marked again${mine.kept ? ' in this browser' : ' until you close this page'}.`;
+      // The button is gone, so the keyboard moves to the next one, or to the list it was added to.
+      (notes.children[Math.min(at, notes.children.length - 1)]?.querySelector('button') ?? $('mine').querySelector('summary')).focus({ preventScroll: true });
+    });
+    return [b];
+  };
+  const renderMine = () => {
+    $('mine').hidden = !mine.list.length;
+    $('mine-count').textContent = `${mine.list.length} remembered in this browser. Nothing is sent anywhere.`;
+    if (!mine.kept) $('mine-count').textContent = `${mine.list.length} remembered until you close this page. Nothing is sent anywhere.`;
+    $('mine-list').replaceChildren(...mine.list.map((d) => {
+      const b = el('button', { type: 'button', className: 'btn small' }, 'Mark it again', el('span', { className: 'sr' }, `: ${nameOf(d)}`));
+      b.addEventListener('click', () => {
+        mine.remove(d);
+        render();
+        renderMine();
+        $('mine-said').textContent = `${nameOf(d)} will be marked again.`;
+        ($('mine').hidden ? $('h-why') : $('mine').querySelector('summary')).focus({ preventScroll: true });
+      });
+      return el('li', {}, el('span', {}, nameOf(d)), b);
+    }));
+  };
+  $('mine-clear').addEventListener('click', () => {
+    mine.clear();
+    render();
+    renderMine();
+    $('mine-said').textContent = 'Forgotten. Everything will be marked again.';
+    $('h-why').focus({ preventScroll: true });
+  });
+  // Another tab changed the list.
+  addEventListener('storage', (e) => { if (e.key === 'chisel:dismissed' || e.key === null) { mine.reload(); render(); renderMine(); } });
 
   // Every change can be undone once: the text before it is kept.
   const replace = (next) => {
@@ -158,12 +211,14 @@ if ($('draft')) {
   });
 
   render();
+  renderMine();
 
   // The rules update themselves. Ask this site for the current pack; only a verified, newer one is used. Nothing typed is sent.
   refreshPack({ url: new URL('/pack.json', location.href).href, current: DEFAULT_PACK }).then((r) => {
     if (!r.updated) return;
     pack = r.pack;
     render();
+    renderMine();
   });
 }
 

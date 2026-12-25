@@ -1,6 +1,7 @@
 /* Rules: the signs a rulepack describes, found in text. No network, no model, deterministic, safe to run on private text.
    A flag is a reason to look. It says nothing about who wrote the text, and Chisel never gives a "human score". */
 import { DEFAULT_PACK } from './defaultpack.js';
+import { dismissedBy, type Dismissal } from './dismiss.js';
 import { packInfo } from './pack.js';
 import { profileFindings } from './profile.js';
 import type { Finding, Report, Rule, RuleStatus, Rulepack, Severity, TextFormat } from './types.js';
@@ -27,6 +28,9 @@ export interface LintOptions {
   /** The kind of English the text is written in, such as `nigerian`, from the pack's `varieties`. Words that are ordinary in it
    *  are still shown as weak, but never count towards a strong mark. Several may be given, for a writer who uses more than one. */
   variety?: string | string[];
+  /** Marks this person has said are normal for them, from `createDismissals`. They are left out, and count towards nothing.
+   *  Unambiguous signs cannot be dismissed. */
+  dismissed?: readonly Dismissal[];
 }
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -117,12 +121,18 @@ export function lint(text: string, opts: LintOptions = {}): Report {
   const noEscalate = new Set(chosen.flatMap((v) => v.noEscalate ?? []));
   const norm = (t: string) => t.toLowerCase().replace(/\s+/g, ' ');
 
+  const isDismissed = dismissedBy(opts.dismissed);
+  let dismissed = 0;
+
   const findings: Finding[] = [];
   for (const rule of pack.rules) {
     if (!include.has(rule.status)) continue;
     if (rule.appliesTo && !rule.appliesTo.includes(format)) continue;
     if (asOf && rule.era?.from && rule.era.from > asOf) continue;
-    const spans = hitsOf(rule, scan);
+    // Dismissed wording goes before anything is counted, so it cannot push the rest up to a strong mark.
+    const all = hitsOf(rule, scan);
+    const spans = all.filter((s) => !isDismissed(rule.id, source.slice(s.start, s.end), rule.severity));
+    dismissed += all.length - spans.length;
     if (!spans.length) continue;
     let severity: Severity = rule.severity;
     if (rule.escalate && !noEscalate.has(rule.id) && spans.length >= rule.escalate.at * thousands && RANK[rule.escalate.to] > RANK[severity]) severity = rule.escalate.to;
@@ -157,7 +167,12 @@ export function lint(text: string, opts: LintOptions = {}): Report {
     }
   }
 
-  if (opts.profile) findings.push(...profileFindings(source, opts.profile, at));
+  if (opts.profile) {
+    const all = profileFindings(source, opts.profile, at);
+    const shown = all.filter((f) => !isDismissed(f.ruleId, f.text, f.severity));
+    dismissed += all.length - shown.length;
+    findings.push(...shown);
+  }
 
   findings.sort((a, b) => a.start - b.start || RANK[b.severity] - RANK[a.severity]);
   const counts = { unambiguous: 0, strong: 0, weak: 0 };
@@ -167,14 +182,16 @@ export function lint(text: string, opts: LintOptions = {}): Report {
 
   const ok = counts.unambiguous === 0 && counts.strong === 0;
   const parts = [counts.unambiguous && `${counts.unambiguous} unambiguous`, counts.strong && `${counts.strong} strong`, counts.weak && `${counts.weak} weak`].filter(Boolean).join(', ');
-  const summary = findings.length
+  const left = dismissed ? ` ${dismissed} more ${dismissed === 1 ? 'was' : 'were'} left out because you dismissed ${dismissed === 1 ? 'it' : 'them'}.` : '';
+  const summary = (findings.length
     ? `${findings.length} ${findings.length === 1 ? 'sign' : 'signs'} found (${parts}). A sign is a reason to look at the wording, not a finding about who wrote it.`
-    : 'No signs found in the rules checked. That does not mean a person wrote it.';
+    : 'No signs found in the rules checked. That does not mean a person wrote it.') + left;
   const read = chosen.length ? `, read as ${chosen.map((v) => v.name).join(' and ')}` : '';
   return {
     ok, summary, comparedWith: `the signs in ${pack.name} ${pack.version} (built ${pack.generatedAt.slice(0, 10)})${read}`,
     findings, counts, vocabulary: { distinct: distinctWords.size, hits: vocab.length, perThousand }, words,
     ...(chosen.length ? { variety: { id: known.join('+'), name: chosen.map((v) => v.name).join(' and ') } } : {}),
+    ...(dismissed ? { dismissed } : {}),
     pack: info, warnings,
   };
 }
