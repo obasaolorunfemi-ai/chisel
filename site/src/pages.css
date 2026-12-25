@@ -98,14 +98,25 @@ pre code { font-size: 15px; line-height: 1.75; }
 .opts dd { margin: 6px 0 14px; }
 
 /* The words older than ChatGPT */
-.ages { padding: 0 var(--edge) var(--gap); }
-.age { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 16px 32px; border-top: 1px solid var(--ink); padding: 22px 0 44px; }
-.age h2 { font-size: clamp(32px, 3vw, 46px); }
-.age h2 span { display: block; margin-top: 8px; font: 400 17px/1.4 "Instrument Sans", sans-serif; letter-spacing: 0; }
-.age ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
-.age a { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; min-height: 132px; border-radius: 20px; padding: 18px 20px; background: var(--paper); text-decoration: none; }
-.age:nth-of-type(4n+1) a { background: var(--pink); } .age:nth-of-type(4n+2) a { background: var(--mint); } .age:nth-of-type(4n+3) a { background: var(--blue); } .age:nth-of-type(4n+4) a { background: var(--peach); }
-.age a strong { font: 400 clamp(31px, 2.6vw, 40px)/1 var(--serif); letter-spacing: -0.03em; }
+.years { display: flex; gap: 8px; overflow-x: auto; padding: 0 var(--edge) 24px; scrollbar-width: none; }
+.years a { flex: none; display: flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 24px; background: var(--paper); text-decoration: none; font-weight: 500; }
+.years a:hover { background: var(--ink); color: #fff; }
+.age { background: var(--page); color: var(--ink); scroll-margin-top: 72px; }
+.age-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 88px); padding: clamp(44px, 6vw, 96px) var(--edge); }
+.poster { position: sticky; top: 96px; align-self: start; } .poster .face { width: 100%; max-width: 440px; border-radius: 20px; box-shadow: 0 24px 50px #0003; }
+.poster h2.word { max-width: none; } .poster .face[class] .word { bottom: 40cqi; } .poster .face.e-heavens .word { bottom: 33cqi; } .poster .face.e-heavens .reply { top: 106cqi; } .poster .look.e-heavens::before { top: 26%; } .poster .face[class] .reply { top: 101cqi; font-size: 7cqi; }
+.about { max-width: 440px; margin: 20px 0 0; font: 400 20px/1.4 var(--text); }
+.olds > li { padding: clamp(24px, 2.6vw, 38px) 0; border-top: 1.5px solid var(--line); scroll-margin-top: 90px; } .olds > li:first-child { border-top: 0; padding-top: 0; }
+.olds h3 { margin: 0; font: 400 clamp(42px, 5.4vw, 84px)/1.05 var(--display); letter-spacing: 0; color: var(--hot); overflow-wrap: normal; }
+.first { margin: 8px 0 0; font: 400 17px/1.5 var(--text); }
+.olds blockquote { margin: 18px 0 0; font: 400 clamp(23px, 2.1vw, 32px)/1.35 var(--text); } .olds blockquote p { margin: 0; max-width: 32em; } .olds blockquote .modern { margin-top: 8px; font-size: 18px; }
+.olds mark { background: none; color: inherit; padding: 0; box-shadow: inset 0 -0.14em 0 var(--hot); }
+.origin { margin: 14px 0 0; font: 400 17px/1.5 var(--text); }
+.age a { color: inherit; text-underline-offset: 0.2em; } .poster { min-width: 0; }
+.age :focus-visible { outline-color: var(--hot); }
+.e-arcade .olds h3, .e-old .olds h3 { font-size: clamp(27px, 3.6vw, 56px); line-height: 1.3; } .e-old .olds h3 { font-size: clamp(48px, 6vw, 92px); }
+.e-playbill .olds h3 { font-size: clamp(33px, 4.4vw, 68px); } .age[class*="e-gothic"] .olds h3 { font-size: clamp(52px, 6.6vw, 104px); line-height: 1; }
+.e-deco .olds blockquote, .e-deco .first, .e-deco .origin, .e-deco .about { line-height: 1.5; }
 
 /* Insights */
 .reads-page { padding: 0 var(--edge) var(--gap); }
@@ -203,15 +214,13 @@ pre code { font-size: 15px; line-height: 1.75; }
 .essay-body .xf-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 14px 0 0; font-weight: 600; }
 
 @media (max-width: 900px) {
-  .page-head, .desk, .use, .dev-grid, .age { grid-template-columns: minmax(0, 1fr); }
+  .page-head, .desk, .use, .dev-grid, .age-in { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .field { grid-template-columns: minmax(0, 1fr); }
   textarea { min-height: 280px; }
   .tally li { padding: 12px 10px; font-size: 13px; letter-spacing: -0.02em; }
-  .age ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .age a { min-height: 116px; padding: 14px; }
-  .age a strong { font-size: clamp(22px, 6.6vw, 31px); }
+  .poster { position: static; } .poster .face { max-width: 300px; margin: 0 auto; } .about { margin: 16px auto 0; max-width: 300px; text-align: center; }
   .chart { margin-inline: -8px; }
   .chart svg.wide { display: none; } .chart svg.narrow { display: block; }
 }

@@ -5,12 +5,15 @@
 <main id="main">
   <section class="page-head">
     <h1>All <span id="word-count">{{WORD_COUNT}}</span> words are older than ChatGPT</h1>
-    <div><p class="lead">These are the words people get accused over. Each one is shown with its first known use, from the Merriam-Webster dictionary. An early date can be for an older meaning: to delve first meant to dig.</p></div>
+    <div><p class="lead">People get accused of using AI over these words. Here is each one in a real sentence, by Chaucer, Shakespeare, Austen, Darwin and a run of American presidents, with a link so you can check it.</p></div>
   </section>
+  <nav class="years" id="years" aria-label="Periods">{{YEARS}}</nav>
   <div class="ages" id="ages">
 {{AGES}}
   </div>
   <section class="limits"><div>
+    <h2>How to read the dates</h2>
+    <p class="lead">“First known use” is from the Merriam-Webster dictionary, and an early one can be for an older meaning: to delve first meant to dig. The sentence is an early or well known use, not always the first, so its own year is shown beside it. Old spellings are kept.</p>
     <h2>This list updates itself</h2>
     <div class="tiles">
       <div><h3>Every Monday</h3><p>Chisel reads the public guide to the signs of AI writing and updates its rules. This list follows them. Last checked on <span id="checked">{{CHECKED}}</span>.</p></div>

@@ -1,187 +1,501 @@
 {
- "note": "Words the rules list, with the first known use of each. \"year\" was read by a person on merriam-webster.com; \"entry\" is the dictionary entry when it differs. A word with \"found\" and no year was added by the weekly job (scripts/word-list.mjs) because it is in writing from before 2022.",
+ "note": "Words the rules list, with the first known use of each. \"year\" was read by a person on merriam-webster.com; \"entry\" is the dictionary entry when it differs. A word with \"found\" and no year was added by the weekly job (scripts/word-list.mjs) because it is in writing from before 2022. \"quote\" is a real sentence with the word in it, checked word for word against the page it links to. \"form\" is the spelling used there. It is an early or well known use, not always the first.",
  "checkedAt": "2026-12-25T00:00:00.000Z",
  "words": [
   {
    "word": "delve",
-   "year": "before 1100"
+   "year": "before 1100",
+   "quote": {
+    "text": "Ne mæg ic delfan",
+    "form": "delfan",
+    "by": "Gospel of Luke in Old English",
+    "when": "about 1000",
+    "url": "https://bosworthtoller.com/7547",
+    "modern": "I cannot dig"
+   }
   },
   {
    "word": "tapestry",
-   "year": "1400s"
+   "year": "1400s",
+   "quote": {
+    "text": "It was hang’d with tapestry of silk and silver",
+    "form": "tapestry",
+    "by": "William Shakespeare, Cymbeline",
+    "when": "about 1610",
+    "url": "https://www.gutenberg.org/cache/epub/1538/pg1538-images.html"
+   }
   },
   {
    "word": "testament",
-   "year": "1300s"
+   "year": "1300s",
+   "quote": {
+    "text": "I pray yow loketh wel in the olde testament, of Daniel",
+    "form": "testament",
+    "by": "Geoffrey Chaucer, The Canterbury Tales",
+    "when": "about 1390",
+    "url": "https://www.gutenberg.org/cache/epub/22120/pg22120-images.html"
+   }
   },
   {
    "word": "intricate",
-   "year": "1400s"
+   "year": "1400s",
+   "quote": {
+    "text": "Why, what an intricate impeach is this!",
+    "form": "intricate",
+    "by": "William Shakespeare, The Comedy of Errors",
+    "when": "about 1594",
+    "url": "https://www.gutenberg.org/cache/epub/1504/pg1504-images.html"
+   }
   },
   {
    "word": "interplay",
-   "year": "1862"
+   "year": "1862",
+   "quote": {
+    "text": "Amidst all the interplay of influence, there is a forward movement",
+    "form": "interplay",
+    "by": "Woodrow Wilson",
+    "when": "1919",
+    "url": "https://www.presidency.ucsb.edu/documents/address-the-metropolitan-opera-house-new-york-city"
+   }
   },
   {
    "word": "meticulous",
-   "year": "1827"
+   "year": "1827",
+   "quote": {
+    "text": "The meticulous care with which the operation in Sicily was planned has paid dividends",
+    "form": "meticulous",
+    "by": "Franklin D. Roosevelt",
+    "when": "1943",
+    "url": "https://www.presidency.ucsb.edu/documents/fireside-chat-1"
+   }
   },
   {
    "word": "garner",
-   "year": "1400s"
+   "year": "1400s",
+   "quote": {
+    "text": "But there, where I have garner’d up my heart",
+    "form": "garner’d",
+    "by": "William Shakespeare, Othello",
+    "when": "about 1604",
+    "url": "https://www.gutenberg.org/cache/epub/1531/pg1531-images.html"
+   }
   },
   {
    "word": "bolster",
-   "year": "1508"
+   "year": "1508",
+   "quote": {
+    "text": "Truth requires full as much bolstering as error",
+    "form": "bolstering",
+    "by": "Herman Melville, Moby Dick",
+    "when": "1851",
+    "url": "https://www.gutenberg.org/cache/epub/2701/pg2701-images.html"
+   }
   },
   {
    "word": "underscore",
-   "year": "1770"
+   "year": "1770",
+   "quote": {
+    "text": "I would like to underscore the truth of that statement",
+    "form": "underscore",
+    "by": "Franklin D. Roosevelt",
+    "when": "1939",
+    "url": "https://www.presidency.ucsb.edu/documents/radio-appeal-for-the-red-cross"
+   }
   },
   {
    "word": "vibrant",
-   "year": "1616"
+   "year": "1616",
+   "quote": {
+    "text": "The vibrant personal character that is the very embodiment of human charity",
+    "form": "vibrant",
+    "by": "Franklin D. Roosevelt",
+    "when": "1936",
+    "url": "https://www.presidency.ucsb.edu/documents/acceptance-speech-for-the-renomination-for-the-presidency-philadelphia-pa"
+   }
   },
   {
    "word": "pivotal",
-   "year": "1838"
+   "year": "1838",
+   "quote": {
+    "text": "And they are pivotal human experiences",
+    "form": "pivotal",
+    "by": "William James, The Varieties of Religious Experience",
+    "when": "1902",
+    "url": "https://www.gutenberg.org/cache/epub/621/pg621-images.html"
+   }
   },
   {
    "word": "boasts",
    "year": "1300s",
-   "entry": "boast"
+   "entry": "boast",
+   "quote": {
+    "text": "He craketh boost, and swoor it was nat so",
+    "form": "boost",
+    "by": "Geoffrey Chaucer, The Canterbury Tales",
+    "when": "about 1390",
+    "url": "https://www.gutenberg.org/cache/epub/22120/pg22120-images.html",
+    "modern": "He boasted, and swore it was not so"
+   }
   },
   {
    "word": "emphasizing",
    "year": "1793",
-   "entry": "emphasize"
+   "entry": "emphasize",
+   "quote": {
+    "text": "Said Richard, strongly emphasizing “down”",
+    "form": "emphasizing",
+    "by": "Charles Dickens, Bleak House",
+    "when": "1853",
+    "url": "https://www.gutenberg.org/cache/epub/1023/pg1023-images.html"
+   }
   },
   {
    "word": "enduring",
-   "year": "1400s"
+   "year": "1400s",
+   "quote": {
+    "text": "The fear of the LORD is clean, enduring for ever",
+    "form": "enduring",
+    "by": "The King James Bible, Psalm 19:9",
+    "when": "1611",
+    "url": "https://www.gutenberg.org/cache/epub/10/pg10-images.html"
+   }
   },
   {
    "word": "crucial",
-   "year": "1706"
+   "year": "1706",
+   "quote": {
+    "text": "It occurred to me to investigate some striking or crucial instances",
+    "form": "crucial",
+    "by": "Charles Darwin, The Descent of Man",
+    "when": "1871",
+    "url": "https://www.gutenberg.org/cache/epub/2300/pg2300-images.html"
+   }
   },
   {
    "word": "valuable",
-   "year": "1576"
+   "year": "1576",
+   "quote": {
+    "text": "Not too clever to be a valuable neighbour to Mrs. Bennet",
+    "form": "valuable",
+    "by": "Jane Austen, Pride and Prejudice",
+    "when": "1813",
+    "url": "https://www.gutenberg.org/cache/epub/1342/pg1342-images.html"
+   }
   },
   {
    "word": "landscape",
-   "year": "1598"
+   "year": "1598",
+   "quote": {
+    "text": "So lovely seemd that Lantskip",
+    "form": "Lantskip",
+    "by": "John Milton, Paradise Lost",
+    "when": "1667",
+    "url": "https://www.gutenberg.org/cache/epub/20/pg20-images.html"
+   }
   },
   {
    "word": "align with",
    "year": "1693",
-   "entry": "align"
+   "entry": "align",
+   "quote": {
+    "text": "Aligning all the great organized moral forces of the world on the same side",
+    "form": "Aligning",
+    "by": "Woodrow Wilson",
+    "when": "1919",
+    "url": "https://www.presidency.ucsb.edu/documents/address-the-mormon-tabernacle-salt-lake-city-utah"
+   }
   },
   {
    "word": "enhance",
-   "year": "1300s"
+   "year": "1300s",
+   "quote": {
+    "text": "That Theseus wolde enhauncen his degree",
+    "form": "enhauncen",
+    "by": "Geoffrey Chaucer, The Canterbury Tales",
+    "when": "about 1390",
+    "url": "https://www.gutenberg.org/cache/epub/22120/pg22120-images.html",
+    "modern": "That Theseus should raise his rank"
+   }
   },
   {
    "word": "foster",
-   "year": "1400s"
+   "year": "1400s",
+   "quote": {
+    "text": "She was y-fostred in a nonnerye",
+    "form": "y-fostred",
+    "by": "Geoffrey Chaucer, The Canterbury Tales",
+    "when": "about 1390",
+    "url": "https://www.gutenberg.org/cache/epub/22120/pg22120-images.html",
+    "modern": "She was brought up in a nunnery"
+   }
   },
   {
    "word": "highlighting",
    "year": "1881",
-   "entry": "highlight"
+   "entry": "highlight",
+   "quote": {
+    "text": "This would be helpful in highlighting the problem we have in employment",
+    "form": "highlighting",
+    "by": "A reporter, asking John F. Kennedy",
+    "when": "1963",
+    "url": "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-154"
+   }
   },
   {
    "word": "showcase",
-   "year": "1939"
+   "year": "1939",
+   "quote": {
+    "text": "It is more than a showcase of liberty",
+    "form": "showcase",
+    "by": "John F. Kennedy",
+    "when": "1961",
+    "url": "https://www.presidency.ucsb.edu/documents/radio-and-television-report-the-american-people-the-berlin-crisis"
+   }
   },
   {
    "word": "additionally",
-   "year": "1646"
+   "year": "1646",
+   "quote": {
+    "text": "They were additionally promoted by that power",
+    "form": "additionally",
+    "by": "Thomas Browne, Vulgar Errors",
+    "when": "1646",
+    "url": "https://www.gutenberg.org/cache/epub/39960/pg39960-images.html"
+   }
   },
   {
    "word": "robust",
-   "year": "1400s"
+   "year": "1400s",
+   "quote": {
+    "text": "They have so many things to trouble them, which more robust natures have little sense of",
+    "form": "robust",
+    "by": "Francis Bacon, Essays",
+    "when": "1625",
+    "url": "https://www.gutenberg.org/cache/epub/575/pg575-images.html"
+   }
   },
   {
    "word": "deep dive",
-   "year": "1986"
+   "year": "1986",
+   "quote": {
+    "text": "This is really an opportunity to have a deep dive on the important issues",
+    "form": "deep dive",
+    "by": "White House press briefing",
+    "when": "2007",
+    "url": "https://www.presidency.ucsb.edu/documents/press-gaggle-scott-stanzel-11"
+   }
   },
   {
    "word": "seamless",
-   "year": "1400s"
+   "year": "1400s",
+   "quote": {
+    "text": "The stone on which they threw lots for his seamless vesture",
+    "form": "seamless",
+    "by": "John Evelyn, Diary",
+    "when": "1640s",
+    "url": "https://www.gutenberg.org/cache/epub/41218/pg41218-images.html"
+   }
   },
   {
    "word": "cutting edge",
-   "year": "1804"
+   "year": "1804",
+   "quote": {
+    "text": "The active military forces are only the cutting edge of our nation’s full strength",
+    "form": "cutting edge",
+    "by": "Dwight D. Eisenhower",
+    "when": "1955",
+    "url": "https://www.presidency.ucsb.edu/documents/special-message-the-congress-national-security-requirements"
+   }
   },
   {
    "word": "game changer",
-   "year": "1993"
+   "year": "1993",
+   "quote": {
+    "text": "A free Iraq in the heart of the Middle East is going to be a game-changer",
+    "form": "game-changer",
+    "by": "George W. Bush",
+    "when": "2004",
+    "url": "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-1091"
+   }
   },
   {
    "word": "multifaceted",
-   "year": "1870"
+   "year": "1870",
+   "quote": {
+    "text": "Only two aspects of the multifaceted problem",
+    "form": "multifaceted",
+    "by": "Gerald R. Ford",
+    "when": "1975",
+    "url": "https://www.presidency.ucsb.edu/documents/remarks-the-annual-sacramento-host-breakfast-sacramento-california"
+   }
   },
   {
    "word": "nuanced",
-   "year": "1881"
+   "year": "1881",
+   "quote": {
+    "text": "Diplomacy, of course, is a subtle and nuanced craft",
+    "form": "nuanced",
+    "by": "Ronald Reagan at the United Nations",
+    "when": "1987",
+    "url": "https://www.presidency.ucsb.edu/documents/address-the-42d-session-the-united-nations-general-assembly-new-york-new-york"
+   }
   },
   {
    "word": "paradigm",
-   "year": "1400s"
+   "year": "1400s",
+   "quote": {
+    "text": "Chosen as a specimen or paradigm of the whole class of cases",
+    "form": "paradigm",
+    "by": "John Stuart Mill, A System of Logic",
+    "when": "1843",
+    "url": "https://www.gutenberg.org/cache/epub/27942/pg27942-images.html"
+   }
   },
   {
    "word": "transformative",
-   "year": "1668"
+   "year": "1668",
+   "quote": {
+    "text": "Camp David was a transformative event",
+    "form": "transformative",
+    "by": "Bill Clinton",
+    "when": "2001",
+    "url": "https://www.presidency.ucsb.edu/documents/remarks-israel-policy-forum-dinner-new-york-city"
+   }
   },
   {
    "word": "leveraging",
    "year": "1971",
-   "entry": "leverage"
+   "entry": "leverage",
+   "quote": {
+    "text": "This proposal should be effective in leveraging significant private investment",
+    "form": "leveraging",
+    "by": "Jimmy Carter",
+    "when": "1977",
+    "url": "https://www.presidency.ucsb.edu/documents/new-york-city-statement-the-president"
+   }
   },
   {
    "word": "synergy",
-   "year": "1632"
+   "year": "1632",
+   "quote": {
+    "text": "My country did not invent this synergy of peace and freedom",
+    "form": "synergy",
+    "by": "Ronald Reagan at the United Nations",
+    "when": "1988",
+    "url": "https://www.presidency.ucsb.edu/documents/address-the-43d-session-the-united-nations-general-assembly-new-york-new-york"
+   }
   },
   {
    "word": "holistic",
-   "year": "1926"
+   "year": "1926",
+   "quote": {
+    "text": "Our environmental efforts should also be guided by a holistic view",
+    "form": "holistic",
+    "by": "George Bush",
+    "when": "1991",
+    "url": "https://www.presidency.ucsb.edu/documents/message-the-congress-reporting-environmental-quality"
+   }
   },
   {
    "word": "streamline",
-   "year": "1913"
+   "year": "1913",
+   "quote": {
+    "text": "They have had great difficulty in trying to streamline procedures",
+    "form": "streamline",
+    "by": "Dwight D. Eisenhower",
+    "when": "1954",
+    "url": "https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-355"
+   }
   },
   {
    "word": "elucidate",
-   "year": "1568"
+   "year": "1568",
+   "quote": {
+    "text": "These examples are sufficient to elucidate the maxims which have been mentioned",
+    "form": "elucidate",
+    "by": "Alexander Hamilton, Federalist No. 83",
+    "when": "1788",
+    "url": "https://www.presidency.ucsb.edu/documents/federalist-no-83-the-judiciary-continued-relation-trial-jury"
+   }
   },
   {
    "word": "cornerstone",
-   "year": "1200s"
+   "year": "1200s",
+   "quote": {
+    "text": "Who laid the corner stone thereof",
+    "form": "corner stone",
+    "by": "The King James Bible, Job 38:6",
+    "when": "1611",
+    "url": "https://www.gutenberg.org/cache/epub/10/pg10-images.html"
+   }
   },
   {
    "word": "reimagine",
-   "year": "1825"
+   "year": "1825",
+   "quote": {
+    "text": "You must reimagine China again for a new century",
+    "form": "reimagine",
+    "by": "Bill Clinton at Beijing University",
+    "when": "1998",
+    "url": "https://www.presidency.ucsb.edu/documents/remarks-and-question-and-answer-session-with-students-beijing-university-beijing-china"
+   }
   },
   {
    "word": "empower",
-   "year": "1648"
+   "year": "1648",
+   "quote": {
+    "text": "The government of the Union must be empowered to pass all laws",
+    "form": "empowered",
+    "by": "Alexander Hamilton, Federalist No. 23",
+    "when": "1787",
+    "url": "https://www.gutenberg.org/cache/epub/1404/pg1404-images.html"
+   }
   },
   {
    "word": "harness",
-   "year": "1300s"
+   "year": "1300s",
+   "quote": {
+    "text": "And bringen harneys right y-nough for thee",
+    "form": "harneys",
+    "by": "Geoffrey Chaucer, The Canterbury Tales",
+    "when": "about 1390",
+    "url": "https://www.gutenberg.org/cache/epub/22120/pg22120-images.html",
+    "modern": "And bring armour enough for you"
+   }
   },
   {
    "word": "realm",
-   "year": "1200s"
+   "year": "1200s",
+   "quote": {
+    "text": "And every reaume wente he for to see",
+    "form": "reaume",
+    "by": "Geoffrey Chaucer, The Canterbury Tales",
+    "when": "about 1390",
+    "url": "https://www.gutenberg.org/cache/epub/22120/pg22120-images.html",
+    "modern": "And he went to see every realm"
+   }
   },
   {
    "word": "poised",
-   "year": "1626"
+   "year": "1626",
+   "quote": {
+    "text": "Upon whose horns all the earth is poised",
+    "form": "poised",
+    "by": "Thomas Browne, Vulgar Errors",
+    "when": "1646",
+    "url": "https://www.gutenberg.org/cache/epub/39960/pg39960-images.html"
+   }
   },
   {
    "word": "myriad",
-   "year": "1555"
+   "year": "1555",
+   "quote": {
+    "text": "O Myriads of immortal Spirits",
+    "form": "Myriads",
+    "by": "John Milton, Paradise Lost",
+    "when": "1667",
+    "url": "https://www.gutenberg.org/cache/epub/20/pg20-images.html"
+   }
   }
  ]
 }

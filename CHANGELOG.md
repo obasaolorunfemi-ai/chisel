@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 (2026-12-25)
 
 **Check against your own writing.** `learnFrom(text)` reads something the same person wrote before and returns the listed words and habits found in it. Pass that to `lint(text, { own })`, or use `--own FILE`, and they still show but never count towards a strong mark. Only list words and rule ids are kept, never the writing. It needs at least 150 words, refuses writing with chat leftovers in it, and never excuses an unambiguous sign. The checker at chisel.extrafemi.com/check/ has a panel for it.
 
@@ -8,7 +8,7 @@
 
 - A profile construction may be `caseSensitive`.
 - A sentence break fix no longer leaves a stray space before a double hyphen.
-- `packs/words.json` lists the vocabulary words with the year each was first used. The weekly job keeps it in step with the rules, and it is served at chisel.extrafemi.com/words.json.
+- `packs/words.json` lists the vocabulary words with the year each was first used and a real sentence that has it, linked to its source. The weekly job keeps it in step with the rules, and it is served at chisel.extrafemi.com/words.json.
 
 **Where a word was used before ChatGPT.** Each measured kind of English now carries how many passages were read and how many had each listed word. `usedBefore(word)` looks it up, and the checker shows it under a mark.
 

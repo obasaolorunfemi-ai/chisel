@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { esc, plain, shownRules, STATUS } from './src/rules.js';
 import { NEWS } from './src/news.js';
 import { INSIGHTS, PAPER, byline } from './src/insights.js';
-import { read, wordGroups } from './src/words.js';
+import { read, wordGroups, yearLinks } from './src/words.js';
 
 const measured = JSON.parse(readFileSync(new URL('../baseline/measured.json', import.meta.url), 'utf8'));
 const n = (x) => x.toLocaleString('en-GB');
@@ -62,7 +62,7 @@ export function homeParts(pack, bands) {
 <ul class="rules">${list.map((r) => `<li><span>${esc(plain(r.sign))}</span><span class="level"><span>${STATUS[r.status] ?? ''}</span><b class="${r.severity}">${cap(r.severity)}</b></span></li>`).join('\n')}</ul></details>`;
     }).join('\n'),
     STORIES: `<ul aria-label="News about AI detectors, newest first">${story(false)}</ul><ul class="copy" aria-hidden="true">${story(true)}</ul>`,
-    AGES: wordGroups(WORDS),
+    AGES: wordGroups(WORDS), YEARS: yearLinks(WORDS),
     CHECKED: new Date(wordList.checkedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
     SOLD: SOLD.map(([big, who, text, url, from], i) => `      <a class="${['', 'green', 'pink'][i]}" href="${esc(url)}" target="_blank" rel="noopener"><b class="sum">${big}</b><h3>${esc(who)}</h3><p>${esc(text)}</p><span class="from"><span>${esc(from)}</span>${ARROW}</span></a>`).join('\n'),
     BARS: bars.map(([name, share], i) => `<div class="bar-row"><span>${esc(name)}</span><svg class="b${i}" height="26" width="100%" aria-hidden="true"><rect width="${Math.round(100 * share / bars[0][1])}%" height="26" rx="6"/></svg><b>${share.toFixed(1)}%</b></div>`).join('\n'),
