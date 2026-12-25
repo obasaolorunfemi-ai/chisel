@@ -159,7 +159,7 @@ h1 { margin-bottom: 22px; font-size: clamp(60px, 8.9vw, 156px); line-height: 0.9
 .huge { margin-top: 0.05em; font: 300 clamp(84px, 24.4vw, 372px)/1.12 var(--serif); letter-spacing: -0.055em; white-space: nowrap; font-variant-numeric: lining-nums; }
 .rule-end { margin: 10px 0 32px; border-bottom: 1px solid var(--ink); padding-bottom: 14px; font-size: 19px; }
 .pair { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; }
-.pair > div, .english { border-radius: 24px; padding: clamp(24px, 3vw, 44px); }
+.pair > div { border-radius: 24px; padding: clamp(24px, 3vw, 44px); }
 .bars { background: #e9edfb; }
 .bars h3 { font-size: 34px; margin-bottom: 4px; }
 .bars p { margin-bottom: 24px; }
@@ -170,11 +170,6 @@ h1 { margin-bottom: 22px; font-size: clamp(60px, 8.9vw, 156px); line-height: 0.9
 .yours > p { color: #ecd3ce; }
 .yours > div { display: grid; gap: 10px; }
 #mine-said { font-size: 19px; }
-.english { margin-top: 16px; background: var(--mint); }
-.english > p { margin: 12px 0 24px; max-width: 62ch; }
-.english ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 32px; }
-.english li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; border-top: 1px solid #9cc4b2; font-weight: 500; }
-.english li span { font-weight: 400; }
 
 /* Limits, and any panel of tiles */
 .limits { padding: 0 clamp(10px, 2vw, 28px) var(--gap); }
@@ -201,6 +196,9 @@ h1 { margin-bottom: 22px; font-size: clamp(60px, 8.9vw, 156px); line-height: 0.9
 .read .date, .read .who { font-size: 14px; line-height: 1.45; }
 .read .who { margin-top: -12px; }
 .read > b { margin-top: auto; padding-top: 12px; text-decoration: underline; text-underline-offset: 0.25em; }
+.read.mint { background: var(--mint); } .read.pink { background: var(--pink); }
+.read:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+.proof-more { margin: 32px 0 0; }
 .read.peach { background: var(--peach); } .read.blue { background: var(--blue); }
 
 /* Closing and footer */

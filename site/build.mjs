@@ -2,10 +2,10 @@
 // Every page shares one header, one footer and site.css. Every page but the home page adds pages.css. home.mjs makes the parts that come from data.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, readdirSync } from 'node:fs';
 import { DEFAULT_PACK } from '../dist/index.js';
-import { homeParts, readCards, wordList } from './home.mjs';
+import { fillResults, homeParts, readCards, wordList } from './home.mjs';
 import { esc, shownRules } from './src/rules.js';
 import { ERA_ART } from './eras.mjs';
-import { INSIGHTS, byline, renderEssay } from './src/insights.js';
+import { INSIGHTS, byline, paperToEssay, renderEssay } from './src/insights.js';
 
 const here = new URL('.', import.meta.url);
 const root = new URL('..', here);
@@ -91,7 +91,7 @@ const footer = `<footer>
     <p class="tagline">A second look at your writing. The last word is yours.</p>
     <nav aria-label="Use it"><p>Use it</p><a href="/check/">Check a draft</a><a href="/check/#own">Check my own writing</a><a href="/words/">How old the words are</a><a href="/developers/">For developers</a></nav>
     <nav aria-label="How it works"><p>How it works</p><a href="/#how">Before and after</a><a href="/#catches">What it catches</a><a href="/#proof">Test results</a><a href="/#limits">Limits</a></nav>
-    <nav aria-label="Insights"><p>Insights</p><a href="/#news">Why it exists</a><a href="/insights/a-score-is-not-evidence/">A score is not evidence</a><a href="https://research.extrafemi.com/read/chisel" target="_blank" rel="noopener">Technical paper</a><a href="/insights/">All insights</a></nav>
+    <nav aria-label="Insights"><p>Insights</p><a href="/#news">Why it exists</a><a href="/insights/a-score-is-not-evidence/">A score is not evidence</a><a href="/insights/pangram-ai-words/">Pangram’s AI words</a><a href="/insights/scholars-work-sold-to-train-ai/">Scholars’ work sold</a><a href="/insights/test-results/">Test results</a><a href="/insights/chisel-technical-paper/">Technical paper</a><a href="/insights/">All insights</a></nav>
   </div>
   <div class="small"><span>Open source under the MIT licence, from <a href="https://labs.extrafemi.com" target="_blank" rel="noopener">Extrafemi <i>Labs</i></a></span><span>Nothing you paste is sent anywhere</span></div>
   <div class="giant" aria-hidden="true">Chisel</div>
@@ -174,7 +174,11 @@ for (const p of PAGES) {
 }
 
 // Insights: essays shared with Extrafemi Research, one markdown file each in src/insights/.
-const essays = INSIGHTS.map((i) => ({ ...i, ...renderEssay(readFileSync(new URL(`src/insights/${i.slug}.md`, here), 'utf8')) }));
+const source = (i) => {
+  const md = readFileSync(new URL(i.file ?? `src/insights/${i.slug}.md`, i.file ? new URL('src/insights/', here) : here), 'utf8');
+  return i.kicker === 'Technical paper' ? paperToEssay(md) : i.slug === 'test-results' ? fillResults(md, DEFAULT_PACK) : md;
+};
+const essays = INSIGHTS.map((i) => ({ ...i, ...renderEssay(source(i)) }));
 for (const f of readdirSync(new URL('src/insights/', here))) if (/\.(png|jpe?g|webp)$/.test(f)) copyFileSync(new URL(`src/insights/${f}`, here), new URL(`insights/${f}`, out));
 for (const e of essays) {
   const path = `/insights/${e.slug}/`;
@@ -185,7 +189,7 @@ for (const e of essays) {
     ld: [
       { '@context': 'https://schema.org', '@type': 'Article', headline: e.title, alternativeHeadline: e.standfirst, description: e.description ?? e.summary,
         image: [`${SITE}/insights/${e.slug}-card.jpg`], datePublished: e.published, dateModified: e.modified ?? e.published,
-        author: e.authors.map((a) => ({ '@type': 'Person', name: a.name, honorificSuffix: a.degree, url: 'https://research.extrafemi.com' })), sameAs: e.research,
+        author: e.authors.map((a) => ({ '@type': 'Person', name: a.name, honorificSuffix: a.degree, url: 'https://research.extrafemi.com' })), ...(e.research ? { sameAs: e.research } : {}),
         publisher: { '@type': 'Organization', name: 'Extrafemi Research', url: 'https://research.extrafemi.com' },
         mainEntityOfPage: `${SITE}${path}`, url: `${SITE}${path}`, inLanguage: 'en', isAccessibleForFree: true, keywords: (e.tags ?? []).join(', '),
         isPartOf: { '@type': 'WebSite', name: 'Chisel', url: SITE } },
@@ -199,16 +203,16 @@ for (const e of essays) {
 ${header}
 <main id="main">
 <article>
-  <header class="essay-head">
+  <header class="essay-head${e.title.length > 60 ? ' long' : e.title.length > 26 ? ' mid' : ''}">
     <p><a href="/insights/">Insights</a></p>
     <h1>${esc(e.title)}</h1>
     ${e.standfirst ? `<p class="lead">${esc(e.standfirst)}</p>` : ''}
     <p class="byline">${esc(byline(e))}</p>
-    <p class="published">${e.date}. Published at <a href="${e.research}" target="_blank" rel="noopener">Extrafemi Research</a></p>
+    <p class="published">${e.date}${e.research ? `. Published at <a href="${e.research}" target="_blank" rel="noopener">Extrafemi Research</a>` : ''}</p>
   </header>
   <div class="essay-wrap">
     <div class="essay-body">
-      <details class="toc"><summary>In this essay: ${e.toc.length} sections${parts.CHEV}</summary><nav aria-label="In this essay"><ol>${e.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav></details>
+      <details class="toc"><summary>In this ${e.kicker === 'Technical paper' ? 'paper' : 'article'}: ${e.toc.length} sections${parts.CHEV}</summary><nav aria-label="Contents"><ol>${e.toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav></details>
       <p class="essay-meta">${e.meta}</p>
 ${e.html}
     </div>
@@ -224,7 +228,7 @@ writeFileSync(new URL('insights/index.html', out), `${head({ title: 'AI detector
 <body>
 ${header}
 <main id="main">
-<section class="page-head"><h1>Insights</h1><p class="lead">On AI writing detectors, the people they flag, and what can be checked instead. Every number links to where it came from. Both are published at <a href="https://research.extrafemi.com/" target="_blank" rel="noopener">Extrafemi Research</a>.</p></section>
+<section class="page-head"><h1>Insights</h1><p class="lead">On AI writing detectors, the people they flag, and what can be checked instead. Every number links to where it came from. Some are also published at <a href="https://research.extrafemi.com/" target="_blank" rel="noopener">Extrafemi Research</a>.</p></section>
 <div class="reads-page"><div class="reads-grid">
 ${readCards()}
 </div></div>
@@ -245,7 +249,7 @@ const UPDATED = DEFAULT_PACK.generatedAt.slice(0, 10); // the rules and the word
 const dated = [...PAGES.map((p) => [p.path, UPDATED]), ['/insights/', INSIGHTS.map((i) => i.modified ?? i.published).sort().at(-1)], ...INSIGHTS.map((i) => [`/insights/${i.slug}/`, i.modified ?? i.published])];
 writeFileSync(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${dated.map(([p, d]) => `<url><loc>${SITE}${p}</loc><lastmod>${String(d).slice(0, 10)}</lastmod></url>`).join('')}</urlset>\n`);
 // A plain summary for AI assistants that look for one.
-writeFileSync(new URL('llms.txt', out), `# Chisel\n\n> A free writing check from Extrafemi Labs. It shows which wording in a draft reads like AI writing and gives a reason for each mark. It gives no score, and it cannot tell who wrote a text. The text stays in the browser.\n\n## Pages\n\n${[...PAGES, ...INSIGHTS.map((i) => ({ title: i.title, path: `/insights/${i.slug}/`, description: i.description ?? i.summary }))].map((p) => `- [${p.title.replace(' | Chisel', '')}](${SITE}${p.path}): ${p.description}`).join('\n')}\n- [Technical paper](https://research.extrafemi.com/read/chisel): How Chisel was built and tested.\n- [Source code](https://github.com/obasaolorunfemi-ai/chisel): MIT licence.\n`);
+writeFileSync(new URL('llms.txt', out), `# Chisel\n\n> A free writing check from Extrafemi Labs. It shows which wording in a draft reads like AI writing and gives a reason for each mark. It gives no score, and it cannot tell who wrote a text. The text stays in the browser.\n\n## Pages\n\n${[...PAGES, ...INSIGHTS.map((i) => ({ title: i.title, path: `/insights/${i.slug}/`, description: i.description ?? i.summary }))].map((p) => `- [${p.title.replace(' | Chisel', '')}](${SITE}${p.path}): ${p.description}`).join('\n')}\n- [Source code](https://github.com/obasaolorunfemi-ai/chisel): MIT licence.\n`);
 // The check runs in the browser. The page may only talk to its own site, to fetch the current rules.
 writeFileSync(new URL('_headers', out), `/*
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'

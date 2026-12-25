@@ -13,6 +13,7 @@ export const INSIGHTS = [
     cardDate: '23, December, 2026',
     research: 'https://research.extrafemi.com/read/a-score-is-not-evidence',
     summary: 'Detectors answer “did a machine write this?” with a number, and people are judged on it. The record since 2023, what goes wrong, who pays, and what a linter that quotes its reasons can and cannot do.',
+    menu: 'Why detectors flag human writing',
     seoTitle: 'A score is not evidence: why AI detectors flag human writing',
     description: 'Why AI detectors such as Pangram flag human writing, why second language and African English writers pay most, and what to check instead.',
     published: '2026-12-23',
@@ -20,17 +21,78 @@ export const INSIGHTS = [
     authors: [{ name: 'Olorunfemi Obasa', degree: 'MBA' }, { name: 'Precious Olusegun', degree: 'PhD' }],
     tags: ['AI detectors', 'AI detection false positives', 'Pangram', 'Turnitin', 'academic integrity', 'Nigerian English', 'African English', 'second language writers', 'AI training data', 'linter'],
   },
+  {
+    slug: 'pangram-ai-words',
+    title: 'Pangram said people never use these words',
+    date: '25 December 2026',
+    kicker: 'Article',
+    cardDate: '25, December, 2026',
+    summary: 'Its guide said words such as “crucial” do not appear in human text. Then the list spread, and the page changed. The screenshots, before and after.',
+    menu: 'The screenshots, before and after',
+    seoTitle: 'Pangram’s AI words guide, before and after it changed',
+    description: 'Pangram said words such as “crucial” do not appear in human text, then changed the page on 22 December 2026. Screenshots, archived copies and a word count.',
+    published: '2026-12-25',
+    authors: [{ name: 'Olorunfemi Obasa', degree: 'MBA' }, { name: 'Precious Olusegun', degree: 'PhD' }],
+    tags: ['Pangram', 'AI words', 'AI detectors', 'crucial', 'delve', 'Nigerian English', 'Ghanaian English'],
+  },
+  {
+    slug: 'scholars-work-sold-to-train-ai',
+    title: 'Scholars’ work was sold to train AI',
+    date: '25 December 2026',
+    kicker: 'Essay',
+    cardDate: '25, December, 2026',
+    summary: 'What academic publishers earned from AI companies, what authors were told, and why careful academic writing now gets flagged.',
+    menu: 'What publishers earned, and who was asked',
+    seoTitle: 'Academic publishers sold scholars’ work to train AI',
+    description: 'Taylor & Francis, Wiley and other academic publishers licensed research to AI companies. What they earned, what authors were told, and what one author might see.',
+    published: '2026-12-25',
+    authors: [{ name: 'Olorunfemi Obasa', degree: 'MBA' }, { name: 'Precious Olusegun', degree: 'PhD' }],
+    tags: ['AI training data', 'academic publishing', 'Taylor & Francis', 'Wiley', 'Cambridge University Press', 'author rights', 'AI detectors'],
+  },
+  {
+    slug: 'test-results',
+    title: 'What Chisel gets right, and what it misses',
+    date: '25 December 2026',
+    kicker: 'Test results',
+    cardDate: '25, December, 2026',
+    summary: 'The test results in full: false alarms in each kind of English, how much AI writing it misses, and what was not tested.',
+    menu: 'Every number, and its limits',
+    seoTitle: 'Chisel test results: false alarms and what it misses',
+    description: 'How often Chisel marks writing by people from before ChatGPT, by kind of English, how much AI writing it misses, and what has not been tested.',
+    published: '2026-12-25',
+    authors: [{ name: 'Olorunfemi Obasa', degree: 'MBA' }, { name: 'Precious Olusegun', degree: 'PhD' }],
+    tags: ['AI detection false positives', 'benchmark', 'Nigerian English', 'Ghanaian English', 'Indian English', 'Kenyan English'],
+  },
+  {
+    slug: 'chisel-technical-paper',
+    file: '../../../docs/paper.md', // the same text as on Extrafemi Research
+    title: 'Chisel: Finding the Signs of Machine Written Prose in the Open, Without a Score',
+    date: 'December 2026',
+    kicker: 'Technical paper',
+    cardDate: 'December, 2026',
+    research: 'https://research.extrafemi.com/read/chisel',
+    summary: 'The full paper: how Chisel was designed and built, how the first release was tested, and what it cannot do.',
+    menu: 'The full paper, on this site',
+    seoTitle: 'Finding the signs of machine written prose, without a score',
+    description: 'The full technical paper on Chisel: a linter that quotes each sign of machine written prose, keeps its rules as dated data and never scores a writer.',
+    published: '2026-12-08',
+    authors: [{ name: 'Olorunfemi Obasa', degree: 'MBA' }, { name: 'Precious Olusegun', degree: 'PhD' }],
+    tags: ['machine generated text', 'linting', 'AI detection', 'false positives', 'writing quality', 'research integrity'],
+  },
 ];
 
-/** The technical paper lives on Extrafemi Research and is listed here beside the essays. */
-export const PAPER = {
-  title: 'Finding the signs of machine written prose in the open, without a score',
-  summary: 'How Chisel was built, how it was tested, and what it cannot do.',
-  kicker: 'Technical paper',
-  cardDate: 'December, 2026',
-  research: 'https://research.extrafemi.com/read/chisel',
-  number: 'Paper No. 26-012',
-  authors: [{ name: 'Olorunfemi Obasa', degree: 'MBA' }, { name: 'Precious Olusegun', degree: 'PhD' }],
+/** The paper keeps its own front matter in docs/paper.md. This puts it in the shape renderEssay reads. */
+export const paperToEssay = (md) => {
+  const at = md.indexOf('## Abstract');
+  return `# ${md.slice(2, md.indexOf('\n'))}
+
+Olorunfemi Obasa, MBA and Precious Olusegun, PhD
+
+*Extrafemi Research Paper No. 26-012, version 1.0, December 2026. It describes Chisel 0.1.0, the first release. Much has been built and measured since: see the [test results](/insights/test-results/).*
+
+---
+
+${md.slice(at)}`;
 };
 export const byline = (x) => x.authors.map((a) => `${a.name}, ${a.degree}`).join(' and ');
 
@@ -38,6 +100,7 @@ const inline = (s) => esc(s)
   .replace(/`([^`]+)`/g, '<code>$1</code>')
   .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img src="$2" alt="$1" loading="lazy">')
   .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u}"${/^https?:/.test(u) && !u.startsWith('https://chisel.extrafemi.com') ? ' rel="noopener"' : ''}>${t}</a>`)
+  .replace(/(^|\s)(https?:\/\/[^\s]+?)(?=[.,;]?(?:\s|$))/g, '$1<a href="$2" rel="noopener">$2</a>')
   .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
   .replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:]|$)/g, '$1<em>$2</em>');
 
@@ -164,8 +227,8 @@ function compare(block) {
   const [a, b] = shots;
   return `<figure class="xf-fig">
 <div class="xf" tabindex="0" role="group" aria-label="${esc(a[0])} and ${esc(b[0])}">
-<div class="s sa"><img src="${esc(a[1])}" alt="${esc(a[0])}: ${esc(a[2])}" loading="lazy" decoding="async">${overlay(a[0])}</div>
-<div class="s sb"><img src="${esc(b[1])}" alt="${esc(b[0])}: ${esc(b[2])}" loading="lazy" decoding="async">${overlay(b[0])}</div>
+<div class="s sa"><img src="${esc(a[1])}" alt="${esc(a[0])}: ${esc(a[2])}">${overlay(a[0])}</div>
+<div class="s sb"><img src="${esc(b[1])}" alt="${esc(b[0])}: ${esc(b[2])}">${overlay(b[0])}</div>
 <div class="xf-tags" aria-hidden="true"><span class="xt ca">${esc(a[0])}</span><span class="xt cb">${esc(b[0])}</span></div>
 </div>
 ${keys.length ? `<ol class="xf-key">${keys.map(([n, t]) => `<li><span class="xf-n" aria-hidden="true">${esc(n)}</span><span>${inline(t)}</span></li>`).join('')}</ol>` : ''}

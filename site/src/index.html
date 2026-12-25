@@ -20,7 +20,7 @@
       <p class="chip tag">Tagged as AI</p>
       <p class="chip note">One word proves nothing. People wrote it first.</p>
       <p class="chip rules-tile"><b>{{RULE_COUNT}}</b>rules, each with a reason</p>
-      <a class="chip reads" href="#english">Reads {{KINDS_WORD}} kinds of English</a>
+      <a class="chip reads" href="/insights/test-results/#{{KINDS_ID}}">Reads {{KINDS_WORD}} kinds of English</a>
     </div>
   </section>
 
@@ -62,7 +62,6 @@
     <div class="rail hold"><div class="stories">
 {{STORIES}}
     </div></div>
-    <p class="more"><a class="btn white" href="/words/">See how old the words are</a></p>
   </section>
 
   <section class="sold" id="sold"><div>
@@ -71,7 +70,7 @@
     <div class="tiles">
 {{SOLD}}
     </div>
-    <p class="sold-note">Publishers have not listed every title they licensed, and some of these deals cover books, not journals. <a href="/insights/a-score-is-not-evidence/#the-academic-side-research-sold-for-training">Read the evidence, deal by deal</a></p>
+    <p class="sold-note"><a class="btn line" href="/insights/scholars-work-sold-to-train-ai/">Read the full article</a></p>
   </div></section>
 
   <section class="proof" id="proof">
@@ -88,9 +87,7 @@
         <div><p id="mine-said" aria-live="polite">“delve” is marked</p><button class="btn white" type="button" id="mine" data-on="no">Normal for me</button><a class="btn ghost" href="/check/#own">Check my own writing</a></div>
       </div>
     </div>
-    <div class="english" id="english"><h3>Tested on {{KINDS_WORD}} kinds of English</h3>
-      <p>News written by people before 2022, from each place. Words that are ordinary there never count as a strong sign once you say which English is yours.</p>
-      <ul>{{KINDS}}</ul></div>
+    <p class="proof-more"><a class="btn line" href="/insights/test-results/">Read the test results in full</a></p>
   </section>
 
   <section class="limits" id="limits"><div>

@@ -32,6 +32,18 @@ export const NEWS = [
     url: 'https://www.npr.org/2026/10/31/nx-s1-5963520/ai-writing-detectors-pangram',
   },
   {
+    date: 'September 2026', source: 'The Daily Dot',
+    title: 'The supervisor’s own paper scored higher',
+    text: 'A student accused over a thesis chapter ran the supervisor’s own paper through the same detector. It scored higher. The report rests on a Reddit post it could not verify.',
+    url: 'https://dailydot.com/student-accused-of-using-ai-turns-the-tables-on-professors-own-paper',
+  },
+  {
+    date: 'July 2026', source: 'The Algorithm Post',
+    title: 'A PhD thesis from 2010, called 70% AI',
+    text: 'Professor Sam Illingworth ran his own thesis through a detector. He wrote it twelve years before ChatGPT.',
+    url: 'https://thealgorithmpost.substack.com/p/i-interviewed-the-professor-whose',
+  },
+  {
     date: 'May 2026', source: 'The Authors Guild',
     title: 'Ten human articles, five detectors',
     text: 'The Guild tested ten articles written before ChatGPT. One detector called a Joan Didion obituary 66% AI. Another flagged all ten.',

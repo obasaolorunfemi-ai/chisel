@@ -124,6 +124,8 @@ pre code { font-size: 15px; line-height: 1.75; }
 /* An essay: one reading column. Charts, tables and the timeline sit in panels. */
 .essay-head { margin: 0 clamp(10px, 2vw, 28px); border-radius: var(--round); padding: clamp(36px, 6vw, 96px) clamp(18px, 4vw, 56px); background: var(--peach); text-align: center; }
 .essay-head h1 { margin: 18px auto 22px; max-width: 12ch; font-size: clamp(56px, 9vw, 150px); }
+.essay-head.mid h1 { max-width: 15ch; font-size: clamp(46px, 7.4vw, 120px); } .essay-head.long h1 { max-width: 22ch; font-size: clamp(38px, 5vw, 80px); line-height: 1; }
+.essay-body li, .essay-body p { overflow-wrap: anywhere; }
 .essay-head .lead { margin: 0 auto 28px; max-width: 40ch; font: 400 clamp(23px, 2.2vw, 32px)/1.25 var(--serif); letter-spacing: -0.015em; }
 .byline { font-weight: 600; }
 .published { margin-top: 4px; }
