@@ -26,6 +26,21 @@
         <span class="select"><select id="variety" aria-describedby="variety-help"><option value="">Any kind</option>{{VARIETIES}}</select></span>
         <p id="variety-help">Words that are ordinary in your English stay marked but never count as a strong sign.</p>
       </div>
+      <details class="drop settings" id="own">
+        <summary><strong>Check against my own writing</strong><span id="own-count">Chisel looks for the marked words in something you wrote before.</span></summary>
+        <div class="own">
+          <p>Paste something you wrote by yourself, before ChatGPT if you can: an old essay, a letter, a long email. At least 150 words. Words you already used stop counting as strong signs. It is read in this page and not kept.</p>
+          <label for="own-text" class="sr">Something you wrote before</label>
+          <textarea id="own-text" rows="6" placeholder="Paste your earlier writing here."></textarea>
+          <div class="tools">
+            <button type="button" class="btn small learn" id="own-learn">Read my writing</button>
+            <label class="btn small file">Open a text file<input type="file" id="own-file" accept=".txt,.md,.markdown,text/plain,text/markdown"></label>
+            <button type="button" class="btn small" id="own-forget" hidden>Forget it</button>
+          </div>
+          <p class="meta" id="own-said" role="status"></p>
+          <p id="own-found"></p>
+        </div>
+      </details>
       <details class="drop settings">
         <summary><strong>What to look for</strong><span>All six families are on. Add a house style if you write for one.</span></summary>
         <ul class="switches">

@@ -37,9 +37,37 @@ export const SOURCES = [
   { variety: 'american', name: 'NPR', prefix: 'npr.org/2019/', article: /^https?:\/\/(?:www\.)?npr\.org\/20(?:1[89]|2[01])\/\d\d\/\d\d\/\d{6,}\/[a-z0-9-]{20,}$/ },
   { variety: 'american', name: 'AP News', prefix: 'apnews.com/article/', article: /^https?:\/\/(?:www\.)?apnews\.com\/article\/[a-z0-9-]{20,}-[0-9a-f]{32}$/ },
   { variety: 'american', name: 'CNN', prefix: 'cnn.com/2019/', article: /^https?:\/\/(?:www\.|edition\.)?cnn\.com\/20(?:1[89]|2[01])\/\d\d\/\d\d\/[a-z]+\/[a-z0-9-]{15,}\/index\.html$/ },
+  { variety: 'southafrican', name: 'IOL', prefix: 'iol.co.za/news/south-africa/', article: /^https?:\/\/(?:www\.)?iol\.co\.za\/news\/south-africa\/[a-z0-9/-]+-[a-z0-9-]*\d{6,}\/?$/ },
+  { variety: 'southafrican', name: 'Daily Maverick', prefix: 'dailymaverick.co.za/article/2019-', article: /^https?:\/\/(?:www\.)?dailymaverick\.co\.za\/article\/20(?:1[89]|2[01])-\d\d-\d\d-[a-z0-9-]{20,}\/?$/ },
+  { variety: 'zimbabwean', name: 'The Herald (Zimbabwe)', prefix: 'herald.co.zw/', article: /^https?:\/\/(?:www\.)?herald\.co\.zw\/[a-z0-9]+(?:-[a-z0-9]+){3,}\/?$/ },
+  { variety: 'zimbabwean', name: 'NewsDay Zimbabwe', prefix: 'newsday.co.zw/2019/', article: /^https?:\/\/(?:www\.)?newsday\.co\.zw\/20(?:1[89]|2[01])\/\d\d\/[a-z0-9]+(?:-[a-z0-9]+){3,}\/?$/ },
+  { variety: 'zambian', name: 'Lusaka Times', prefix: 'lusakatimes.com/2019/', article: /^https?:\/\/(?:www\.)?lusakatimes\.com\/20(?:1[89]|2[01])\/\d\d\/\d\d\/[a-z0-9]+(?:-[a-z0-9]+){3,}\/?$/ },
+  { variety: 'ugandan', name: 'The Independent (Uganda)', prefix: 'independent.co.ug/', article: /^https?:\/\/(?:www\.)?independent\.co\.ug\/[a-z0-9]+(?:-[a-z0-9]+){4,}\/?$/ },
+  { variety: 'ugandan', name: 'Daily Monitor', prefix: 'monitor.co.ug/uganda/news/national/', article: /^https?:\/\/(?:www\.)?monitor\.co\.ug\/uganda\/news\/national\/[a-z0-9]+(?:-[a-z0-9]+){3,}-\d{5,}\/?$/ },
+  { variety: 'tanzanian', name: 'The Citizen (Tanzania)', prefix: 'thecitizen.co.tz/tanzania/news/national/', article: /^https?:\/\/(?:www\.)?thecitizen\.co\.tz\/tanzania\/news\/national\/[a-z0-9]+(?:-[a-z0-9]+){3,}-\d{5,}\/?$/ },
+  { variety: 'sierraleonean', name: 'Sierra Leone Telegraph', prefix: 'thesierraleonetelegraph.com/', article: /^https?:\/\/(?:www\.)?thesierraleonetelegraph\.com\/[a-z0-9]+(?:-[a-z0-9]+){4,}\/?$/ },
+  { variety: 'pakistani', name: 'Dawn', prefix: 'dawn.com/news/14', article: /^https?:\/\/(?:www\.)?dawn\.com\/news\/\d{7}(?:\/[a-z0-9-]{15,})\/?$/ },
+  { variety: 'pakistani', name: 'The Express Tribune', prefix: 'tribune.com.pk/story/2', article: /^https?:\/\/(?:www\.)?tribune\.com\.pk\/story\/\d{6,}\/[a-z0-9-]{20,}\/?$/ },
+  { variety: 'bangladeshi', name: 'The Daily Star (Bangladesh)', prefix: 'thedailystar.net/city/news/', article: /^https?:\/\/(?:www\.)?thedailystar\.net\/city\/news\/[a-z0-9]+(?:-[a-z0-9]+){3,}\/?$/ },
+  { variety: 'bangladeshi', name: 'Dhaka Tribune', prefix: 'dhakatribune.com/bangladesh/2019/', article: /^https?:\/\/(?:www\.)?dhakatribune\.com\/bangladesh\/[a-z0-9/-]*20(?:1[89]|2[01])\/\d\d\/\d\d\/[a-z0-9-]{20,}\/?$/ },
+  { variety: 'srilankan', name: 'Daily Mirror (Sri Lanka)', prefix: 'dailymirror.lk/breaking_news/', article: /^https?:\/\/(?:www\.)?dailymirror\.lk\/breaking_news\/[A-Za-z0-9-]{15,}\/\d+-\d+\/?$/ },
+  { variety: 'srilankan', name: 'Colombo Gazette', prefix: 'colombogazette.com/2019/', article: /^https?:\/\/(?:www\.)?colombogazette\.com\/20(?:1[89]|2[01])\/\d\d\/\d\d\/[a-z0-9]+(?:-[a-z0-9]+){3,}\/?$/ },
+  { variety: 'singaporean', name: 'CNA', prefix: 'channelnewsasia.com/news/singapore/', article: /^https?:\/\/(?:www\.)?channelnewsasia\.com\/news\/singapore\/[a-z0-9-]{20,}-\d{7,}\/?$/ },
+  { variety: 'singaporean', name: 'The Straits Times', prefix: 'straitstimes.com/singapore/', article: /^https?:\/\/(?:www\.)?straitstimes\.com\/singapore\/(?:[a-z-]+\/)?[a-z0-9]+(?:-[a-z0-9]+){5,}\/?$/ },
+  { variety: 'malaysian', name: 'Malay Mail', prefix: 'malaymail.com/news/malaysia/2019/', article: /^https?:\/\/(?:www\.)?malaymail\.com\/news\/malaysia\/20(?:1[89]|2[01])\/\d\d\/\d\d\/[a-z0-9-]{20,}\/\d+\/?$/ },
+  { variety: 'malaysian', name: 'Free Malaysia Today', prefix: 'freemalaysiatoday.com/category/nation/2019/', article: /^https?:\/\/(?:www\.)?freemalaysiatoday\.com\/category\/nation\/20(?:1[89]|2[01])\/\d\d\/\d\d\/[a-z0-9-]{20,}\/?$/ },
+  { variety: 'hongkong', name: 'Hong Kong Free Press', prefix: 'hongkongfp.com/2019/', article: /^https?:\/\/(?:www\.)?hongkongfp\.com\/20(?:1[89]|2[01])\/\d\d\/\d\d\/[a-z0-9-]{20,}\/?$/ },
+  { variety: 'caribbean', name: 'Jamaica Observer', prefix: 'jamaicaobserver.com/news/', article: /^https?:\/\/(?:www\.)?jamaicaobserver\.com\/news\/[a-z0-9-]{15,}_\d{5,}\/?$/ },
+  { variety: 'caribbean', name: 'Trinidad and Tobago Newsday', prefix: 'newsday.co.tt/2019/', article: /^https?:\/\/(?:www\.)?newsday\.co\.tt\/20(?:1[89]|2[01])\/\d\d\/\d\d\/[a-z0-9]+(?:-[a-z0-9]+){2,}\/?$/ },
+  { variety: 'caribbean', name: 'Barbados Today', prefix: 'barbadostoday.bb/2019/', article: /^https?:\/\/(?:www\.)?barbadostoday\.bb\/20(?:1[89]|2[01])\/\d\d\/\d\d\/[a-z0-9]+(?:-[a-z0-9]+){2,}\/?$/ },
+  { variety: 'caribbean', name: 'Stabroek News', prefix: 'stabroeknews.com/2019/', article: /^https?:\/\/(?:www\.)?stabroeknews\.com\/20(?:1[89]|2[01])\/\d\d\/\d\d\/[a-z0-9/-]*[a-z0-9]+(?:-[a-z0-9]+){3,}\/?$/ },
+  { variety: 'australian', name: 'ABC News (Australia)', prefix: 'abc.net.au/news/2019-', article: /^https?:\/\/(?:www\.)?abc\.net\.au\/news\/20(?:1[89]|2[01])-\d\d-\d\d\/[a-z0-9-]{15,}\/\d{7,}\/?$/ },
+  { variety: 'newzealand', name: 'RNZ', prefix: 'rnz.co.nz/news/national/', article: /^https?:\/\/(?:www\.)?rnz\.co\.nz\/news\/national\/\d{6}\/[a-z0-9-]{15,}\/?$/ },
+  { variety: 'canadian', name: 'CBC News', prefix: 'cbc.ca/news/canada/', article: /^https?:\/\/(?:www\.)?cbc\.ca\/news\/canada\/[a-z0-9/-]+-1\.\d{7}\/?$/ },
 ];
 
-export const VARIETY_NAMES = { nigerian: 'Nigerian English', ghanaian: 'Ghanaian English', kenyan: 'Kenyan English', indian: 'Indian English', british: 'British English', american: 'American English' };
+export const VARIETY_NAMES = { nigerian: 'Nigerian English', ghanaian: 'Ghanaian English', kenyan: 'Kenyan English', indian: 'Indian English', british: 'British English', american: 'American English',
+  southafrican: 'South African English', zimbabwean: 'Zimbabwean English', zambian: 'Zambian English', ugandan: 'Ugandan English', tanzanian: 'Tanzanian English', sierraleonean: 'Sierra Leonean English', pakistani: 'Pakistani English', bangladeshi: 'Bangladeshi English', srilankan: 'Sri Lankan English', singaporean: 'Singaporean English', malaysian: 'Malaysian English', hongkong: 'Hong Kong English', caribbean: 'Caribbean English', australian: 'Australian English', newzealand: 'New Zealand English', canadian: 'Canadian English' };
 
 async function get(url, tries = 6, waitMs = 90000) {
   let problem;
@@ -117,11 +145,13 @@ export function paragraphsOf(html) {
 
 const idOf = (url) => createHash('sha256').update(url).digest('hex').slice(0, 16);
 
-export async function fetchRegional() {
+/** `only` limits the fetch to these source names. */
+export async function fetchRegional(only) {
   const { pages, perSource = PER_SOURCE } = JSON.parse(readFileSync(LIST, 'utf8'));
   const bySource = new Map();
   for (const p of pages) { if (!bySource.has(p.source)) bySource.set(p.source, []); bySource.get(p.source).push(p); }
   for (const [name, list] of bySource) {
+    if (only && !only.includes(name)) continue;
     const dir = `${REGIONAL_DIR}${list[0].variety}/`;
     mkdirSync(dir, { recursive: true });
     const raw = [];
@@ -150,6 +180,9 @@ export async function fetchRegional() {
   }
   return REGIONAL_DIR;
 }
+
+/** Whether a pinned article was fetched and kept. */
+export const onDisk = (p) => existsSync(`${REGIONAL_DIR}${p.variety}/${idOf(p.url)}.txt`);
 
 /** The varieties that have text on disk, with their folders. */
 export function regionalFolders() {

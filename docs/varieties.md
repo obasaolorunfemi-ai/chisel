@@ -1,14 +1,14 @@
 # False alarms by kind of English
 
-Pack chisel-default 2026.12.21.2. Writing by people from before 2022. A passage is about 1,500 words; a news article is one passage. Limit for any one rule: 2% of passages.
+Pack chisel-default 2026.12.25. Writing by people from before 2022. A passage is about 1,500 words; a news article is one passage. Limit for any one rule: 2% of passages.
 
 | writing | passages | words | any strong sign | AI vocabulary strong | read as its own kind of English |
 |---|---:|---:|---:|---:|---:|
 | Wikipedia (reference prose) | 224 | 300,575 | 0.0% | 0.0% | n/a |
 | American English | 20 | 13,836 | 5.0% | 5.0% | n/a |
 | British English | 49 | 29,519 | 0.0% | 0.0% | n/a |
-| Ghanaian English | 73 | 41,423 | 0.0% | 0.0% | 0.0% any, 0.0% vocabulary |
-| Indian English | 62 | 41,848 | 1.6% | 0.0% | 1.6% any, 0.0% vocabulary |
+| Ghanaian English | 73 | 41,423 | 0.0% | 0.0% | n/a |
+| Indian English | 62 | 41,848 | 1.6% | 0.0% | n/a |
 | Kenyan English | 65 | 31,136 | 0.0% | 0.0% | n/a |
 | Nigerian English | 92 | 51,135 | 3.3% | 0.0% | n/a |
 
@@ -51,13 +51,15 @@ In brackets: the same passages read with their own kind of English. Bold: over t
 
 ## Words ordinary in each kind of English
 
-A word qualifies when it is in at least 3% of that kind of English's passages and at least twice as common there as in American and British news.
+A word qualifies when it is in at least 3% of that kind of English's passages, and in three or more of them. Kinds of English with fewer than 20 passages are left out.
 
-- ghanaian: enhance
-- indian: highlighting
+- american: none
+- british: none
+- ghanaian: enhance, crucial
+- indian: crucial, highlighting
 - kenyan: none
-- nigerian: none
+- nigerian: robust, crucial
 
 ## How the writing was chosen
 
-Wikipedia: pinned revisions of featured articles from before 2022 (`baseline/wikipedia.json`). News: articles captured by the Internet Archive between 2018 and 2021, up to 25 from each of two to four papers per kind of English (`baseline/regional.json`). Only the addresses are kept. The Archive lists a site's addresses in alphabetical order, so a sample leans towards titles early in the alphabet, the same way for every kind of English. News is one kind of writing: business email and formal letters, where words such as "kindly" and "delve" are most common, are not measured.
+Wikipedia: pinned revisions of featured articles from before 2022 (`baseline/wikipedia.json`). News: articles captured by the Internet Archive between 2018 and 2021, up to 25 from each of one to four papers per kind of English (`baseline/regional.json`). Only the addresses are kept. The Archive lists a site's addresses in alphabetical order, so a sample leans towards titles early in the alphabet, the same way for every kind of English. News is one kind of writing: business email and formal letters, where words such as "kindly" and "delve" are most common, are not measured.

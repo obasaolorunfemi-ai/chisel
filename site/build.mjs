@@ -1,9 +1,9 @@
 // Builds site/public from site/src, the built library and the rulepack. Run with `npm run site`.
-// Three pages share one header and footer: the home page, the checker (/check/) and the developer page (/developers/).
+// The home page has a look of its own (home.mjs, home.css, home.js). The checker, the developer page and Insights share one header and footer.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, readdirSync } from 'node:fs';
-import { DEFAULT_PACK, lint } from '../dist/index.js';
-import { esc, groupsHtml, shownRules } from './src/rules.js';
-import { NEWS } from './src/news.js';
+import { DEFAULT_PACK } from '../dist/index.js';
+import { homeParts } from './home.mjs';
+import { esc, shownRules } from './src/rules.js';
 import { INSIGHTS, renderEssay } from './src/insights.js';
 
 const here = new URL('.', import.meta.url);
@@ -17,7 +17,11 @@ for (const [name, family] of [['headline', 'stack-sans-headline'], ['text', 'sta
   copyFileSync(new URL(`node_modules/@fontsource-variable/${family}/files/${family}-latin-wght-normal.woff2`, root), new URL(`fonts/${name}.woff2`, out));
   copyFileSync(new URL(`node_modules/@fontsource-variable/${family}/LICENSE`, root), new URL(`fonts/${name}-LICENSE.txt`, out));
 }
-for (const f of ['style.css', 'app.js', 'rules.js', 'essay.js']) copyFileSync(new URL(`src/${f}`, here), new URL(f, out));
+for (const [name, family, file] of [['serif', 'newsreader', 'opsz-normal'], ['serif-italic', 'newsreader', 'wght-italic'], ['sans', 'instrument-sans', 'wght-normal']]) {
+  copyFileSync(new URL(`node_modules/@fontsource-variable/${family}/files/${family}-latin-${file}.woff2`, root), new URL(`fonts/${name}.woff2`, out));
+  copyFileSync(new URL(`node_modules/@fontsource-variable/${family}/LICENSE`, root), new URL(`fonts/${name}-LICENSE.txt`, out));
+}
+for (const f of ['style.css', 'app.js', 'essay.js', 'home.css', 'home.js', 'words.js']) copyFileSync(new URL(`src/${f}`, here), new URL(f, out));
 // The copy served if the live one cannot be fetched.
 copyFileSync(new URL('packs/default.json', root), new URL('pack.json', out));
 
@@ -52,44 +56,8 @@ const switches = [
   band('Writing for American readers', 'Wording they may find unusual, such as “kindly revert”. A choice of audience, never a sign of AI.', 'id="american" data-style="american readers"'),
 ].join('\n');
 
-const catches = BANDS.map(([title, text, g], i) => {
-  const n = rules.filter((r) => g.includes(r.group)).length;
-  return `      <li><details class="drop c${i % 6}">
-        <summary><strong>${title}</strong><span>${text}</span><em>${n} ${n === 1 ? 'rule' : 'rules'}</em></summary>
-        <div class="rules">
-${groupsHtml(DEFAULT_PACK, g)}
-        </div>
-      </details></li>`;
-}).join('\n');
-
 // The kinds of English the pack has measured. Their ordinary words stop counting towards a strong mark.
-const varieties = Object.entries(DEFAULT_PACK.varieties ?? {}).map(([id, v]) => `<option value="${esc(id)}">${esc(v.name)}</option>`).join('');
-
-// The news slider loops by itself. The cards are written twice so the loop has no seam; the second set is hidden from screen readers.
-const cards = (copy) => NEWS.map((n, i) => `          <li class="story s${i % 4}"><article${copy ? '' : ` aria-label="${esc(n.title)}"`}>
-            <p class="story-meta">${esc(n.date)}<span>${esc(n.source)}</span></p>
-            <h3>${esc(n.title)}</h3>
-            <p>${esc(n.text)}</p>
-            <a href="${esc(n.url)}" rel="noopener"${copy ? ' tabindex="-1"' : ''}>Read the story<span class="sr">: ${esc(n.title)}, ${esc(n.source)}</span></a>
-          </article></li>`).join('\n');
-const news = `        <ul class="loop-set" aria-label="News about AI detectors, newest first">\n${cards(false)}\n        </ul>\n        <ul class="loop-set" aria-hidden="true">\n${cards(true)}\n        </ul>`;
-
-// A specimen for the home page, marked by the real library when the site is built.
-const SPECIMEN = 'Certainly! Our new app serves as a testament to seamless payments. Experts argue it plays a vital role. I hope this helps!';
-function specimen() {
-  const found = lint(SPECIMEN, { format: 'plain' }).findings.sort((a, b) => a.start - b.start || b.end - a.end);
-  const RANK = { unambiguous: 3, strong: 2, weak: 1 };
-  const spans = [];
-  for (const f of found) {
-    const last = spans[spans.length - 1];
-    if (last && f.start < last.end) { last.end = Math.max(last.end, f.end); if (RANK[f.severity] > RANK[last.severity]) last.severity = f.severity; }
-    else spans.push({ start: f.start, end: f.end, severity: f.severity });
-  }
-  let html = '', at = 0;
-  for (const s of spans) { html += esc(SPECIMEN.slice(at, s.start)) + `<mark class="m-${s.severity}">${esc(SPECIMEN.slice(s.start, s.end))}</mark>`; at = s.end; }
-  return { html: html + esc(SPECIMEN.slice(at)), count: spans.length };
-}
-const spec = specimen();
+const varieties = Object.entries(DEFAULT_PACK.varieties ?? {}).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([id, v]) => `<option value="${esc(id)}">${esc(v.name)}</option>`).join('');
 
 const NAV = [
   ['/check/', 'Check a draft', 'check'],
@@ -98,8 +66,6 @@ const NAV = [
   ['/#limits', 'Limits', ''],
   ['/insights/', 'Insights', 'insights'],
   ['/developers/', 'Developers', 'developers'],
-  ['https://research.extrafemi.com/read/chisel', 'Paper', ''],
-  ['https://github.com/obasaolorunfemi-ai/chisel', 'GitHub', ''],
 ];
 const header = (page) => `<a class="skip" href="#main">Skip to the content</a>
 <header class="bar">
@@ -118,22 +84,21 @@ const footer = `<footer>
 ${BLOCKS.map(([d, x, ch, cx, cy]) => `    <g class="k"><path d="${d}"/><text x="${x}" y="140">${ch}</text><path class="chip" d="M${cx} ${cy}l10 -10 4 10Z"/></g>`).join('\n')}
   </svg>
   <div class="foot-row">
-    <p>Open source under the MIT licence, from <a href="https://labs.extrafemi.com">Extrafemi Labs</a>.</p>
+    <p>Open source under the MIT licence, from <a href="https://labs.extrafemi.com">Extrafemi <i>Labs</i></a>.</p>
     <nav aria-label="Footer">
       <a href="/check/">Check a draft</a>
       <a href="/developers/">For developers</a>
       <a href="/insights/">Insights</a>
       <a href="https://research.extrafemi.com/read/chisel">Technical paper</a>
-      <a href="https://github.com/obasaolorunfemi-ai/chisel">Source code</a>
-      <a href="https://www.npmjs.com/package/@extrafemi-ai/chisel">npm package</a>
-      <a href="https://github.com/obasaolorunfemi-ai/chisel/security">Report a security problem</a>
     </nav>
   </div>
 </footer>`;
 
 const SITE = 'https://chisel.extrafemi.com';
 const attr = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-function head({ title, description, path, type = 'website', image = '/insights/chisel-card.jpg', imageAlt = 'Chisel: a plain writing check for drafts written with AI', article, ld = [] }) {
+const OLD = { theme: '#1537c4', fonts: ['headline', 'text'], css: 'style.css', js: 'app.js' };
+const HOME = { theme: '#ffffff', fonts: ['serif', 'sans'], css: 'home.css', js: 'home.js' };
+function head({ title, description, path, type = 'website', image = '/insights/chisel-card.jpg', imageAlt = 'Chisel: a plain writing check for drafts written with AI', article, ld = [], look = OLD }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -164,22 +129,22 @@ ${article ? `<meta property="article:published_time" content="${article.publishe
 ${article.tags.map((t) => `<meta property="article:tag" content="${attr(t)}">`).join('\n')}
 <meta name="author" content="${attr(article.author)}">` : ''}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
-<meta name="theme-color" content="#1537c4">
+<meta name="theme-color" content="${look.theme}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/text.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-<script type="module" src="/app.js"></script>
+${look.fonts.map((f) => `<link rel="preload" href="/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n')}
+<link rel="stylesheet" href="/${look.css}">
+<script type="module" src="/${look.js}"></script>
 </head>`;
 }
 
 const PAGES = [
-  { src: 'index.html', out: 'index.html', page: 'home', path: '/', title: 'Chisel | A plain writing check for drafts written with AI', description: 'Paste a draft and see the words that make it read like a machine wrote it: leftover chat replies, unfilled blanks, stock phrases. Your text stays in your browser.' },
+  { src: 'index.html', out: 'index.html', page: 'home', path: '/', look: HOME, title: 'Chisel | Your English is not a mistake', description: 'People have been accused of using AI over words they always used. Chisel shows which wording is worth a second look and says why. Your text stays in your browser.' },
   { src: 'check.html', out: 'check/index.html', page: 'check', path: '/check/', title: 'Check a draft | Chisel', description: 'Paste your writing and see what makes it read like a machine wrote it, and why. Nothing you paste leaves your browser.' },
   { src: 'developers.html', out: 'developers/index.html', page: 'developers', path: '/developers/', title: 'For developers | Chisel', description: 'Install Chisel from npm or run it on the command line. No dependencies, rules that update themselves, and it works offline.' },
 ];
+const parts = homeParts(DEFAULT_PACK, BANDS);
 for (const p of PAGES) {
-  const html = readFileSync(new URL(`src/${p.src}`, here), 'utf8')
+  let html = readFileSync(new URL(`src/${p.src}`, here), 'utf8')
     .replace('{{HEAD}}', () => head(p))
     .replace('{{HEADER}}', () => header(p.page))
     .replace('{{FOOTER}}', () => footer)
@@ -187,12 +152,9 @@ for (const p of PAGES) {
     .replaceAll('{{RULE_COUNT}}', String(rules.length))
     .replaceAll('{{PACK_VERSION}}', DEFAULT_PACK.version)
     .replace('{{SWITCHES}}', () => switches)
-    .replace('{{CATCHES}}', () => catches)
-    .replace('{{NEWS}}', () => news)
-    .replace('{{SPECIMEN}}', () => spec.html)
-    .replace('{{SPECIMEN_COUNT}}', String(spec.count))
     .replace('{{VARIETIES}}', () => varieties)
     .replace('{{ENGLISH_HIDDEN}}', () => (varieties ? '' : ' hidden'));
+  if (p.page === 'home') for (const [k, v] of Object.entries(parts)) html = html.replaceAll(`{{${k}}}`, () => v);
   const left = html.match(/\{\{[A-Z_]+\}\}/);
   if (left) throw new Error(`${p.src} has an unfilled ${left[0]}`);
   writeFileSync(new URL(p.out, out), html);
@@ -253,6 +215,7 @@ ${header('insights')}
 <section class="essay-list">
 <ul>
 ${essays.map((e) => `  <li><article><p class="kicker">${e.kicker} · ${e.date}</p><h2><a href="/insights/${e.slug}/">${esc(e.title)}</a></h2><p>${esc(e.summary)}</p></article></li>`).join('\n')}
+  <li><article><p class="kicker">Technical paper · December 2026</p><h2><a href="https://research.extrafemi.com/read/chisel" rel="noopener">Finding the signs of machine written prose in the open, without a score</a></h2><p>How Chisel was built, how it was tested, and what it cannot do. From Extrafemi Research.</p></article></li>
 </ul>
 </section>
 </main>

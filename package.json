@@ -39,6 +39,8 @@
     "prepublishOnly": "npm run typecheck && npm test && npm run smoke"
   },
   "devDependencies": {
+    "@fontsource-variable/instrument-sans": "6.0.0",
+    "@fontsource-variable/newsreader": "6.0.0",
     "@fontsource-variable/stack-sans-headline": "5.3.1",
     "@fontsource-variable/stack-sans-text": "5.3.1",
     "@types/node": "^22.10.0",

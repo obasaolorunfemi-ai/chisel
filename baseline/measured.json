@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-25",
+ "pack": "2026.12.25",
+ "wikipedia": {
+  "passages": 224,
+  "words": 300575,
+  "flagged": 0
+ },
+ "news": [
+  {
+   "id": "american",
+   "name": "American English",
+   "articles": 20,
+   "passages": 20,
+   "words": 13836,
+   "flagged": 1,
+   "vocabStrong": 1,
+   "over": [
+    {
+     "id": "vocab-2024",
+     "n": 1
+    },
+    {
+     "id": "vocab-2023",
+     "n": 1
+    },
+    {
+     "id": "sentence-initial-additionally",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "british",
+   "name": "British English",
+   "articles": 49,
+   "passages": 49,
+   "words": 29519,
+   "flagged": 0,
+   "vocabStrong": 0,
+   "over": []
+  },
+  {
+   "id": "ghanaian",
+   "name": "Ghanaian English",
+   "articles": 69,
+   "passages": 73,
+   "words": 41423,
+   "flagged": 0,
+   "vocabStrong": 0,
+   "over": []
+  },
+  {
+   "id": "indian",
+   "name": "Indian English",
+   "articles": 62,
+   "passages": 62,
+   "words": 41848,
+   "flagged": 1,
+   "vocabStrong": 0,
+   "over": []
+  },
+  {
+   "id": "kenyan",
+   "name": "Kenyan English",
+   "articles": 65,
+   "passages": 65,
+   "words": 31136,
+   "flagged": 0,
+   "vocabStrong": 0,
+   "over": []
+  },
+  {
+   "id": "nigerian",
+   "name": "Nigerian English",
+   "articles": 88,
+   "passages": 92,
+   "words": 51135,
+   "flagged": 3,
+   "vocabStrong": 0,
+   "over": []
+  }
+ ]
+}

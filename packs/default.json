@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "chisel-default",
-  "version": "2026.12.21.2",
-  "generatedAt": "2026-12-21T22:44:29.000Z",
+  "version": "2026.12.25",
+  "generatedAt": "2026-12-25T16:30:00.000Z",
   "sources": [
     {
       "name": "Wikipedia: Signs of AI writing",
@@ -1357,20 +1357,118 @@
     "Word lists decay within months as models change. Check generatedAt before you rely on this pack."
   ],
   "varieties": {
+    "american": {
+      "name": "American English",
+      "words": [],
+      "passages": 20,
+      "seen": {
+        "intricate": 1,
+        "pivotal": 1,
+        "bolster": 1,
+        "additionally": 1,
+        "robust": 1,
+        "seamlessly": 1
+      },
+      "evidence": "Measured 2026-12-25 on 20 passages from 20 news articles (2018 to 2021) in NPR. None of the listed words was in 3% of them."
+    },
+    "british": {
+      "name": "British English",
+      "words": [],
+      "passages": 49,
+      "seen": {
+        "bolstered": 1,
+        "crucial": 2,
+        "enhancing": 1,
+        "foster": 1,
+        "robust": 1,
+        "poised": 1
+      },
+      "evidence": "Measured 2026-12-25 on 49 passages from 49 news articles (2018 to 2021) in BBC News, The Independent. None of the listed words was in 3% of them."
+    },
     "ghanaian": {
       "name": "Ghanaian English",
       "words": [
-        "enhance"
+        "enhance",
+        "crucial"
       ],
-      "evidence": "Measured 2026-12-21 on 73 news articles from Graphic Online, Citi Newsroom and MyJoyOnline (2018 to 2021): \"enhance\" in 8.2% of them, in none of 69 American and British articles."
+      "passages": 73,
+      "seen": {
+        "underscores": 1,
+        "vibrant": 2,
+        "boasts": 1,
+        "crucial": 3,
+        "valuable": 2,
+        "enhance": 6,
+        "foster": 1,
+        "showcase": 1,
+        "additionally": 2,
+        "seamless": 1,
+        "transformative": 2,
+        "empower": 2
+      },
+      "evidence": "Measured 2026-12-25 on 73 passages from 69 news articles (2018 to 2021) in Citi Newsroom, Graphic Online, MyJoyOnline. Ordinary there: \"enhance\" in 8.2%, \"crucial\" in 4.1%."
     },
     "indian": {
       "name": "Indian English",
       "words": [
+        "crucial",
         "highlighting"
       ],
-      "evidence": "Measured 2026-12-21 on 62 news articles from The Hindu, The Indian Express and Mint (2018 to 2021): \"highlighting\" in 4.8% of them, in none of 69 American and British articles."
+      "passages": 62,
+      "seen": {
+        "garnered": 1,
+        "vibrant": 1,
+        "crucial": 3,
+        "bolster": 2,
+        "enhancing": 1,
+        "foster": 1,
+        "highlighting": 3,
+        "additionally": 1,
+        "robust": 2,
+        "seamless": 2,
+        "cutting edge": 1,
+        "game changer": 1,
+        "realm": 1
+      },
+      "evidence": "Measured 2026-12-25 on 62 passages from 62 news articles (2018 to 2021) in The Hindu, The Indian Express, Mint. Ordinary there: \"crucial\" in 4.8%, \"highlighting\" in 4.8%."
+    },
+    "kenyan": {
+      "name": "Kenyan English",
+      "words": [],
+      "passages": 65,
+      "seen": {
+        "garnered": 1,
+        "crucial": 1,
+        "robust": 2
+      },
+      "evidence": "Measured 2026-12-25 on 65 passages from 65 news articles (2018 to 2021) in Nation (Kenya), Kenyans.co.ke, The Star (Kenya). None of the listed words was in 3% of them."
+    },
+    "nigerian": {
+      "name": "Nigerian English",
+      "words": [
+        "robust",
+        "crucial"
+      ],
+      "passages": 92,
+      "seen": {
+        "garnered": 1,
+        "vibrant": 1,
+        "crucial": 3,
+        "valuable": 1,
+        "aligned with": 1,
+        "foster": 1,
+        "robust": 5,
+        "game changer": 1,
+        "multifaceted": 1,
+        "transformative": 1,
+        "synergy": 1,
+        "holistic": 1,
+        "empower": 2,
+        "poised": 1,
+        "myriad": 1
+      },
+      "evidence": "Measured 2026-12-25 on 92 passages from 88 news articles (2018 to 2021) in TheCable, The Guardian Nigeria, Premium Times, Nairametrics. Ordinary there: \"robust\" in 5.4%, \"crucial\" in 3.3%."
     }
   },
-  "hash": "sha256:98adeb0fb9b9cfc439b8e6ccae5538ee8d075d36f167f05df1bb04ed37eb511b"
+  "hash": "sha256:fd599c9ff6da165d67daac92fe7d56012a0df58e907e95a2654168456c71fe39"
 }

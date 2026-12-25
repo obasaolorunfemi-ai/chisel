@@ -7,6 +7,7 @@ import { esc } from './rules.js';
 export const INSIGHTS = [
   {
     slug: 'a-score-is-not-evidence',
+    title: 'A score is not evidence',
     date: '23 December 2026',
     kicker: 'Essay',
     summary: 'Detectors answer “did a machine write this?” with a number, and people are judged on it. The record since 2023, what goes wrong, who pays, and what a linter that quotes its reasons can and cannot do.',

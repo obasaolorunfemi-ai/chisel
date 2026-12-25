@@ -1,7 +1,8 @@
 // The false alarm gate, per kind of English. Runs the rules over writing by people from before 2022 (the Wikipedia baseline and the
 // regional news baseline) and reports, for each kind of English, how often a strong or unambiguous sign fires, which rules fire, and
 // how often each AI vocabulary word appears. A rule must pass for every kind of English, not just the one most writing online is in.
-//   node scripts/varieties.mjs [--limit 0.02] [--write docs/varieties.md]      run after `npm run build`
+//   node scripts/varieties.mjs [--limit 0.02] [--write docs/varieties.md] [--save]      run after `npm run build`
+// --save writes packs/varieties.json, which the pack is built from, and baseline/measured.json, the numbers the site shows. Build again after it.
 // Exit code 1 when a rule is over the limit for any kind of English, read as that kind of English.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { lint, countWords, DEFAULT_PACK } from '../dist/index.js';
@@ -24,12 +25,13 @@ function passages(text, size = 1500) {
   }
   return out.map((p) => p.join('\n\n')).filter((t) => countWords(t) >= 150);
 }
+const MIN_PASSAGES = 20; // Fewer than this says too little about a kind of English to list it.
 const read = (dir) => existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.txt')).flatMap((f) => passages(readFileSync(dir + f, 'utf8'))) : [];
 
 const corpora = [];
 const wiki = read(BASELINE_DIR);
 if (wiki.length) corpora.push({ id: 'wikipedia', name: 'Wikipedia (reference prose)', texts: wiki });
-for (const r of regionalFolders()) { const texts = read(r.dir); if (texts.length) corpora.push({ id: r.variety, name: r.name, texts }); }
+for (const r of regionalFolders()) { const texts = read(r.dir); if (texts.length) corpora.push({ id: r.variety, name: r.name, texts, articles: readdirSync(r.dir).filter((f) => f.endsWith('.txt')).length }); }
 if (!corpora.length) { console.error('No baseline on disk. Run node scripts/human-baseline.mjs and node scripts/regional-baseline.mjs first.'); process.exit(2); }
 
 const vocabRules = pack.rules.filter((r) => r.group === 'AI vocabulary' && r.kind === 'words' && SHOWN.has(r.status));
@@ -58,13 +60,12 @@ const results = corpora.map((c) => ({
   rates: Object.fromEntries(vocabWords.map((w) => [w, c.texts.filter((t) => wordRe.get(w).test(t)).length / c.texts.length])),
 }));
 
-// Words ordinary in a kind of English: in at least 3% of its articles and at least twice as often as in American and British news.
-const inner = results.filter((r) => r.id === 'american' || r.id === 'british');
-const base = (w) => inner.length ? inner.reduce((s, r) => s + r.rates[w] * r.plain.n, 0) / inner.reduce((s, r) => s + r.plain.n, 0) : 0;
+// Words ordinary in a kind of English: in at least 3% of its passages, and in three or more. Whether they are more common there than in
+// American or British English does not matter: a word people there write is not a sign that a machine did.
 const suggestions = {};
 for (const r of results) {
-  if (['wikipedia', 'american', 'british'].includes(r.id)) continue;
-  suggestions[r.id] = vocabWords.filter((w) => r.rates[w] >= 0.03 && r.rates[w] * r.plain.n >= 3 && r.rates[w] >= 2 * base(w)).sort((a, b) => r.rates[b] - r.rates[a]);
+  if (r.id === 'wikipedia' || r.plain.n < MIN_PASSAGES) continue;
+  suggestions[r.id] = vocabWords.filter((w) => r.rates[w] >= 0.03 && Math.round(r.rates[w] * r.plain.n) >= 3).sort((a, b) => r.rates[b] - r.rates[a]);
 }
 
 const lines = [];
@@ -102,15 +103,37 @@ for (const w of vocabWords.filter((w) => results.some((r) => r.rates[w] >= 0.02)
 out();
 out(`## Words ordinary in each kind of English`);
 out();
-out(`A word qualifies when it is in at least 3% of that kind of English's passages and at least twice as common there as in American and British news.`);
+out(`A word qualifies when it is in at least 3% of that kind of English's passages, and in three or more of them. Kinds of English with fewer than ${MIN_PASSAGES} passages are left out.`);
 out();
 for (const [id, ws] of Object.entries(suggestions)) out(`- ${id}: ${ws.join(', ') || 'none'}`);
 out();
 out(`## How the writing was chosen`);
 out();
-out('Wikipedia: pinned revisions of featured articles from before 2022 (`baseline/wikipedia.json`). News: articles captured by the Internet Archive between 2018 and 2021, up to 25 from each of two to four papers per kind of English (`baseline/regional.json`). Only the addresses are kept. The Archive lists a site\'s addresses in alphabetical order, so a sample leans towards titles early in the alphabet, the same way for every kind of English. News is one kind of writing: business email and formal letters, where words such as "kindly" and "delve" are most common, are not measured.');
+out('Wikipedia: pinned revisions of featured articles from before 2022 (`baseline/wikipedia.json`). News: articles captured by the Internet Archive between 2018 and 2021, up to 25 from each of one to four papers per kind of English (`baseline/regional.json`). Only the addresses are kept. The Archive lists a site\'s addresses in alphabetical order, so a sample leans towards titles early in the alphabet, the same way for every kind of English. News is one kind of writing: business email and formal letters, where words such as "kindly" and "delve" are most common, are not measured.');
 
 const file = arg('--write');
 if (file) writeFileSync(file, lines.join('\n') + '\n');
+if (process.argv.includes('--save')) {
+  const today = new Date().toISOString().slice(0, 10);
+  const { pages } = JSON.parse(readFileSync(new URL('../baseline/regional.json', import.meta.url), 'utf8'));
+  const { onDisk } = await import('./regional-baseline.mjs');
+  const count = (r, w) => Math.round(r.rates[w] * r.plain.n);
+  const listed = results.filter((r) => suggestions[r.id]);
+  const varieties = Object.fromEntries(listed.map((r) => {
+    const papers = [...new Set(pages.filter((p) => p.variety === r.id && onDisk(p)).map((p) => p.source))];
+    const words = suggestions[r.id];
+    return [r.id, {
+      name: r.name, words, passages: r.plain.n, seen: Object.fromEntries(vocabWords.filter((w) => count(r, w)).map((w) => [w, count(r, w)])),
+      evidence: `Measured ${today} on ${r.plain.n} passages from ${r.articles} news articles (2018 to 2021) in ${papers.join(', ')}. ${words.length ? `Ordinary there: ${words.map((w) => `"${w}" in ${pct(count(r, w), r.plain.n)}%`).join(', ')}.` : 'None of the listed words was in 3% of them.'}`,
+    }];
+  }));
+  writeFileSync(new URL('../packs/varieties.json', import.meta.url), JSON.stringify(varieties, null, 1) + '\n');
+  const wikipedia = results.find((r) => r.id === 'wikipedia');
+  writeFileSync(new URL('../baseline/measured.json', import.meta.url), JSON.stringify({
+    date: today, pack: pack.version,
+    wikipedia: wikipedia && { passages: wikipedia.plain.n, words: wikipedia.plain.words, flagged: wikipedia.plain.flagged },
+    news: listed.map((r) => ({ id: r.id, name: r.name, articles: r.articles, passages: r.plain.n, words: r.plain.words, flagged: r.plain.flagged, vocabStrong: r.plain.vocabStrong, over: [...(r.own ?? r.plain).fired].filter(([, n]) => n / r.plain.n > LIMIT).map(([id, n]) => ({ id, n })) })),
+  }, null, 1) + '\n');
+}
 console.error(JSON.stringify({ suggestions }, null, 1));
 process.exit(over ? 1 : 0);

@@ -13,6 +13,8 @@
 // What is deliberately NOT here: the signs the guide lists as ineffective (perfect grammar, formal words, transitions on their own, bland tone,
 // sources being present). Flagging those would punish good writers.
 
+import { readFileSync } from 'node:fs';
+
 const r = String.raw;
 const SRC = (section) => ({ name: 'Wikipedia: Signs of AI writing', section, license: 'CC BY-SA 4.0 (paraphrased)', url: 'https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing' });
 const HUM = (section) => ({ name: 'Open humanizer pattern lists', section, license: 'MIT (idea; the expression is Chisel\'s own)', url: 'https://github.com/Aboudjem/humanizer-skill' });
@@ -20,8 +22,8 @@ const HUM = (section) => ({ name: 'Open humanizer pattern lists', section, licen
 export const pack = {
   schema: 1,
   name: 'chisel-default',
-  version: '2026.12.21.2',
-  generatedAt: '2026-12-21T22:44:29.000Z',
+  version: '2026.12.25',
+  generatedAt: '2026-12-25T16:30:00.000Z',
   sources: [
     { name: 'Wikipedia: Signs of AI writing', revision: 1389877657, retrieved: '2026-12-06' },
     { name: 'brandonwise/humanizer, pattern catalogue (MIT)', retrieved: '2026-12-08' },
@@ -425,20 +427,8 @@ export const pack = {
     'Do not fix only the signs. Many point to problems (invented citations, empty claims) that remain after the wording is changed.',
     'Word lists decay within months as models change. Check generatedAt before you rely on this pack.',
   ],
-  // Kinds of English whose ordinary words overlap with what models overuse, as measured by scripts/varieties.mjs on news from
-  // before 2022 (baseline/regional.json). A word is listed when it is in at least 3% of that kind of English's articles and at least
-  // twice as common there as in American and British news. Only kinds of English with a word that qualified are listed: Nigerian and
-  // Kenyan news were measured too, and none of the listed words qualified there. Business email and letters are not measured yet.
-  varieties: {
-    ghanaian: {
-      name: 'Ghanaian English',
-      words: ['enhance'],
-      evidence: 'Measured 2026-12-21 on 73 news articles from Graphic Online, Citi Newsroom and MyJoyOnline (2018 to 2021): "enhance" in 8.2% of them, in none of 69 American and British articles.',
-    },
-    indian: {
-      name: 'Indian English',
-      words: ['highlighting'],
-      evidence: 'Measured 2026-12-21 on 62 news articles from The Hindu, The Indian Express and Mint (2018 to 2021): "highlighting" in 4.8% of them, in none of 69 American and British articles.',
-    },
-  },
+  // Kinds of English, as measured by `scripts/varieties.mjs --save` on news from before 2022 (baseline/regional.json). A word is
+  // listed as ordinary when it is in at least 3% of that kind of English's passages. A kind with no such word is still listed, so a
+  // writer can see it was measured. Business email and letters are not measured yet.
+  varieties: JSON.parse(readFileSync(new URL('./varieties.json', import.meta.url), 'utf8')),
 };

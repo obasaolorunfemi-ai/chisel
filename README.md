@@ -99,7 +99,25 @@ chisel pack            # lists the kinds of English the pack has measured
 
 A kind of English the pack has not measured gives a note and changes nothing. With no variety given, a strong vocabulary mark names the kinds of English where some of those words are ordinary, so the reader can check again.
 
-The lists come from measurement, not from a guess about who writes how: news from before 2022, captured by the Internet Archive, run through every rule (`scripts/regional-baseline.mjs`, `scripts/varieties.mjs`). [docs/varieties.md](docs/varieties.md) has the numbers.
+A word is ordinary when it is in at least 3% of that kind of English's passages. The lists come from measurement, not from a guess about who writes how: news from before 2022, captured by the Internet Archive, run through every rule (`scripts/regional-baseline.mjs`, `scripts/varieties.mjs`). [docs/varieties.md](docs/varieties.md) has the numbers.
+
+## Check against your own writing
+
+"Normal for me" takes the writer's word for it. This looks at evidence: something the same person wrote before.
+
+```js
+import { learnFrom, lint } from '@extrafemi-ai/chisel';
+const { ok, own, problem } = learnFrom(oldEssay);   // at least 150 words
+lint(draft, { own });
+```
+
+```
+chisel lint draft.md --own old-essay.txt
+```
+
+Listed words and habits found in the earlier writing still show, but only as weak marks, and never count towards a strong one. `own` holds list words and rule ids, never the writing, so it is safe to store. Writing with chat leftovers in it is refused, and an unambiguous sign always counts. Chisel cannot tell whether the sample is really the person's own, so it is a help for writers and not proof for anyone else.
+
+`usedBefore('crucial')` returns the kinds of English whose news from before 2022 has the word, with the counts.
 
 ## Normal for me
 

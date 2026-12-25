@@ -1,6 +1,6 @@
-// One script for every page. Each part runs only where its elements are. The checker uses the same library people install,
+// One script for every page but the home page, which has home.js. Each part runs only where its elements are. The checker uses the same library people install,
 // and nothing typed or opened in it is sent anywhere.
-import { lint, applyFixes, marketingStyle, americanReaders, createDismissals, dismissalFor, refreshPack, DEFAULT_PACK } from '/lib/index.js';
+import { lint, applyFixes, marketingStyle, americanReaders, createDismissals, dismissalFor, learnFrom, parseOwn, usedBefore, refreshPack, DEFAULT_PACK } from '/lib/index.js';
 
 const $ = (id) => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -24,6 +24,10 @@ if ($('draft')) {
   let storage;
   try { storage = localStorage; } catch { /* blocked */ }
   const mine = createDismissals({ storage });
+  // What the person's own earlier writing showed: list words and rule names only, never the writing itself.
+  const OWN = 'chisel:own';
+  let own = null;
+  try { own = parseOwn(storage?.getItem(OWN)); } catch { /* blocked */ }
   let pack = DEFAULT_PACK;
   let before = null;
 
@@ -32,7 +36,7 @@ if ($('draft')) {
   const styleOf = (f) => f.ruleId.split(':')[0];
   const check = () => {
     const variety = english.value || undefined;
-    const full = lint(draft.value, { pack, format: 'plain', variety, dismissed: mine.list });
+    const full = lint(draft.value, { pack, format: 'plain', variety, dismissed: mine.list, own });
     // Each house style is checked on its own (no rules, only the style), so its findings keep its name for the switch counts.
     for (const profile of styles()) {
       const extra = lint(draft.value, { pack, format: 'plain', include: [], profile, dismissed: mine.list });
@@ -110,10 +114,21 @@ if ($('draft')) {
       el('mark', { className: `level m-${f.severity}` }, LABEL[f.severity]),
       el('q', {}, f.text),
       el('p', {}, plain(f.message)),
+      ...beforeAi(f),
       ...dismissButton(f))));
     if (!findings.length) notes.replaceChildren(el('li', { className: 'none' }, text.trim() ? 'Nothing to explain. A clean result does not mean a person wrote it.' : 'Reasons appear here once there is writing to check.'));
 
     fix.disabled = applyFixes(text, report, pack).applied.length === 0;
+  };
+
+  // Evidence for the writer, looked up in the pack: whose news had this word before ChatGPT existed.
+  const beforeAi = (f) => {
+    const where = f.group === 'AI vocabulary' ? usedBefore(f.text, pack) : [];
+    if (!where.length) return [];
+    const names = where.slice(0, 3).map((v) => v.name.replace(/ English$/, ''));
+    const more = where.length - names.length;
+    const list = more ? `${names.join(', ')} and ${more} more ${more === 1 ? 'kind' : 'kinds'} of English` : `${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ` : ''}${names.at(-1)} English`;
+    return [el('p', { className: 'before-ai' }, `People wrote it before ChatGPT. Chisel found it in news from before 2022 in ${list}.`)];
   };
 
   // "Normal for me": short wording is remembered as it is. For a whole sentence the kind of mark is, so no sentence is ever stored.
@@ -157,8 +172,41 @@ if ($('draft')) {
     $('mine-said').textContent = 'Forgotten. Everything will be marked again.';
     $('h-why').focus({ preventScroll: true });
   });
+  // Checking against the person's own earlier writing. It is read here, the marked words in it are kept, and the writing is let go.
+  const sample = $('own-text');
+  const renderOwn = () => {
+    $('own-forget').hidden = !own;
+    $('own-count').textContent = own ? `${own.read.toLocaleString('en-GB')} words of yours read. ${own.words.length + own.rules.length} of your words and habits no longer count as strong.` : 'Chisel looks for the marked words in something you wrote before.';
+    $('own-found').textContent = !own ? '' : own.words.length
+      ? `You already used: ${own.words.join(', ')}. ${own.words.length === 1 ? 'It' : 'They'} will show as weak and never count as a strong sign.`
+      : own.rules.length ? 'Chisel found habits of yours, and they will not count as strong signs.' : 'None of the marked words was in it. Add more of your writing if you like.';
+  };
+  const saveOwn = (next) => {
+    own = next;
+    try { if (own) storage?.setItem(OWN, JSON.stringify(own)); else storage?.removeItem(OWN); } catch { /* lasts until the page closes */ }
+    render();
+    renderOwn();
+  };
+  const learn = (text) => {
+    const r = learnFrom(text, { pack, before: own ?? undefined });
+    $('own-said').textContent = r.ok ? 'Done. Your writing was read here and not kept.' : r.problem;
+    if (r.ok) { sample.value = ''; saveOwn(r.own); }
+  };
+  $('own-learn').addEventListener('click', () => learn(sample.value));
+  $('own-forget').addEventListener('click', () => { saveOwn(null); $('own-said').textContent = 'Forgotten.'; $('own').querySelector('summary').focus({ preventScroll: true }); });
+  $('own-file').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.size > 2_000_000) { $('own-said').textContent = 'That file is over 2 MB. Paste a part of it instead.'; return; }
+    learn(await file.text());
+  });
+  const openOwn = () => { if (location.hash === '#own') { $('own').open = true; $('own').scrollIntoView(); } };
+  addEventListener('hashchange', openOwn);
+
   // Another tab changed the list.
-  addEventListener('storage', (e) => { if (e.key === 'chisel:dismissed' || e.key === null) { mine.reload(); render(); renderMine(); } });
+  addEventListener('storage', (e) => { if (e.key === 'chisel:dismissed' || e.key === null) { mine.reload(); render(); renderMine(); }
+    if (e.key === OWN || e.key === null) { try { own = parseOwn(storage.getItem(OWN)); } catch { own = null; } render(); renderOwn(); } });
 
   // Every change can be undone once: the text before it is kept.
   const replace = (next) => {
@@ -212,45 +260,19 @@ if ($('draft')) {
 
   render();
   renderMine();
+  renderOwn();
+  openOwn();
 
   // The rules update themselves. Ask this site for the current pack; only a verified, newer one is used. Nothing typed is sent.
   refreshPack({ url: new URL('/pack.json', location.href).href, current: DEFAULT_PACK }).then((r) => {
     if (!r.updated) return;
     pack = r.pack;
+    const chosen = english.value;
+    english.replaceChildren(el('option', { value: '' }, 'Any kind'), ...Object.entries(pack.varieties ?? {}).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([id, v]) => el('option', { value: id }, v.name)));
+    english.value = pack.varieties?.[chosen] ? chosen : '';
     render();
     renderMine();
   });
-}
-
-// The big before and after on the home page: the real fix from the library, not a written example.
-const cut = document.querySelector('.cut');
-if (cut) {
-  const verb = $('verb');
-  const sentence = 'The app boasts a fast checkout.';
-  const fixed = applyFixes(sentence, lint(sentence, { format: 'plain' })).text;
-  cut.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => {
-    const after = b.dataset.set === 'after';
-    cut.dataset.state = b.dataset.set;
-    verb.textContent = (after ? fixed : sentence).split(' ')[2];
-    cut.querySelectorAll('[data-set]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-  }));
-}
-
-const panels = [...document.querySelectorAll('.panel')];
-panels.forEach((p) => p.querySelector('button').addEventListener('click', () => panels.forEach((o) => {
-  o.classList.toggle('open', o === p);
-  o.querySelector('button').setAttribute('aria-expanded', String(o === p));
-})));
-
-// The news loop runs in CSS. It holds still while a pointer or the keyboard is on it, and for a moment after a touch.
-// It also holds while off screen, so it costs nothing there. With reduced motion asked for it stays still and scrolls by hand.
-const loop = document.querySelector('.loop');
-if (loop) {
-  let release = 0;
-  const hold = (on) => loop.classList.toggle('held', on);
-  loop.addEventListener('touchstart', () => { clearTimeout(release); hold(true); }, { passive: true });
-  loop.addEventListener('touchend', () => { release = setTimeout(() => hold(false), 4000); }, { passive: true });
-  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => loop.classList.toggle('away', !e.isIntersecting)).observe(loop);
 }
 
 // The developer page: two ways in, and a copy button.
@@ -271,13 +293,13 @@ $('copy')?.addEventListener('click', async () => {
   }
 });
 
-// Entrances, and the footer mark being cut, once each comes into view.
+// The footer mark is cut once it comes into view.
 if ('IntersectionObserver' in window) {
   const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
   document.documentElement.classList.add('js');
-  document.querySelectorAll('.reveal, .blocks').forEach((n) => seen.observe(n));
+  document.querySelectorAll('.blocks').forEach((n) => seen.observe(n));
 }
 
 const burger = document.querySelector('.burger'), nav = $('nav');

@@ -1,105 +1,140 @@
 {{HEAD}}
 <body>
-{{HEADER}}
+<a class="skip" href="#top">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V10L10 2h12v20z"/></svg>Chisel</a>
+  <nav class="links" aria-label="Main">
+{{MENUS}}
+    <a href="/developers/">Developers</a>
+  </nav>
+  <div class="ends">
+    <a class="btn" href="/check/">Check a draft</a>
+    <details class="burger"><summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path class="lines" d="M0 1h20M0 7h20M0 13h20"/><path class="cross" d="M3 0l14 14M17 0 3 14"/></svg></summary>
+      <nav class="sheet" aria-label="Menu">
+{{SHEET}}
+      </nav>
+    </details>
+  </div>
+</header>
 
-<main id="main">
-  <section class="hero" aria-labelledby="h-hero">
-    <div class="hero-copy">
-      <h1 id="h-hero">Find the words to cut.</h1>
-      <div>
-        <p class="lead">Chisel marks what makes a draft read like a machine wrote it, and says why. It works in your browser. No account, no code, and nothing you paste is sent anywhere.</p>
-        <div class="cta">
-          <a class="btn" href="/check/">Check a draft</a>
-          <a class="btn ghost" href="/developers/">For developers</a>
-        </div>
+<main id="top">
+  <section class="hero">
+    <div>
+      <h1>Your English is not a mistake</h1>
+      <p class="lead">People have been accused over words they always used. Chisel shows which wording is worth a second look, says why, and stops when it is yours.</p>
+      <div class="btns"><a class="btn" href="/check/">Check a draft</a><a class="btn line" href="#proof">See the test results</a></div>
+    </div>
+    <div class="collage">
+      <svg class="blob" viewBox="0 0 640 615" aria-hidden="true"><path d="M112 88C190 10 330 46 420 40c110-8 178 62 176 160-2 86 34 150-14 236-52 94-190 150-316 138C130 562 40 500 44 372 47 262 34 166 112 88z"/></svg>
+      <div class="card" id="card">
+        <span class="quote" aria-hidden="true">“</span>
+        <p class="word" id="word">delve</p>
+        <p class="reply" id="reply">It is normal</p>
+        <a class="source" id="source" href="{{FIRST_URL}}" target="_blank" rel="noopener" aria-label="First known use of delve: {{FIRST_YEAR}}. Source: Merriam-Webster"><span class="year long" id="year">{{FIRST_YEAR}}</span><span class="cite">First known use<br><u>Merriam-Webster</u></span></a>
+      </div>
+      <p class="chip tag">Tagged as AI</p>
+      <p class="chip note">One word proves nothing. People wrote it first.</p>
+      <p class="chip rules-tile"><b>{{RULE_COUNT}}</b>rules, each with a reason</p>
+      <a class="chip reads" href="#english">Reads {{KINDS_WORD}} kinds of English</a>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="What Chisel was tested on">
+    <p class="sr">{{FACTS_READ}}.</p>
+    <div class="rail" aria-hidden="true"><div class="cards">
+{{FACTS}}
+    </div></div>
+  </section>
+
+  <section class="how" id="how">
+    <h2>A second look, never a&nbsp;verdict</h2>
+    <div class="panel">
+      <div><span class="label peach">Drafts</span><h3>See the words and the reason together</h3><p>Unambiguous means cut it. Strong means put the fact in. Weak means look twice and move on.</p></div>
+      <div class="swap">
+        <div class="before"><div><span class="pill">Before</span><p>My journey <mark class="weak">is a</mark> <mark class="strong">testament</mark> <mark class="weak">to</mark> resilience, and I <mark class="strong">delve</mark> into every <mark class="strong">pivotal</mark>, <mark class="strong">intricate</mark> detail.</p></div><p class="why"><b>Strong sign.</b> Four words from the overused list, close together.</p></div>
+        <div class="after"><div><span class="pill">After</span><p>I lost two jobs in one year and kept applying. Now I check every detail before I send anything.</p></div><p class="why"><b>No marks.</b> The writer put the facts in. Chisel did not write this.</p></div>
       </div>
     </div>
-    <div class="specimen" aria-labelledby="h-spec">
-      <p class="spec-label" id="h-spec">{{SPECIMEN_COUNT}} marks in one short paragraph, made by Chisel itself</p>
-      <p class="spec-text">{{SPECIMEN}}</p>
-      <ul class="legend" aria-label="What the colours mean">
-        <li><mark class="m-unambiguous">Unambiguous</mark> cut it</li>
-        <li><mark class="m-strong">Strong</mark> rewrite with the fact</li>
-        <li><mark class="m-weak">Weak</mark> take a second look</li>
-      </ul>
+    <div class="panel" id="replies">
+      <div class="chat"><p>Has my refund gone out yet?</p><p class="me"><mark class="unambiguous">Certainly!</mark> Your refund was sent today.</p><p class="me sent">Your refund was sent today.</p></div>
+      <div><span class="label blue">Customer replies</span><h3>Catch it before the customer&nbsp;does</h3><p>When an assistant drafts the answer, Chisel marks what it left behind. The agent decides what goes out.</p></div>
     </div>
   </section>
 
-  <section class="news" id="news" aria-labelledby="h-news">
-    <div class="intro reveal">
-      <h2 id="h-news">Scores are accusing people.</h2>
-      <p>Closed AI detectors give a number and no reason. Writers, students and whole kinds of English have paid for it. Chisel quotes every mark and says why.</p>
+  <section class="catches" id="catches">
+    <h2>What it catches</h2>
+    <p class="lead">{{RULE_COUNT}} rules in {{FAMILY_COUNT}} families. Open a family to see every rule in it, how strong the sign is, and whether it is rising or fading.</p>
+    <div class="families">
+{{FAMILIES}}
     </div>
-    <div class="loop" data-ui>
-      <div class="loop-belt">
-{{NEWS}}
+    <p class="after-list">The rules come from the public Wikipedia guide to the signs of AI writing and from the pattern lists of two open source projects. Words go out of fashion as models change, so the rules update themselves.</p>
+  </section>
+
+  <section class="news" id="news">
+    <div class="intro"><span class="label pink">Why Chisel</span>
+      <h2>Scores are accusing people.</h2>
+      <p>Closed AI detectors give a number and no reason. Writers, students and whole kinds of English have paid for it. Chisel quotes every mark and says why.</p></div>
+    <div class="rail hold"><div class="stories">
+{{STORIES}}
+    </div></div>
+    <details class="old" id="words"><summary>All {{WORD_COUNT}} words are older than ChatGPT{{CHEV}}</summary>
+      <p>First known use of each word, from the Merriam-Webster dictionary. An early date can be for an older meaning: to delve first meant to dig.</p>
+      <div class="dated">
+{{WORDS}}
+      </div>
+    </details>
+  </section>
+
+  <section class="proof" id="proof">
+    <h2>Do not take our word for&nbsp;it</h2>
+    <p class="rule-top">Words of Wikipedia from before 2022, checked by Chisel</p>
+    <p class="huge">{{WIKI_WORDS}}</p>
+    <p class="rule-end">{{WIKI_LINE}}</p>
+    <div class="pair">
+      <div class="bars"><h3>“Crucial” is older than ChatGPT</h3><p>Share of news passages from before 2022 that use it.</p>
+{{BARS}}
+      </div>
+      <div class="yours"><h3>Say it is normal for you, or show it</h3>
+        <p>Paste something you wrote before ChatGPT. Chisel looks for the marked words in it, and the ones you already used stop counting.</p>
+        <div><p id="mine-said" aria-live="polite">“delve” is marked</p><button class="btn white" type="button" id="mine" data-on="no">Normal for me</button><a class="btn ghost" href="/check/#own">Check my own writing</a></div>
       </div>
     </div>
+    <div class="english" id="english"><h3>Tested on {{KINDS_WORD}} kinds of English</h3>
+      <p>News written by people before 2022, from each place. Words that are ordinary there never count as a strong sign once you say which English is yours.</p>
+      <ul>{{KINDS}}</ul></div>
   </section>
 
-  <section class="cut" aria-labelledby="h-cut" data-state="before">
-    <div class="cut-copy reveal">
-      <h2 id="h-cut">Only safe cuts</h2>
-      <p>Chisel changes just what is mechanical, such as a showy verb or a tracking tag. Everything else stays yours to rewrite.</p>
-    </div>
-    <div class="cut-control" data-ui>
-      <p class="poster" aria-live="polite">The app <b id="verb">boasts</b> a fast checkout.</p>
-      <div class="segmented" role="group" aria-label="Show the sentence before or after the fix">
-        <button type="button" data-set="before" aria-pressed="true">Before</button>
-        <button type="button" data-set="after" aria-pressed="false">After</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="catches" id="catches" aria-labelledby="h-catches">
-    <div class="intro reveal">
-      <h2 id="h-catches">What it catches</h2>
-      <p>{{RULE_COUNT}} rules in six families, from pack {{PACK_VERSION}}. Open a family to see every rule in it, and whether it is rising or fading.</p>
-    </div>
-    <ul class="drops">
-{{CATCHES}}
-    </ul>
-    <p class="drops-note">The rules come from the public Wikipedia guide to the signs of AI writing and from the pattern lists of two open source projects. Words go out of fashion as models change, so the rules update themselves.</p>
-  </section>
-
-  <section class="strengths" id="strengths" aria-labelledby="h-strengths">
-    <div class="intro reveal">
-      <h2 id="h-strengths">Three strengths</h2>
-      <p>Not every mark deserves the same reaction. The darker the panel, the surer the sign.</p>
-    </div>
-    <div class="accordion reveal">
-      <article class="panel p1 open">
-        <h3><button type="button" aria-expanded="true">Unambiguous</button></h3>
-        <div class="body"><p>Words meant for the person who asked, a model refusing, the tracking tag a chat tool adds to a link. Cut them.</p><p class="example">“I hope this helps!”</p></div>
-      </article>
-      <article class="panel p2">
-        <h3><button type="button" aria-expanded="false">Strong</button></h3>
-        <div class="body"><p>A blank nobody filled in, a stock phrase that claims importance, an opinion given to unnamed experts. Rewrite with the specific fact.</p><p class="example">“serves as a testament to”</p></div>
-      </article>
-      <article class="panel p3">
-        <h3><button type="button" aria-expanded="false">Weak</button></h3>
-        <div class="body"><p>Habits people share with models. One is fine. A cluster of them is worth a second read.</p><p class="example">“not just a wallet, but a partner”</p></div>
-      </article>
-    </div>
-  </section>
-
-  <section class="limits" id="limits" aria-labelledby="h-limits">
-    <h2 id="h-limits" class="statement reveal">Chisel is not a way to beat detectors.</h2>
+  <section class="limits" id="limits"><div>
+    <h2>Chisel is not a way to beat detectors</h2>
     <div class="tiles">
-      <div class="tile reveal"><h3>No score</h3><p>It never says what share of a text is human. A sign is a reason to look, not proof of who wrote it.</p></div>
-      <div class="tile reveal"><h3>Good writing stays</h3><p>Correct grammar, formal words and a calm tone are not signs. Flagging them punishes careful writers.</p></div>
-      <div class="tile reveal"><h3>No fact checking</h3><p>It does not check that a claim or citation is true. <a href="https://assay.extrafemi.com">Assay</a> does that.</p></div>
-      <div class="tile reveal wide"><h3>Tested narrowly</h3><p>Every strong rule is run over writing from before 2022: Wikipedia, and news in six kinds of English. On 224 Wikipedia passages none showed a strong sign. Across 361 news articles no rule fired on more than 2% of any kind of English, apart from three rules on 1 of only 20 American articles. Email and sales copy are not measured.</p></div>
-      <div class="tile reveal"><h3>Misses unmeasured</h3><p>We do not yet know how many signs it misses. A clean result does not mean a person wrote it.</p></div>
+      <div><h3>No score</h3><p>It never says what share of a text is human. A sign is a reason to look, not proof of who wrote it.</p></div>
+      <div><h3>Good writing stays</h3><p>Correct grammar, formal words and a calm tone are not signs. Flagging them punishes careful writers.</p></div>
+      <div><h3>No fact checking</h3><p>It does not check that a claim or citation is true. <a href="https://assay.extrafemi.com" target="_blank" rel="noopener">Assay</a> does that.</p></div>
+      <div class="wide green"><h3>Tested narrowly</h3><p>{{TESTED}}</p></div>
+      <div class="pink"><h3>It misses a lot</h3><p>In our own test it marked 41 of 69 untouched AI answers, and only 1 of 69 after light editing. A clean result does not mean a person wrote it.</p></div>
+    </div>
+  </div></section>
+
+  <section class="insights" id="insights">
+    <div class="insights-head"><h2>Insights</h2><a class="btn line" href="/insights/">See all insights</a></div>
+    <div class="reads-grid">
+{{ESSAYS}}
+      <a class="read paper" href="https://research.extrafemi.com/read/chisel" target="_blank" rel="noopener"><span class="kick">Technical paper, December 2026</span><strong>Finding the signs of machine written prose in the open, without a score</strong><span>How Chisel was built, how it was tested, and what it cannot do.</span><b>Read the paper</b></a>
     </div>
   </section>
 
-  <section class="go" aria-labelledby="h-go">
-    <h2 id="h-go" class="reveal">Paste a draft. See every mark and the reason for it.</h2>
-    <a class="btn dark big" href="/check/">Check a draft</a>
-  </section>
+  <section class="last"><p>Keep the words that are&nbsp;yours</p><a class="btn" href="/check/">Check a draft</a></section>
 </main>
 
-{{FOOTER}}
+<footer>
+  <div class="foot">
+    <p class="tagline">A second look at your writing. The last word is yours.</p>
+    <nav aria-label="Use it"><p>Use it</p><a href="/check/">Check a draft</a><a href="/check/#own">Check my own writing</a><a href="/developers/">For developers</a></nav>
+    <nav aria-label="How it works"><p>How it works</p><a href="#how">Before and after</a><a href="#catches">What it catches</a><a href="#proof">Test results</a><a href="#limits">Limits</a></nav>
+    <nav aria-label="Insights"><p>Insights</p><a href="#news">Why it exists</a><a href="/insights/a-score-is-not-evidence/">A score is not evidence</a><a href="https://research.extrafemi.com/read/chisel" target="_blank" rel="noopener">Technical paper</a><a href="/insights/">All insights</a></nav>
+  </div>
+  <div class="small"><span>Open source under the MIT licence, from <a href="https://labs.extrafemi.com" target="_blank" rel="noopener">Extrafemi <i>Labs</i></a></span><span>Nothing you paste is sent anywhere</span></div>
+  <div class="giant" aria-hidden="true">Chisel</div>
+</footer>
 </body>
 </html>

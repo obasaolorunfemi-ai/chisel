@@ -2,6 +2,7 @@
    A flag is a reason to look. It says nothing about who wrote the text, and Chisel never gives a "human score". */
 import { DEFAULT_PACK } from './defaultpack.js';
 import { dismissedBy, type Dismissal } from './dismiss.js';
+import { stemOf, type OwnWriting } from './own.js';
 import { packInfo } from './pack.js';
 import { profileFindings } from './profile.js';
 import type { Finding, Report, Rule, RuleStatus, Rulepack, Severity, TextFormat } from './types.js';
@@ -31,6 +32,9 @@ export interface LintOptions {
   /** Marks this person has said are normal for them, from `createDismissals`. They are left out, and count towards nothing.
    *  Unambiguous signs cannot be dismissed. */
   dismissed?: readonly Dismissal[];
+  /** What this person's own earlier writing showed, from `learnFrom`. Its words and habits are still shown, but only as weak,
+   *  and never count towards a strong mark. Unambiguous signs are not affected. */
+  own?: OwnWriting | null;
 }
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -121,6 +125,9 @@ export function lint(text: string, opts: LintOptions = {}): Report {
   const noEscalate = new Set(chosen.flatMap((v) => v.noEscalate ?? []));
   const norm = (t: string) => t.toLowerCase().replace(/\s+/g, ' ');
 
+  const ownWords = new Set((opts.own?.words ?? []).map(stemOf));
+  const ownRules = new Set(opts.own?.rules ?? []);
+
   const isDismissed = dismissedBy(opts.dismissed);
   let dismissed = 0;
 
@@ -135,13 +142,15 @@ export function lint(text: string, opts: LintOptions = {}): Report {
     dismissed += all.length - spans.length;
     if (!spans.length) continue;
     let severity: Severity = rule.severity;
-    if (rule.escalate && !noEscalate.has(rule.id) && spans.length >= rule.escalate.at * thousands && RANK[rule.escalate.to] > RANK[severity]) severity = rule.escalate.to;
+    const habit = ownRules.has(rule.id) && severity !== 'unambiguous';
+    if (habit) severity = 'weak';
+    if (rule.escalate && !habit && !noEscalate.has(rule.id) && spans.length >= rule.escalate.at * thousands && RANK[rule.escalate.to] > RANK[severity]) severity = rule.escalate.to;
     for (const s of spans) {
       const where = at(s.start);
       findings.push({
         origin: 'rule', ruleId: rule.id, group: rule.group, sign: rule.sign, severity, status: rule.status,
         start: s.start, end: s.end, text: source.slice(s.start, s.end), line: where.line, column: where.column,
-        message: rule.message, fixable: !!rule.fix,
+        message: habit ? `${rule.message} You do this in your own earlier writing too, so it does not count as a strong sign here.` : rule.message, fixable: !!rule.fix,
       });
     }
   }
@@ -149,11 +158,17 @@ export function lint(text: string, opts: LintOptions = {}): Report {
   // AI vocabulary only means something in numbers: a few distinct words close together. Below that the hits stay weak.
   // A word that is ordinary in the writer's kind of English is shown, says so, and is left out of the count.
   const allVocab = findings.filter((f) => f.group === 'AI vocabulary');
+  const yours = (f: Finding) => ownRules.has(f.ruleId) || ownWords.has(stemOf(f.text));
   for (const f of allVocab) {
+    if (yours(f)) {
+      f.severity = 'weak';
+      if (!ownRules.has(f.ruleId)) f.message = `${f.message} You use this word in your own earlier writing, so it does not count towards a strong mark here.`;
+      continue;
+    }
     const where = ordinary.get(norm(f.text));
     if (where) { f.severity = 'weak'; f.message = `${f.message} It is an ordinary word in ${where}, so it does not count towards a strong mark here.`; }
   }
-  const vocab = allVocab.filter((f) => !ordinary.has(norm(f.text)));
+  const vocab = allVocab.filter((f) => !yours(f) && !ordinary.has(norm(f.text)));
   const distinctWords = new Set(vocab.map((f) => norm(f.text)));
   const perThousand = words ? Math.round((vocab.length / words) * 10000) / 10 : 0;
   if (distinctWords.size >= 3 && perThousand >= 6) {

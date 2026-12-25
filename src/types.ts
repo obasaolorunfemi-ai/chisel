@@ -63,6 +63,10 @@ export interface Variety {
   noEscalate?: string[];
   /** How the list was found: the measurement, and any published account. */
   evidence: string;
+  /** How many passages of human writing from before 2022 were measured. */
+  passages?: number;
+  /** In how many of those passages each AI vocabulary word was found. Words found in none are left out. */
+  seen?: Record<string, number>;
 }
 
 export interface Finding {

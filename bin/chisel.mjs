@@ -8,18 +8,19 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { createRequire } from 'node:module';
-import { lint, applyFixes, DEFAULT_PACK, packInfo, loadStored, refreshPack, OFFICIAL_PACK_URL, NO_LONG_DASHES, mergeProfiles } from '../dist/index.js';
+import { lint, applyFixes, DEFAULT_PACK, packInfo, loadStored, refreshPack, OFFICIAL_PACK_URL, NO_LONG_DASHES, mergeProfiles, learnFrom } from '../dist/index.js';
 import { fileStorage } from '../dist/node.js';
 
 const pkg = createRequire(import.meta.url)('../package.json');
 const HELP = `chisel ${pkg.version}: a plain writing linter for AI assisted text
 
-  chisel lint FILE... [--format plain|markdown] [--profile FILE] [--variety NAME] [--no-long-dashes] [--as-of YYYY-MM] [--include STATUS,...] [--offline] [--fix] [--json]
+  chisel lint FILE... [--format plain|markdown] [--profile FILE] [--variety NAME] [--own FILE] [--no-long-dashes] [--as-of YYYY-MM] [--include STATUS,...] [--offline] [--fix] [--json]
   chisel pack
   chisel update
 
   --format     markdown (default) allows Markdown marks; plain flags them
   --variety    the kind of English the text is in, such as nigerian (see chisel pack). Its ordinary words stay marked but never count towards a strong mark
+  --own        something the same person wrote before, at least 150 words. Words and habits found in it never count towards a strong mark. It is read on this machine and not kept
   --profile    "marketing" (the built in marketing and fintech style), "american" (wording American readers may find unusual; advice only), or a JSON house style: {"name":"...","banned":["..."],"constructions":[{"id":"...","pattern":"...","max":1}]}
   --as-of      skip signs that did not exist yet at that month, to lint old text
   --include    also apply rules with these statuses (retired, candidate)
@@ -35,7 +36,7 @@ Exit code: 0 nothing strong found, 1 signs found, 2 could not run.`;
 const die = (m) => { console.error(`chisel: ${m}`); process.exit(2); };
 let args;
 try {
-  args = parseArgs({ allowPositionals: true, options: { format: { type: 'string' }, variety: { type: 'string' }, profile: { type: 'string' }, 'as-of': { type: 'string' }, include: { type: 'string' }, json: { type: 'boolean' }, offline: { type: 'boolean' }, 'no-long-dashes': { type: 'boolean' }, fix: { type: 'boolean' }, help: { type: 'boolean' }, version: { type: 'boolean' } } });
+  args = parseArgs({ allowPositionals: true, options: { format: { type: 'string' }, variety: { type: 'string' }, own: { type: 'string' }, profile: { type: 'string' }, 'as-of': { type: 'string' }, include: { type: 'string' }, json: { type: 'boolean' }, offline: { type: 'boolean' }, 'no-long-dashes': { type: 'boolean' }, fix: { type: 'boolean' }, help: { type: 'boolean' }, version: { type: 'boolean' } } });
 } catch (e) { die(e.message); }
 const { values: v, positionals: [cmd, ...files] } = args;
 if (v.version) { console.log(pkg.version); process.exit(0); }
@@ -62,7 +63,7 @@ if (cmd === 'pack') {
   const i = packInfo(pack);
   if (v.json) console.log(JSON.stringify({ ...i, sources: pack.sources, attribution: pack.attribution, caveats: pack.caveats }, null, 2));
   else {
-    const kinds = Object.entries(pack.varieties ?? {}).map(([id, x]) => `  ${id.padEnd(10)} ${x.name}: ${x.words.length} words`).join('\n');
+    const kinds = Object.entries(pack.varieties ?? {}).map(([id, x]) => `  ${id.padEnd(14)} ${x.name}: ${x.words.length} words`).join('\n');
     console.log(`${i.name} ${i.version}: ${i.rules} rules, built ${i.generatedAt.slice(0, 10)} (${i.ageDays} days ago${i.stale ? ', stale' : ''})\n${i.hash}\n\n${kinds ? `Kinds of English measured (--variety):\n${kinds}\n\n` : ''}${pack.attribution}\n\n${pack.caveats.map((c) => `  ${c}`).join('\n')}`);
   }
   process.exit(0);
@@ -78,7 +79,9 @@ else if (v.profile) { try { profile = JSON.parse(read(v.profile)); } catch (e) {
 if (v['no-long-dashes']) profile = mergeProfiles(profile?.name ?? 'house', profile ?? { name: 'house' }, { name: 'house', constructions: [NO_LONG_DASHES] });
 const { pack, updated } = await currentPack();
 if (updated) console.error(`chisel: rules updated to ${pack.version}`);
-const opts = { pack, format: v.format === 'plain' ? 'plain' : 'markdown', profile, variety: v.variety ? v.variety.split(',') : undefined, asOf: v['as-of'], include: v.include ? ['rising', 'active', 'fading', ...v.include.split(',')] : undefined };
+let own;
+if (v.own) { const r = learnFrom(read(v.own), { pack }); if (!r.ok) die(`${v.own}: ${r.problem}`); own = r.own; }
+const opts = { pack, own, format: v.format === 'plain' ? 'plain' : 'markdown', profile, variety: v.variety ? v.variety.split(',') : undefined, asOf: v['as-of'], include: v.include ? ['rising', 'active', 'fading', ...v.include.split(',')] : undefined };
 
 let bad = false;
 const out = [];
