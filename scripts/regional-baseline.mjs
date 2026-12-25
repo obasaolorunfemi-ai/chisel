@@ -44,7 +44,7 @@ export const SOURCES = [
   { variety: 'zambian', name: 'Lusaka Times', prefix: 'lusakatimes.com/2019/', article: /^https?:\/\/(?:www\.)?lusakatimes\.com\/20(?:1[89]|2[01])\/\d\d\/\d\d\/[a-z0-9]+(?:-[a-z0-9]+){3,}\/?$/ },
   { variety: 'ugandan', name: 'The Independent (Uganda)', prefix: 'independent.co.ug/', article: /^https?:\/\/(?:www\.)?independent\.co\.ug\/[a-z0-9]+(?:-[a-z0-9]+){4,}\/?$/ },
   { variety: 'ugandan', name: 'Daily Monitor', prefix: 'monitor.co.ug/uganda/news/national/', article: /^https?:\/\/(?:www\.)?monitor\.co\.ug\/uganda\/news\/national\/[a-z0-9]+(?:-[a-z0-9]+){3,}-\d{5,}\/?$/ },
-  { variety: 'tanzanian', name: 'The Citizen (Tanzania)', prefix: 'thecitizen.co.tz/tanzania/news/national/', article: /^https?:\/\/(?:www\.)?thecitizen\.co\.tz\/tanzania\/news\/national\/[a-z0-9]+(?:-[a-z0-9]+){3,}-\d{5,}\/?$/ },
+  { variety: 'tanzanian', name: 'The Citizen (Tanzania)', prefix: 'thecitizen.co.tz/news/', article: /^https?:\/\/(?:www\.)?thecitizen\.co\.tz\/news\/[A-Za-z0-9/-]*[A-Za-z0-9]+(?:-[A-Za-z0-9]+){3,}[a-z0-9/-]*(?:\/index\.html)?$/ },
   { variety: 'sierraleonean', name: 'Sierra Leone Telegraph', prefix: 'thesierraleonetelegraph.com/', article: /^https?:\/\/(?:www\.)?thesierraleonetelegraph\.com\/[a-z0-9]+(?:-[a-z0-9]+){4,}\/?$/ },
   { variety: 'pakistani', name: 'Dawn', prefix: 'dawn.com/news/14', article: /^https?:\/\/(?:www\.)?dawn\.com\/news\/\d{7}(?:\/[a-z0-9-]{15,})\/?$/ },
   { variety: 'pakistani', name: 'The Express Tribune', prefix: 'tribune.com.pk/story/2', article: /^https?:\/\/(?:www\.)?tribune\.com\.pk\/story\/\d{6,}\/[a-z0-9-]{20,}\/?$/ },

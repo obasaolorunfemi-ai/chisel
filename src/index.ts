@@ -10,7 +10,7 @@ export { judge, judgePrompt, locate, JUDGE_SIGNS, type Model, type JudgeResult, 
 export { applyFixes, rewrite, factsPreserved, factsOf, type RewriteResult, type AppliedFix, type Preservation } from './fix.js';
 export { verifyPack, validatePack, hashPack, canonical, packInfo, refreshPack, loadStored, type PackStorage, type RefreshResult } from './pack.js';
 export { profileFindings, mergeProfiles, type Profile, type ProfileConstruction } from './profile.js';
-export { marketingStyle, MARKETING_BANNED, NO_LONG_DASHES, americanReaders, type MarketingStyleOptions, type AmericanReadersOptions } from './styles.js';
+export { marketingStyle, MARKETING_BANNED, NO_LONG_DASHES, americanReaders, punctuationCheck, type MarketingStyleOptions, type AmericanReadersOptions } from './styles.js';
 export { createDismissals, dismissalFor, type Dismissal, type DismissalStorage } from './dismiss.js';
 export { learnFrom, parseOwn, usedBefore, MIN_OWN_WORDS, type OwnWriting, type OwnWritingResult } from './own.js';
 export { DEFAULT_PACK };

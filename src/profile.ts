@@ -13,6 +13,8 @@ export interface ProfileConstruction {
   sign?: string;
   /** How the finding counts. Default strong, so a broken house rule fails the check. Advice that should not fail it uses weak. */
   severity?: Severity;
+  /** Read capitals as capitals. By default a pattern matches both. */
+  caseSensitive?: boolean;
 }
 export interface Profile {
   name: string;
@@ -59,7 +61,7 @@ export function profileFindings(text: string, profile: Profile, at: (offset: num
     for (let m = re.exec(text); m; m = re.exec(text)) push(`banned:${phrase.trim().toLowerCase()}`, `Banned by the ${profile.name} style`, `"${phrase.trim()}" is on this style's banned list.`, m.index, m.index + m[0].length);
   }
   for (const c of profile.constructions ?? []) {
-    const re = new RegExp(c.pattern, 'giu');
+    const re = new RegExp(c.pattern, c.caseSensitive ? 'gu' : 'giu');
     const max = c.max ?? 0;
     let n = 0;
     for (let m = re.exec(text); m; m = re.exec(text)) {

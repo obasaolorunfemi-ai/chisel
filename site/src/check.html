@@ -1,5 +1,5 @@
 {{HEAD}}
-<body class="checker">
+<body>
 {{HEADER}}
 
 <main id="main">
@@ -9,13 +9,13 @@
   </section>
 
   <div class="desk" data-ui>
-    <section class="sheet write" aria-labelledby="h-write">
-      <div class="sheet-head">
+    <section class="pane write" aria-labelledby="h-write">
+      <div class="pane-head">
         <h2 id="h-write"><span class="step">1</span> Your writing</h2>
         <div class="tools">
-          <button type="button" class="btn quiet small" id="sample">Use the example</button>
-          <label class="btn quiet small file">Open a text file<input type="file" id="file" accept=".txt,.md,.markdown,text/plain,text/markdown"></label>
-          <button type="button" class="btn quiet small" id="clear">Clear</button>
+          <button type="button" class="btn line slim" id="sample">Use the example</button>
+          <label class="btn line slim file">Open a text file<input type="file" id="file" accept=".txt,.md,.markdown,text/plain,text/markdown"></label>
+          <button type="button" class="btn line slim" id="clear">Clear</button>
         </div>
       </div>
       <label for="draft" class="sr">Your writing</label>
@@ -33,24 +33,24 @@
           <label for="own-text" class="sr">Something you wrote before</label>
           <textarea id="own-text" rows="6" placeholder="Paste your earlier writing here."></textarea>
           <div class="tools">
-            <button type="button" class="btn small learn" id="own-learn">Read my writing</button>
-            <label class="btn small file">Open a text file<input type="file" id="own-file" accept=".txt,.md,.markdown,text/plain,text/markdown"></label>
-            <button type="button" class="btn small" id="own-forget" hidden>Forget it</button>
+            <button type="button" class="btn slim" id="own-learn">Read my writing</button>
+            <label class="btn line slim file">Open a text file<input type="file" id="own-file" accept=".txt,.md,.markdown,text/plain,text/markdown"></label>
+            <button type="button" class="btn line slim" id="own-forget" hidden>Forget it</button>
           </div>
           <p class="meta" id="own-said" role="status"></p>
           <p id="own-found"></p>
         </div>
       </details>
       <details class="drop settings">
-        <summary><strong>What to look for</strong><span>All six families are on. Add a house style if you write for one.</span></summary>
+        <summary><strong>What to look for</strong><span>All {{FAMILY_COUNT}} families are on, and so is missing punctuation. Add a house style if you write for one.</span></summary>
         <ul class="switches">
 {{SWITCHES}}
         </ul>
       </details>
     </section>
 
-    <section class="sheet result" aria-labelledby="h-result">
-      <div class="sheet-head">
+    <section class="pane result" aria-labelledby="h-result">
+      <div class="pane-head">
         <h2 id="h-result"><span class="step">2</span> What Chisel found</h2>
       </div>
       <p id="summary" class="summary" role="status"></p>
@@ -62,16 +62,16 @@
       <div id="marked" class="marked" tabindex="0" aria-label="Your writing with signs marked. Select a mark to see why."></div>
       <div class="controls">
         <button type="button" id="fix" class="btn">Apply the safe fixes</button>
-        <button type="button" id="restore" class="btn quiet" hidden>Undo</button>
-        <button type="button" id="copy-text" class="btn quiet">Copy my writing</button>
+        <button type="button" id="restore" class="btn line" hidden>Undo</button>
+        <button type="button" id="copy-text" class="btn line">Copy my writing</button>
       </div>
       <p class="meta" id="copied" role="status"></p>
     </section>
 
-    <noscript><p class="sheet">The check runs in your browser, so it needs JavaScript switched on.</p></noscript>
+    <noscript><p class="pane">The check runs in your browser, so it needs JavaScript switched on.</p></noscript>
 
-    <section class="sheet why" aria-labelledby="h-why">
-      <div class="sheet-head">
+    <section class="pane reasons" aria-labelledby="h-why">
+      <div class="pane-head">
         <h2 id="h-why" tabindex="-1"><span class="step">3</span> Why each part is marked</h2>
         <p class="meta">Select a mark in your writing to jump to its reason. If the wording is normal for you, say so and it will not be marked again.</p>
       </div>
@@ -80,19 +80,19 @@
       <details class="drop settings" id="mine" hidden>
         <summary><strong>Normal for me</strong><span id="mine-count"></span></summary>
         <ul class="mine-list" id="mine-list"></ul>
-        <p class="mine-all"><button type="button" class="btn small" id="mine-clear">Forget them all</button></p>
+        <p class="mine-all"><button type="button" class="btn line slim" id="mine-clear">Forget them all</button></p>
       </details>
     </section>
   </div>
 
-  <section class="mind" aria-labelledby="h-mind">
+  <section class="limits" aria-labelledby="h-mind"><div>
     <h2 id="h-mind">Before you act on a mark</h2>
     <div class="tiles">
-      <div class="tile"><h3>A mark is not proof</h3><p>People write these phrases too. A mark says the wording is worth another look, never who wrote it.</p></div>
-      <div class="tile"><h3>Fix the point, not only the word</h3><p>A stock phrase often hides a missing fact. Put the fact in, and the phrase goes by itself.</p></div>
-      <div class="tile"><h3>No score, on purpose</h3><p>Chisel never gives a percentage. Scores without reasons are how people get wrongly accused.</p></div>
+      <div><h3>A mark is not proof</h3><p>People write these phrases too. A mark says the wording is worth another look, never who wrote it.</p></div>
+      <div><h3>Fix the point, not only the word</h3><p>A stock phrase often hides a missing fact. Put the fact in, and the phrase goes by itself.</p></div>
+      <div><h3>No score, on purpose</h3><p>Chisel never gives a percentage. Scores without reasons are how people get wrongly accused.</p></div>
     </div>
-  </section>
+  </div></section>
 </main>
 
 {{FOOTER}}

@@ -4,7 +4,18 @@
 
 **Check against your own writing.** `learnFrom(text)` reads something the same person wrote before and returns the listed words and habits found in it. Pass that to `lint(text, { own })`, or use `--own FILE`, and they still show but never count towards a strong mark. Only list words and rule ids are kept, never the writing. It needs at least 150 words, refuses writing with chat leftovers in it, and never excuses an unambiguous sign. The checker at chisel.extrafemi.com/check/ has a panel for it.
 
+**Missing punctuation.** `punctuationCheck()` and `--profile punctuation` mark a paragraph with no full stop, a very long sentence with no pause, a missing comma after an opener, a missing apostrophe, a missing space after a comma or full stop, and a question with no question mark. Every mark is weak and says it is a slip, not a sign of AI. It is off unless you ask for it. The checker on the site has it on, with a switch.
+
+- A profile construction may be `caseSensitive`.
+- A sentence break fix no longer leaves a stray space before a double hyphen.
+- `packs/words.json` lists the vocabulary words with the year each was first used. The weekly job keeps it in step with the rules, and it is served at chisel.extrafemi.com/words.json.
+
 **Where a word was used before ChatGPT.** Each measured kind of English now carries how many passages were read and how many had each listed word. `usedBefore(word)` looks it up, and the checker shows it under a mark.
+
+## Pack 2026.12.25.2 (2026-12-25)
+
+- The em dash rule now catches the dash in every position: with or without spaces, after a quote or bracket, at the end of a line, and written as a spaced en dash or two hyphens. It used to need a space on both sides.
+- It stays weak. In the news from before 2022 that Chisel measures against, 25% of American and 10% of Indian articles used three or more in 1,000 words, against 7% of the AI answers in the benchmark. A dash alone cannot tell a person from a model. `scripts/dashes.mjs` repeats the count.
 
 ## Pack 2026.12.25 (2026-12-25)
 

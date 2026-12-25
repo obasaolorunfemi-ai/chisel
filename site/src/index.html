@@ -1,23 +1,8 @@
 {{HEAD}}
 <body>
-<a class="skip" href="#top">Skip to the content</a>
-<header class="top">
-  <a class="brand" href="/"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V10L10 2h12v20z"/></svg>Chisel</a>
-  <nav class="links" aria-label="Main">
-{{MENUS}}
-    <a href="/developers/">Developers</a>
-  </nav>
-  <div class="ends">
-    <a class="btn" href="/check/">Check a draft</a>
-    <details class="burger"><summary aria-label="Menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path class="lines" d="M0 1h20M0 7h20M0 13h20"/><path class="cross" d="M3 0l14 14M17 0 3 14"/></svg></summary>
-      <nav class="sheet" aria-label="Menu">
-{{SHEET}}
-      </nav>
-    </details>
-  </div>
-</header>
+{{HEADER}}
 
-<main id="top">
+<main id="main">
   <section class="hero">
     <div>
       <h1>Your English is not a mistake</h1>
@@ -67,7 +52,7 @@
     <div class="families">
 {{FAMILIES}}
     </div>
-    <p class="after-list">The rules come from the public Wikipedia guide to the signs of AI writing and from the pattern lists of two open source projects. Words go out of fashion as models change, so the rules update themselves.</p>
+    <p class="after-list">The rules come from the public Wikipedia guide to the signs of AI writing and from the pattern lists of two open source projects. Words go out of fashion as models change, so the rules update themselves. The checker also points out missing punctuation. That is help with your writing, not a sign of AI.</p>
   </section>
 
   <section class="news" id="news">
@@ -77,13 +62,17 @@
     <div class="rail hold"><div class="stories">
 {{STORIES}}
     </div></div>
-    <details class="old" id="words"><summary>All {{WORD_COUNT}} words are older than ChatGPT{{CHEV}}</summary>
-      <p>First known use of each word, from the Merriam-Webster dictionary. An early date can be for an older meaning: to delve first meant to dig.</p>
-      <div class="dated">
-{{WORDS}}
-      </div>
-    </details>
+    <p class="more"><a class="btn white" href="/words/">See how old the words are</a></p>
   </section>
+
+  <section class="sold" id="sold"><div>
+    <h2>Scholars’ work was sold to train&nbsp;AI</h2>
+    <p class="lead">Careful academic prose is part of what these models learned to write. Now people who write like that get flagged. This is what has been reported:</p>
+    <div class="tiles">
+{{SOLD}}
+    </div>
+    <p class="sold-note">Publishers have not listed every title they licensed, and some of these deals cover books, not journals. <a href="/insights/a-score-is-not-evidence/#the-academic-side-research-sold-for-training">Read the evidence, deal by deal</a></p>
+  </div></section>
 
   <section class="proof" id="proof">
     <h2>Do not take our word for&nbsp;it</h2>
@@ -119,22 +108,12 @@
     <div class="insights-head"><h2>Insights</h2><a class="btn line" href="/insights/">See all insights</a></div>
     <div class="reads-grid">
 {{ESSAYS}}
-      <a class="read paper" href="https://research.extrafemi.com/read/chisel" target="_blank" rel="noopener"><span class="kick">Technical paper, December 2026</span><strong>Finding the signs of machine written prose in the open, without a score</strong><span>How Chisel was built, how it was tested, and what it cannot do.</span><b>Read the paper</b></a>
     </div>
   </section>
 
   <section class="last"><p>Keep the words that are&nbsp;yours</p><a class="btn" href="/check/">Check a draft</a></section>
 </main>
 
-<footer>
-  <div class="foot">
-    <p class="tagline">A second look at your writing. The last word is yours.</p>
-    <nav aria-label="Use it"><p>Use it</p><a href="/check/">Check a draft</a><a href="/check/#own">Check my own writing</a><a href="/developers/">For developers</a></nav>
-    <nav aria-label="How it works"><p>How it works</p><a href="#how">Before and after</a><a href="#catches">What it catches</a><a href="#proof">Test results</a><a href="#limits">Limits</a></nav>
-    <nav aria-label="Insights"><p>Insights</p><a href="#news">Why it exists</a><a href="/insights/a-score-is-not-evidence/">A score is not evidence</a><a href="https://research.extrafemi.com/read/chisel" target="_blank" rel="noopener">Technical paper</a><a href="/insights/">All insights</a></nav>
-  </div>
-  <div class="small"><span>Open source under the MIT licence, from <a href="https://labs.extrafemi.com" target="_blank" rel="noopener">Extrafemi <i>Labs</i></a></span><span>Nothing you paste is sent anywhere</span></div>
-  <div class="giant" aria-hidden="true">Chisel</div>
-</footer>
+{{FOOTER}}
 </body>
 </html>

@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "chisel-default",
-  "version": "2026.12.25",
-  "generatedAt": "2026-12-25T16:30:00.000Z",
+  "version": "2026.12.25.2",
+  "generatedAt": "2026-12-25T16:58:00.000Z",
   "sources": [
     {
       "name": "Wikipedia: Signs of AI writing",
@@ -892,10 +892,13 @@
     {
       "id": "spaced-em-dash",
       "group": "punctuation",
-      "sign": "Long dashes joining parts of a sentence",
+      "sign": "Em dashes, the long dashes that join parts of a sentence",
       "kind": "pattern",
       "match": [
-        "(?<=[\\p{L}\\p{N})\\]\"'’”%])[ \\t]?—[ \\t]?(?=[\\p{L}\\p{N}(\"'‘“$€£₦])"
+        "(?<=[\\p{L}\\p{N})\\]\"'’”%*_.,!?…])[ \\t]?—[ \\t]?(?=[^\\s|—])",
+        "(?<=[\\p{L}\\p{N})\\]\"'’”%*_.,!?…])[ \\t]?—(?=[ \\t]*(?:\\n|$))",
+        "(?<=[\\p{L}\\p{N})\\]\"'’”%]) – (?=[\\p{L}(\"'‘“])",
+        "(?<=[\\p{L})\\]\"'’”%])[ \\t]?--[ \\t]?(?=[\\p{L}(\"'‘“])"
       ],
       "severity": "weak",
       "status": "fading",
@@ -903,7 +906,7 @@
         "from": "2022-11",
         "to": "2026-09"
       },
-      "message": "A long dash. A common sign until about September 2026, when newer models were tuned to avoid it, so one says little. A comma or a full stop usually reads better.",
+      "message": "An em dash, the long dash. AI answers use it a lot, but so did newspapers before ChatGPT, so it never counts as proof. A comma or a full stop usually reads better.",
       "source": {
         "name": "Wikipedia: Signs of AI writing",
         "section": "Historical indicators: Overuse of em dashes",
@@ -916,7 +919,11 @@
           " — ": ", ",
           "—": ", ",
           "— ": ", ",
-          " —": ", "
+          " —": ", ",
+          " – ": ", ",
+          " -- ": ", ",
+          "--": ", ",
+          " --": ", "
         }
       }
     },
@@ -1470,5 +1477,5 @@
       "evidence": "Measured 2026-12-25 on 92 passages from 88 news articles (2018 to 2021) in TheCable, The Guardian Nigeria, Premium Times, Nairametrics. Ordinary there: \"robust\" in 5.4%, \"crucial\" in 3.3%."
     }
   },
-  "hash": "sha256:fd599c9ff6da165d67daac92fe7d56012a0df58e907e95a2654168456c71fe39"
+  "hash": "sha256:094908819a666ac516d4cfe33d695b4805cb480ac21e8038d9d770e695a4a036"
 }

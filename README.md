@@ -101,6 +101,14 @@ A kind of English the pack has not measured gives a note and changes nothing. Wi
 
 A word is ordinary when it is in at least 3% of that kind of English's passages. The lists come from measurement, not from a guess about who writes how: news from before 2022, captured by the Internet Archive, run through every rule (`scripts/regional-baseline.mjs`, `scripts/varieties.mjs`). [docs/varieties.md](docs/varieties.md) has the numbers.
 
+## Missing punctuation
+
+`punctuationCheck()` (`--profile punctuation`) marks likely slips: a paragraph with no full stop, a very long sentence with no pause, a missing comma after an opener, a missing apostrophe or space, a question with no question mark. Every mark is weak. A slip is not a sign of AI, and each message says so.
+
+```js
+lint(draft, { profile: punctuationCheck() });
+```
+
 ## Check against your own writing
 
 "Normal for me" takes the writer's word for it. This looks at evidence: something the same person wrote before.

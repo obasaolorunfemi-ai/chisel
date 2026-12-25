@@ -10,15 +10,29 @@ export const INSIGHTS = [
     title: 'A score is not evidence',
     date: '23 December 2026',
     kicker: 'Essay',
+    cardDate: '23, December, 2026',
+    research: 'https://research.extrafemi.com/read/a-score-is-not-evidence',
     summary: 'Detectors answer “did a machine write this?” with a number, and people are judged on it. The record since 2023, what goes wrong, who pays, and what a linter that quotes its reasons can and cannot do.',
     seoTitle: 'A score is not evidence: why AI detectors flag human writing',
     description: 'Why AI detectors such as Pangram flag human writing, why second language and African English writers pay most, and what to check instead.',
     published: '2026-12-23',
-    modified: '2026-12-23',
-    author: 'Olorunfemi Obasa',
+    modified: '2026-12-25',
+    authors: [{ name: 'Olorunfemi Obasa', degree: 'MBA' }, { name: 'Precious Olusegun', degree: 'PhD' }],
     tags: ['AI detectors', 'AI detection false positives', 'Pangram', 'Turnitin', 'academic integrity', 'Nigerian English', 'African English', 'second language writers', 'AI training data', 'linter'],
   },
 ];
+
+/** The technical paper lives on Extrafemi Research and is listed here beside the essays. */
+export const PAPER = {
+  title: 'Finding the signs of machine written prose in the open, without a score',
+  summary: 'How Chisel was built, how it was tested, and what it cannot do.',
+  kicker: 'Technical paper',
+  cardDate: 'December, 2026',
+  research: 'https://research.extrafemi.com/read/chisel',
+  number: 'Paper No. 26-012',
+  authors: [{ name: 'Olorunfemi Obasa', degree: 'MBA' }, { name: 'Precious Olusegun', degree: 'PhD' }],
+};
+export const byline = (x) => x.authors.map((a) => `${a.name}, ${a.degree}`).join(' and ');
 
 const inline = (s) => esc(s)
   .replace(/`([^`]+)`/g, '<code>$1</code>')
@@ -120,7 +134,7 @@ ${r.outcome ? `<p class="tl-out"><span>Outcome</span> ${inline(r.outcome)}</p>` 
 </div>
 </li>`;
   return `<div class="timeline">
-<div class="tl-bar">${legend}<div class="tl-nav"><button type="button" class="tl-btn tl-play" aria-pressed="false" aria-label="Pause the timeline">Pause</button><button type="button" class="tl-btn" data-tl="-1" aria-label="Earlier entries">&larr;</button><button type="button" class="tl-btn" data-tl="1" aria-label="Later entries">&rarr;</button></div></div>
+${legend}
 <ol class="tl-track" tabindex="0" aria-label="Timeline, ${rows[0].year} to ${rows.at(-1).year}, oldest first">${rows.map(entry).join('\n')}</ol>
 </div>`;
 }

@@ -1,4 +1,5 @@
 // The home page: the changing word on the card, the menus and the small demo. Everything reads without it.
+import '/menu.js';
 import { WORDS, sizeOf } from '/words.js';
 
 const $ = (id) => document.getElementById(id);
@@ -32,21 +33,8 @@ const start = () => { clearTimeout(timer); card.classList.remove('no-word', 'no-
 still.addEventListener('change', start);
 start();
 
-// The menus are native dropdowns. Here they close each other, and close on Escape, on a click elsewhere, and once a link is chosen.
-const menus = [...document.querySelectorAll('.top details')];
-const close = (except) => menus.forEach((m) => { if (m !== except) m.open = false; });
-menus.forEach((m) => m.addEventListener('toggle', () => { if (m.open) close(m); }));
-document.addEventListener('click', (e) => { if (!e.target.closest('.top details') || e.target.closest('.top details a')) close(); });
-document.addEventListener('keydown', (e) => {
-  const open = e.key === 'Escape' && menus.find((m) => m.open);
-  if (open) { close(); open.querySelector('summary').focus(); }
-});
-
-// A link to the list of words opens it.
-const openWords = () => { if (location.hash === '#words') { $('words').open = true; $('words').scrollIntoView(); } };
-addEventListener('hashchange', openWords);
-document.addEventListener('click', (e) => { if (e.target.closest('a[href="#words"]')) $('words').open = true; });
-openWords();
+// The list of words has a page of its own now. Old links to it still work.
+if (location.hash === '#words') location.replace('/words/');
 
 // "Normal for me", shown on one word.
 const mine = $('mine');

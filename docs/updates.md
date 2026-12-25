@@ -32,6 +32,10 @@ Anyone can edit Wikipedia, so the job is limited on purpose:
 
 Expect most weeks to add nothing. The guide changes slowly. A person can refuse a phrase for good by listing it under `refused` in `packs/auto.json`.
 
+## The list of words and their ages
+
+`packs/words.json` holds the words on chisel.extrafemi.com/words/. The same weekly job runs `scripts/word-list.mjs`. A single word that has joined a vocabulary rule is added if it appears in the human baseline from before 2022, and it is shown as "before 2022" until a person reads its first known use in a dictionary and adds the year. A word that no rule lists any more is removed. The site reads the list from the main branch, so no release or deploy is needed.
+
 ## Rules written by hand
 
 Anything that can count as strong, or that changes your text, is written by a person in `packs/default.src.mjs`. Before it ships it is run over the human baseline (`node scripts/baseline.mjs`). A strong or unambiguous sign that fires on more than 2 percent of passages of about 1,500 words is made weak. A weak sign that becomes strong when repeated needs that many hits per 1,000 words, so a long document is not punished for being long.

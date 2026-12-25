@@ -128,3 +128,36 @@ export function americanReaders(o: AmericanReadersOptions = {}): Profile {
     })),
   };
 }
+
+/* Missing punctuation. This is help with the writing and nothing more: people leave out full stops and commas, and models almost never do,
+   so a finding here is no sign of AI. That is why it is a style you ask for and not a rule in the pack, and why every finding is weak. */
+const W = "[\\p{L}\\p{N}'’\\-]+";
+const STARTS = '(?<=^|\\n|[.!?]["”’)]?\\s)';
+const SUBJECT = '(?:I|we|they|he|she|it|the|this|these|those|there|our|my|his|her|their)';
+const PUNCTUATION: Omit<ProfileConstruction, 'max' | 'severity'>[] = [
+  // The last word of a paragraph of ten words or more, unless it is a list entry or an address. Shorter lines are usually headings.
+  { id: 'no-end', sign: 'No full stop at the end', caseSensitive: true,
+    pattern: `(?<=[ \\t][("“‘]?)[\\p{L}\\p{N}]${W.replace('+', '*')}(?=[ \\t]*(?:\\n[ \\t]*\\n|\\n?\\s*$))(?<=(?:\\S+[ \\t]+){9}\\S+)(?<!(?:^|\\n)[ \\t]*(?:[-*+•#>|]|\\d+[.)])[^\\n]*)`,
+    message: 'This paragraph stops without a full stop, a question mark or an exclamation mark.' },
+  // The fortieth word in a row with nothing between them. One mark for each stretch.
+  { id: 'run-on', sign: 'Forty words with no punctuation', caseSensitive: true,
+    pattern: `(?<=(?:^|[^\\p{L}\\p{N}'’\\- \\t])[ \\t]*(?:${W}[ \\t]+){39})${W}`,
+    message: 'Forty words have gone by with no comma or full stop. Find where one thought ends, and stop there.' },
+  { id: 'opener-comma', sign: 'No comma after an opening word', caseSensitive: true,
+    pattern: `${STARTS}(?:However|Therefore|Moreover|Furthermore|Meanwhile|Nevertheless|Consequently|Unfortunately|Fortunately|In addition|For example|For instance|As a result|On the other hand|In conclusion|In fact)(?= ${SUBJECT} )`,
+    message: 'An opening word or phrase like this usually takes a comma after it.' },
+  { id: 'apostrophe', sign: 'A missing apostrophe',
+    pattern: `(?<![\\p{L}\\p{N}@#./'’_-])(?:dont|didnt|doesnt|isnt|wasnt|arent|werent|cant|couldnt|wouldnt|shouldnt|havent|hasnt|hadnt|ive|youre|theyre|weve|thats|whats|theres)(?![\\p{L}\\p{N}@/'’_-]|\\.\\p{L})`,
+    message: 'This word is missing its apostrophe.' },
+  { id: 'no-space', sign: 'No space after a full stop or comma', caseSensitive: true,
+    pattern: '(?<=(?<![\\p{L}\\p{N}./@_-])\\p{L}{2,})(?:[.!?](?=\\p{Lu}\\p{Ll}+(?:[ ,.]|$))|,(?=\\p{L}{2,}(?:[ ,.]|$)))',
+    message: 'There is no space after this mark.' },
+  { id: 'question', sign: 'A question that ends in a full stop', caseSensitive: true,
+    pattern: `(?<=${STARTS}(?:(?:What|Why|How|Where|When|Who) (?:is|are|do|does|did|can|could|should|would|will) (?:I|you|we|they|he|she|it|the|this|my|your|our)|(?:Can|Could|Would|Do|Did|Are|Will) you) [^.?!\\n]{2,200})\\.(?=\\s|$)`,
+    message: 'This reads as a question, so it needs a question mark.' },
+];
+
+/** Opt in. Points out punctuation that is missing. Never a sign of AI, always weak, and never makes a check fail. */
+export function punctuationCheck(o: { name?: string } = {}): Profile {
+  return { name: o.name ?? 'punctuation', constructions: PUNCTUATION.map((c) => ({ ...c, max: 0, severity: 'weak' as const, message: `${c.message} Missing punctuation is a slip, not a sign of AI.` })) };
+}

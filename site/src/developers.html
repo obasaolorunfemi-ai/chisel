@@ -5,7 +5,7 @@
 <main id="main">
   <section class="use" id="use" aria-labelledby="h-use">
     <div class="use-copy">
-      <h1 id="h-use">Run it yourself.</h1>
+      <h1 id="h-use">Run it yourself</h1>
       <p>Free and open source, with no other dependencies. It fetches new rules by itself, at most once a day, and still works offline.</p>
     </div>
     <div class="first-step" data-ui>
@@ -26,7 +26,7 @@ for (const f of chisel.lint(draft).findings) {
       <div data-panel="cli" hidden>
 <pre><code id="c-cli">npx @extrafemi-ai/chisel lint draft.md</code></pre>
       </div>
-      <button type="button" class="btn dark" id="copy">Copy</button>
+      <button type="button" class="btn" id="copy">Copy</button>
       <p class="copied" role="status"></p>
     </div>
   </section>
@@ -53,14 +53,14 @@ for (const f of chisel.lint(draft).findings) {
     </div>
   </section>
 
-  <section class="mind" aria-labelledby="h-build">
+  <section class="limits" id="build" aria-labelledby="h-build"><div>
     <h2 id="h-build">Build with it</h2>
     <div class="tiles">
-      <a class="tile" href="https://www.npmjs.com/package/@extrafemi-ai/chisel" rel="noopener"><h3>npm package</h3><p>Add <span>@extrafemi-ai/chisel</span> to a project. It has no dependencies.</p></a>
-      <a class="tile" href="https://github.com/obasaolorunfemi-ai/chisel" rel="noopener"><h3>Source code</h3><p>The library, the rules and every test, on GitHub under the MIT licence.</p></a>
-      <a class="tile" href="https://github.com/obasaolorunfemi-ai/chisel/security" rel="noopener"><h3>Report a security problem</h3><p>Tell us in private on GitHub, not in a public issue.</p></a>
+      <a href="https://www.npmjs.com/package/@extrafemi-ai/chisel" target="_blank" rel="noopener"><h3>npm package</h3><p>Add <span>@extrafemi-ai/chisel</span> to a project. It has no dependencies.</p></a>
+      <a class="green" href="https://github.com/obasaolorunfemi-ai/chisel" target="_blank" rel="noopener"><h3>Source code</h3><p>The library, the rules and every test, on GitHub under the MIT licence.</p></a>
+      <a class="pink" href="https://github.com/obasaolorunfemi-ai/chisel/security" target="_blank" rel="noopener"><h3>Report a security problem</h3><p>Tell us in private on GitHub, not in a public issue.</p></a>
     </div>
-  </section>
+  </div></section>
 </main>
 
 {{FOOTER}}

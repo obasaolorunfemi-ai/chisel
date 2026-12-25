@@ -8,5 +8,5 @@
   "routes": [{ "pattern": "chisel.extrafemi.com", "custom_domain": true }],
   "main": "site/worker.js",
   "build": { "command": "npm run site" },
-  "assets": { "directory": "./site/public", "not_found_handling": "404-page", "binding": "ASSETS", "run_worker_first": ["/pack.json"] }
+  "assets": { "directory": "./site/public", "not_found_handling": "404-page", "binding": "ASSETS", "run_worker_first": ["/pack.json", "/words.json"] }
 }

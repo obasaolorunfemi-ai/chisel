@@ -21,7 +21,7 @@ const HELP = `chisel ${pkg.version}: a plain writing linter for AI assisted text
   --format     markdown (default) allows Markdown marks; plain flags them
   --variety    the kind of English the text is in, such as nigerian (see chisel pack). Its ordinary words stay marked but never count towards a strong mark
   --own        something the same person wrote before, at least 150 words. Words and habits found in it never count towards a strong mark. It is read on this machine and not kept
-  --profile    "marketing" (the built in marketing and fintech style), "american" (wording American readers may find unusual; advice only), or a JSON house style: {"name":"...","banned":["..."],"constructions":[{"id":"...","pattern":"...","max":1}]}
+  --profile    "marketing" (the built in marketing and fintech style), "american" (wording American readers may find unusual; advice only), "punctuation" (full stops, commas and apostrophes that are missing; advice only), or a JSON house style: {"name":"...","banned":["..."],"constructions":[{"id":"...","pattern":"...","max":1}]}
   --as-of      skip signs that did not exist yet at that month, to lint old text
   --include    also apply rules with these statuses (retired, candidate)
   --no-long-dashes  flag every long dash
@@ -75,6 +75,7 @@ const read = (f) => { try { return readFileSync(f, 'utf8'); } catch (e) { return
 let profile;
 if (v.profile === 'marketing') { const { marketingStyle } = await import('../dist/styles.js'); profile = marketingStyle(); }
 else if (v.profile === 'american') { const { americanReaders } = await import('../dist/styles.js'); profile = americanReaders(); }
+else if (v.profile === 'punctuation') { const { punctuationCheck } = await import('../dist/styles.js'); profile = punctuationCheck(); }
 else if (v.profile) { try { profile = JSON.parse(read(v.profile)); } catch (e) { die(`the profile is not valid JSON: ${e.message}`); } }
 if (v['no-long-dashes']) profile = mergeProfiles(profile?.name ?? 'house', profile ?? { name: 'house' }, { name: 'house', constructions: [NO_LONG_DASHES] });
 const { pack, updated } = await currentPack();

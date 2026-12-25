@@ -1,42 +1,19 @@
-// Essay pages: timelines that move on their own (with pause, arrows, and respect for reduced motion),
-// and a contents dropdown that closes after a jump.
+// Essay pages: the timeline moves on by itself and starts again at the end, and the contents list closes after a jump.
+import '/menu.js';
+
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-for (const tl of document.querySelectorAll('.timeline')) {
-  const track = tl.querySelector('.tl-track');
-  const play = tl.querySelector('.tl-play');
-  const [back, next] = tl.querySelectorAll('.tl-btn[data-tl]');
-  const step = () => track.querySelector('.tl-item')?.getBoundingClientRect().width ?? 272;
-  const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-  const sync = () => {
-    back.disabled = track.scrollLeft <= 2;
-    next.disabled = atEnd();
-  };
-  let paused = still.matches, held = false, visible = false;
-  const setPaused = (p) => {
-    paused = p;
-    play.setAttribute('aria-pressed', String(p));
-    play.setAttribute('aria-label', p ? 'Play the timeline' : 'Pause the timeline');
-    play.textContent = p ? 'Play' : 'Pause';
-  };
-  setPaused(paused);
-  play.addEventListener('click', () => setPaused(!paused));
-  for (const b of [back, next]) b.addEventListener('click', () => { setPaused(true); track.scrollBy({ left: Number(b.dataset.tl) * step() * 2 }); });
-  // Hold still while the reader is pointing at, touching or tabbing through it.
-  for (const [on, off] of [['pointerenter', 'pointerleave'], ['focusin', 'focusout']]) {
-    tl.addEventListener(on, () => { held = true; });
-    tl.addEventListener(off, () => { held = false; });
+for (const track of document.querySelectorAll('.tl-track')) {
+  let held = false, visible = false;
+  // It holds while someone points at it, touches it or tabs through it.
+  for (const [on, off] of [['pointerenter', 'pointerleave'], ['focusin', 'focusout'], ['touchstart', 'touchend']]) {
+    track.addEventListener(on, () => { held = true; }, { passive: true });
+    track.addEventListener(off, () => { held = false; }, { passive: true });
   }
-  track.addEventListener('touchstart', () => setPaused(true), { passive: true });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.4 }).observe(track);
   setInterval(() => {
-    if (paused || held || !visible || document.hidden) return;
-    if (atEnd()) track.scrollTo({ left: 0 });
-    else track.scrollBy({ left: step() });
+    if (still.matches || held || !visible || document.hidden) return;
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) track.scrollTo({ left: 0 });
+    else track.scrollBy({ left: track.querySelector('.tl-item').getBoundingClientRect().width });
   }, 3500);
-  track.addEventListener('scroll', sync, { passive: true });
-  addEventListener('resize', sync);
-  sync();
 }
-for (const toc of document.querySelectorAll('.essay-toc')) {
-  toc.addEventListener('click', (e) => { if (e.target.closest('a')) toc.open = false; });
-}
+for (const toc of document.querySelectorAll('.toc')) toc.addEventListener('click', (e) => { if (e.target.closest('a')) toc.open = false; });

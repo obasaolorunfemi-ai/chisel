@@ -22,8 +22,8 @@ const HUM = (section) => ({ name: 'Open humanizer pattern lists', section, licen
 export const pack = {
   schema: 1,
   name: 'chisel-default',
-  version: '2026.12.25',
-  generatedAt: '2026-12-25T16:30:00.000Z',
+  version: '2026.12.25.2',
+  generatedAt: '2026-12-25T16:58:00.000Z',
   sources: [
     { name: 'Wikipedia: Signs of AI writing', revision: 1389877657, retrieved: '2026-12-06' },
     { name: 'brandonwise/humanizer, pattern catalogue (MIT)', retrieved: '2026-12-08' },
@@ -294,13 +294,15 @@ export const pack = {
       source: SRC('Historical indicators: Section summaries'),
     },
     {
-      id: 'spaced-em-dash', group: 'punctuation', sign: 'Long dashes joining parts of a sentence', kind: 'pattern',
-      // Only a dash between words on one line. A dash that opens a line or fills a table cell is not prose.
-      match: [r`(?<=[\p{L}\p{N})\]"'’”%])[ \t]?—[ \t]?(?=[\p{L}\p{N}("'‘“$€£₦])`],
+      id: 'spaced-em-dash', group: 'punctuation', sign: 'Em dashes, the long dashes that join parts of a sentence', kind: 'pattern',
+      // The long dash wherever it follows a word, and the two ways people type one: a spaced short dash, and two hyphens.
+      // A dash that opens a line or fills a table cell is not prose.
+      // It can never count as strong: scripts/dashes.mjs finds it as dense in news from before 2022 as in AI answers.
+      match: [r`(?<=[\p{L}\p{N})\]"'’”%*_.,!?…])[ \t]?—[ \t]?(?=[^\s|—])`, r`(?<=[\p{L}\p{N})\]"'’”%*_.,!?…])[ \t]?—(?=[ \t]*(?:\n|$))`, r`(?<=[\p{L}\p{N})\]"'’”%]) – (?=[\p{L}("'‘“])`, r`(?<=[\p{L})\]"'’”%])[ \t]?--[ \t]?(?=[\p{L}("'‘“])`],
       severity: 'weak', status: 'fading', era: { from: '2022-11', to: '2026-09' },
-      message: 'A long dash. A common sign until about September 2026, when newer models were tuned to avoid it, so one says little. A comma or a full stop usually reads better.',
+      message: 'An em dash, the long dash. AI answers use it a lot, but so did newspapers before ChatGPT, so it never counts as proof. A comma or a full stop usually reads better.',
       source: SRC('Historical indicators: Overuse of em dashes'),
-      fix: { kind: 'replace-map', map: { ' — ': ', ', '—': ', ', '— ': ', ', ' —': ', ' } },
+      fix: { kind: 'replace-map', map: { ' — ': ', ', '—': ', ', '— ': ', ', ' —': ', ', ' – ': ', ', ' -- ': ', ', '--': ', ', ' --': ', ' } },
     },
 
     // ---------- Habits catalogued by open humanizer projects (new in 0.2.0) ----------

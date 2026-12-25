@@ -1,0 +1,187 @@
+{
+ "note": "Words the rules list, with the first known use of each. \"year\" was read by a person on merriam-webster.com; \"entry\" is the dictionary entry when it differs. A word with \"found\" and no year was added by the weekly job (scripts/word-list.mjs) because it is in writing from before 2022.",
+ "checkedAt": "2026-12-25T00:00:00.000Z",
+ "words": [
+  {
+   "word": "delve",
+   "year": "before 1100"
+  },
+  {
+   "word": "tapestry",
+   "year": "1400s"
+  },
+  {
+   "word": "testament",
+   "year": "1300s"
+  },
+  {
+   "word": "intricate",
+   "year": "1400s"
+  },
+  {
+   "word": "interplay",
+   "year": "1862"
+  },
+  {
+   "word": "meticulous",
+   "year": "1827"
+  },
+  {
+   "word": "garner",
+   "year": "1400s"
+  },
+  {
+   "word": "bolster",
+   "year": "1508"
+  },
+  {
+   "word": "underscore",
+   "year": "1770"
+  },
+  {
+   "word": "vibrant",
+   "year": "1616"
+  },
+  {
+   "word": "pivotal",
+   "year": "1838"
+  },
+  {
+   "word": "boasts",
+   "year": "1300s",
+   "entry": "boast"
+  },
+  {
+   "word": "emphasizing",
+   "year": "1793",
+   "entry": "emphasize"
+  },
+  {
+   "word": "enduring",
+   "year": "1400s"
+  },
+  {
+   "word": "crucial",
+   "year": "1706"
+  },
+  {
+   "word": "valuable",
+   "year": "1576"
+  },
+  {
+   "word": "landscape",
+   "year": "1598"
+  },
+  {
+   "word": "align with",
+   "year": "1693",
+   "entry": "align"
+  },
+  {
+   "word": "enhance",
+   "year": "1300s"
+  },
+  {
+   "word": "foster",
+   "year": "1400s"
+  },
+  {
+   "word": "highlighting",
+   "year": "1881",
+   "entry": "highlight"
+  },
+  {
+   "word": "showcase",
+   "year": "1939"
+  },
+  {
+   "word": "additionally",
+   "year": "1646"
+  },
+  {
+   "word": "robust",
+   "year": "1400s"
+  },
+  {
+   "word": "deep dive",
+   "year": "1986"
+  },
+  {
+   "word": "seamless",
+   "year": "1400s"
+  },
+  {
+   "word": "cutting edge",
+   "year": "1804"
+  },
+  {
+   "word": "game changer",
+   "year": "1993"
+  },
+  {
+   "word": "multifaceted",
+   "year": "1870"
+  },
+  {
+   "word": "nuanced",
+   "year": "1881"
+  },
+  {
+   "word": "paradigm",
+   "year": "1400s"
+  },
+  {
+   "word": "transformative",
+   "year": "1668"
+  },
+  {
+   "word": "leveraging",
+   "year": "1971",
+   "entry": "leverage"
+  },
+  {
+   "word": "synergy",
+   "year": "1632"
+  },
+  {
+   "word": "holistic",
+   "year": "1926"
+  },
+  {
+   "word": "streamline",
+   "year": "1913"
+  },
+  {
+   "word": "elucidate",
+   "year": "1568"
+  },
+  {
+   "word": "cornerstone",
+   "year": "1200s"
+  },
+  {
+   "word": "reimagine",
+   "year": "1825"
+  },
+  {
+   "word": "empower",
+   "year": "1648"
+  },
+  {
+   "word": "harness",
+   "year": "1300s"
+  },
+  {
+   "word": "realm",
+   "year": "1200s"
+  },
+  {
+   "word": "poised",
+   "year": "1626"
+  },
+  {
+   "word": "myriad",
+   "year": "1555"
+  }
+ ]
+}

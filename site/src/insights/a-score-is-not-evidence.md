@@ -1,8 +1,8 @@
 # A score is not evidence | What AI writing detectors get wrong, and what a linter can do instead
 
-Olorunfemi Obasa, MBA
+Olorunfemi Obasa, MBA and Precious Olusegun, PhD
 
-*Essay, 23 December 2026. Published first on [chisel.extrafemi.com/insights](https://chisel.extrafemi.com/insights/a-score-is-not-evidence/). The data behind every chart is in the [Chisel repository](https://github.com/obasaolorunfemi-ai/chisel) and can be rerun.*
+*Essay, 23 December 2026, revised 25 December 2026 with more evidence on research sold to AI companies. Published at [Extrafemi Research](https://research.extrafemi.com/read/a-score-is-not-evidence) and on the [Chisel site](https://chisel.extrafemi.com/insights/a-score-is-not-evidence/). The data behind every chart is in the [Chisel repository](https://github.com/obasaolorunfemi-ai/chisel) and can be rerun.*
 
 ---
 
@@ -20,7 +20,7 @@ The essay then describes Chisel, an open source linter that takes the other side
 
 ## The record so far
 
-Since 2023, detectors, and teachers using chatbots as detectors, have wrongly flagged students, novelists, academics, prize winners, freelance writers and whole kinds of English. The timeline below runs from 2023 on the left to now on the right; use the arrows or scroll sideways. Each entry was reported by a news outlet, a university or a researcher, and links to that report. Red marks a person or group wrongly flagged, blue a test of the tools, and gold a step taken afterwards by a maker or a university.
+Since 2023, detectors, and teachers using chatbots as detectors, have wrongly flagged students, novelists, academics, prize winners, freelance writers and whole kinds of English. The timeline below runs from 2023 on the left to now on the right; it moves on by itself, or you can scroll it sideways. Each entry was reported by a news outlet, a university or a researcher, and links to that report. Red marks a person or group wrongly flagged, blue a test of the tools, and green a step taken afterwards by a maker or a university.
 
 ```timeline
 22 Dec 2026 | response | Pangram | Pangram's own guide to AI words | Its words "do not appear in human text", it said. After the list spread on X and XDA quoted it, the line was softened and the post marked outdated. | Changed without saying what it said before | Wayback Machine, before and after | https://web.archive.org/web/2026*/https://www.pangram.com/blog/comprehensive-guide-to-spotting-ai-writing-patterns
@@ -256,24 +256,38 @@ In April 2024 Alex Hern of [The Guardian](https://www.theguardian.com/technology
 
 ### The academic side: research sold for training
 
-Academic writing is in the training data too, and some of it was sold. In May 2024 Taylor & Francis, which owns Routledge, gave Microsoft access to its content for AI. [Inside Higher Ed](https://www.insidehighered.com/news/faculty-issues/research/2024/07/29/taylor-francis-ai-deal-sets-worrying-precedent) reported a $10 million first payment, with more over the next three years. Authors told [The Bookseller](https://thebookseller.com/news/academic-authors-shocked-after-taylor--francis-sells-access-to-their-research-to-microsoft-ai) that they had not been told, could not opt out and would receive no extra payment. In July 2024 its parent company Informa said a second deal would take [AI-related revenues to $75m+ in 2024](https://www.informa.com/globalassets/documents/investor-relations/2024/informa-2024-half-year-results.pdf). Wiley reported a [$23 million content rights project for training GenAI large language models](https://newsroom.wiley.com/press-releases/press-release-details/2024/Wiley-Reports-Fourth-Quarter-and-Fiscal-Year-2024-Results/default.aspx) in the same year, and [Wiley, Oxford University Press and Cambridge University Press](https://thebookseller.com/news/wiley-cambridge-university-press-and-oxford-university-press-confirm-ai-partnerships) confirmed AI work, with terms for authors that varied.
+Academic writing is in the training data too, and much of it was sold. The clearest evidence is in the publishers' own reports.
+
+Informa owns Taylor & Francis and Routledge. Its [report for the first half of 2024](https://www.informa.com/globalassets/documents/investor-relations/2024/informa-2024-half-year-results.pdf) says it signed agreements that give AI companies access to its archive "to help train and improve the relevance of outputs from Large Language Models". It expected more than $75 million from them that year. The first deal was with Microsoft. [Inside Higher Ed](https://www.insidehighered.com/news/faculty-issues/research/2024/07/29/taylor-francis-ai-deal-sets-worrying-precedent) reported a first payment of $10 million and described access across nearly 3,000 academic journals.
 
 ```chart
-title: Two academic publishers reported tens of millions from AI deals in 2024
-subtitle: Revenue from licensing content to AI companies, as each publisher reported it, in millions of US dollars.
+title: Two academic publishers have reported tens of millions a year from AI
+subtitle: Revenue from AI companies, as each publisher reported it, in millions of US dollars.
 unit: US$ million
 decimals: 0
 source: Informa, 2024 half year results (July 2024) | https://www.informa.com/globalassets/documents/investor-relations/2024/informa-2024-half-year-results.pdf
 source: Wiley, fourth quarter and fiscal year 2024 results (June 2024) | https://newsroom.wiley.com/press-releases/press-release-details/2024/Wiley-Reports-Fourth-Quarter-and-Fiscal-Year-2024-Results/default.aspx
-note: Taylor & Francis's figure is Informa's forecast for calendar 2024, stated as "$75m+". Wiley's is one project in its fiscal year to April 2024; it later reported a second, $21 million project in fiscal 2025.
+source: Data Licensing News on Wiley's fiscal 2026 results (November 2026) | https://datalicensingnews.com/news/wiley-49-million-fiscal-2026-ai-revenue/
+note: Taylor & Francis's figure is Informa's forecast for calendar 2024, stated as "$75m+". Wiley's fiscal years end in April. Its 2024 figure is one project; its 2026 figure is all AI revenue, which it does not break down by buyer or use.
 data:
-*Taylor & Francis (Informa), expected | 75
-Wiley, one project | 23
+*Taylor & Francis (Informa), 2024, expected | 75
+Wiley, fiscal 2026 | 49
+Wiley, fiscal 2024, one project | 23
 ```
 
-The research these deals sell is concentrated. Five publishers, among them Elsevier, Wiley, Springer and Taylor & Francis, published [more than half of all papers in 2013](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0127502), and 70% in the social sciences.
+| Publisher | What was licensed | What is known about the money | What authors were told |
+| --- | --- | --- | --- |
+| [Taylor & Francis](https://www.informa.com/globalassets/documents/investor-relations/2024/informa-2024-half-year-results.pdf) | Archive content, to help train language models | $10 million first payment from Microsoft; over $75 million expected in 2024 | Authors told [The Bookseller](https://thebookseller.com/news/academic-authors-shocked-after-taylor--francis-sells-access-to-their-research-to-microsoft-ai) they had not been told and could not opt out. Informa says the deals bring authors royalties |
+| [Johns Hopkins University Press](https://www.thebanner.com/education/higher-education/johns-hopkins-press-artificial-intelligence-ai-llm-QKOMZUWMNBC4NLF63TNLPQHD2Q/) | Some journal content, already under contract by July 2025; books to follow | Under $100 expected for each book, for each licence | Book authors were given until August 2025 to opt out |
+| [Wiley](https://datalicensingnews.com/news/wiley-49-million-fiscal-2026-ai-revenue/) | Books, in the $23 million project of 2024; articles and books since | $49 million in fiscal 2026, and more than $110 million in all | Terms varied, as [The Bookseller](https://thebookseller.com/news/wiley-cambridge-university-press-and-oxford-university-press-confirm-ai-partnerships) reported |
+| [Oxford University Press](https://www.insidehighered.com/news/quick-takes/2024/08/05/oxford-university-press-actively-working-ai-companies) | Not disclosed; it confirmed work with companies that build language models | Not disclosed | Not disclosed |
+| [Cambridge University Press](https://www.thebookseller.com/news/cambridge-university-press--assessment-writes-to-20k-authors-for-ai-licensing-opt-in) | Nothing announced when it wrote to authors | None | About 20,000 authors were asked for permission first |
 
-This matters for detectors in two ways. First, formal academic prose is part of what the models learned to write, so a careful scholar's own style can look like the machine's. That is what happened in the thesis case, where a supervisor's published paper scored higher on Pangram than the student's chapter. Second, the authors were not asked and were not paid. Their writing helped train the models, and writing like theirs is now what gets flagged.
+**How much of this was journals is not fully known.** No publisher has listed every title. The [Ithaka S+R tracker of these deals](https://sr.ithaka.org/our-work/generative-ai-licensing-agreement-tracker/), last updated on 7 August 2026, reads the Taylor & Francis content as books and not journals, which differs from the Inside Higher Ed report. Several newer journal deals let an AI tool search and quote articles, which is not the same as training on them.
+
+The research these deals draw on is concentrated. Five publishers, among them Elsevier, Wiley, Springer and Taylor & Francis, published [more than half of all papers in 2013](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0127502), and 70% in the social sciences.
+
+This matters for detectors in two ways. First, formal academic prose is part of what the models learned to write, so a careful scholar's own style can look like the machine's. That is what happened in the thesis case, where a supervisor's published paper scored higher on Pangram than the student's chapter. Second, many of the authors were never asked. Their writing helped train the models, and writing like theirs is now what gets flagged.
 
 ### Where the two meet
 
@@ -283,7 +297,7 @@ A detector is trained to tell the two sides apart. If its "human" side is mostly
 | --- | --- | --- |
 | Web text the model reads | Mostly hosted in the United States, nine tenths English | Dodge et al. 2021; GPT-3; Llama 2 |
 | Cleaning that text | Removes minority dialects at higher rates | Dodge et al. 2021 |
-| Academic text licensed to AI firms | Research from five large, mostly English language publishers; authors not asked or paid | Larivière et al. 2015; Informa 2024; Wiley 2024 |
+| Academic text licensed to AI firms | Books and research from large, mostly English language publishers; many authors not asked | Informa 2024; The Baltimore Banner 2025; Wiley 2024 and 2026 |
 | Teaching it to answer politely | Outsourced, in part, to workers in Kenya and elsewhere in Africa | TIME 2023; BBC 2023 and 2026; The Guardian 2024 |
 | What a detector learns as "human" | The same web text | How detectors are built |
 | Who gets flagged | Second language writers, writers of other Englishes, and formal academic prose | Liang et al. 2023; Common Sense Media 2024 |
@@ -412,7 +426,7 @@ For anyone who has to judge writing, that suggests four rules.
 
 **Chisel's numbers** come from its open source repository. The false alarm figures were measured on 21 December 2026 with rule pack 2026.12.21.2; the benchmark was rerun on 23 December 2026 with the same pack. Human writing: Wikipedia featured articles at revisions from before 2022, and news pages captured by the Internet Archive between 2018 and 2021, from two to four papers for each kind of English. Only the addresses are published; the text belongs to its publishers. A passage counts as flagged when it has any strong or unambiguous finding. AI writing: 69 answers to 18 fixed prompts from Claude Opus 5.5, GLM 5.3, Nemotron 3 Ultra and Intellect 4. The full tables are in [docs/varieties.md](https://github.com/obasaolorunfemi-ai/chisel/blob/main/docs/varieties.md) and [docs/benchmark.md](https://github.com/obasaolorunfemi-ai/chisel/blob/main/docs/benchmark.md).
 
-**Claims about detectors** come from the pages linked in the text, opened between 19 and 23 December 2026. The XDA figures are the author's own scans and have not been repeated by anyone else. Two figures were read from secondary pages and not from the original: the Jabarian and Imas result, as summarised on Wikipedia, and Max Spero's acknowledgement of a false flag, reported by The Atlantic and cited on Wikipedia.
+**Claims about detectors** come from the pages linked in the text, opened between 19 and 25 December 2026. The XDA figures are the author's own scans and have not been repeated by anyone else. Two figures were read from secondary pages and not from the original: the Jabarian and Imas result, as summarised on Wikipedia, and Max Spero's acknowledgement of a false flag, reported by The Atlantic and cited on Wikipedia.
 
 **Further reading**
 

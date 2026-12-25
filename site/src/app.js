@@ -1,6 +1,7 @@
-// One script for every page but the home page, which has home.js. Each part runs only where its elements are. The checker uses the same library people install,
+// The checker and the developer page. Each part runs only where its elements are. The checker uses the same library people install,
 // and nothing typed or opened in it is sent anywhere.
-import { lint, applyFixes, marketingStyle, americanReaders, createDismissals, dismissalFor, learnFrom, parseOwn, usedBefore, refreshPack, DEFAULT_PACK } from '/lib/index.js';
+import '/menu.js';
+import { lint, applyFixes, marketingStyle, americanReaders, punctuationCheck, createDismissals, dismissalFor, learnFrom, parseOwn, usedBefore, refreshPack, DEFAULT_PACK } from '/lib/index.js';
 
 const $ = (id) => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -13,7 +14,7 @@ const el = (tag, props = {}, ...kids) => {
 // The checker, on /check/
 if ($('draft')) {
   const draft = $('draft'), marked = $('marked'), notes = $('notes'), summary = $('summary');
-  const fix = $('fix'), restore = $('restore'), clear = $('clear'), house = $('house'), american = $('american'), english = $('variety');
+  const fix = $('fix'), restore = $('restore'), clear = $('clear'), house = $('house'), american = $('american'), punctuation = $('punctuation'), english = $('variety');
   const switches = [...document.querySelectorAll('.switches input')];
   const RANK = { unambiguous: 3, strong: 2, weak: 1 };
   const LABEL = { unambiguous: 'Unambiguous', strong: 'Strong', weak: 'Weak' };
@@ -31,8 +32,8 @@ if ($('draft')) {
   let pack = DEFAULT_PACK;
   let before = null;
 
-  // A finding shows when the switch that covers its group is on. The two house styles are switches of their own.
-  const styles = () => [house.checked && marketingStyle(), american.checked && americanReaders()].filter(Boolean);
+  // A finding shows when the switch that covers its group is on. Missing punctuation and the two house styles are switches of their own.
+  const styles = () => [punctuation.checked && punctuationCheck(), house.checked && marketingStyle(), american.checked && americanReaders()].filter(Boolean);
   const styleOf = (f) => f.ruleId.split(':')[0];
   const check = () => {
     const variety = english.value || undefined;
@@ -111,7 +112,7 @@ if ($('draft')) {
     $('words').textContent = `${words.toLocaleString('en-GB')} ${words === 1 ? 'word' : 'words'}`;
 
     notes.replaceChildren(...findings.map((f) => el('li', {},
-      el('mark', { className: `level m-${f.severity}` }, LABEL[f.severity]),
+      el('mark', { className: `level m-${f.severity}` }, f.ruleId.startsWith('punctuation:') ? 'Punctuation' : LABEL[f.severity]),
       el('q', {}, f.text),
       el('p', {}, plain(f.message)),
       ...beforeAi(f),
@@ -137,7 +138,7 @@ if ($('draft')) {
   const dismissButton = (f) => {
     const d = dismissalFor(f);
     if (!d) return [];
-    const b = el('button', { type: 'button', className: 'btn small normal' }, d.text === undefined ? 'Stop marking this kind' : 'Normal for me', el('span', { className: 'sr' }, `: ${f.text}`));
+    const b = el('button', { type: 'button', className: 'btn slim normal' }, d.text === undefined ? 'Stop marking this kind' : 'Normal for me', el('span', { className: 'sr' }, `: ${f.text}`));
     b.addEventListener('click', () => {
       const at = [...notes.children].indexOf(b.closest('li'));
       mine.add(f);
@@ -154,7 +155,7 @@ if ($('draft')) {
     $('mine-count').textContent = `${mine.list.length} remembered in this browser. Nothing is sent anywhere.`;
     if (!mine.kept) $('mine-count').textContent = `${mine.list.length} remembered until you close this page. Nothing is sent anywhere.`;
     $('mine-list').replaceChildren(...mine.list.map((d) => {
-      const b = el('button', { type: 'button', className: 'btn small' }, 'Mark it again', el('span', { className: 'sr' }, `: ${nameOf(d)}`));
+      const b = el('button', { type: 'button', className: 'btn slim' }, 'Mark it again', el('span', { className: 'sr' }, `: ${nameOf(d)}`));
       b.addEventListener('click', () => {
         mine.remove(d);
         render();
@@ -292,18 +293,3 @@ $('copy')?.addEventListener('click', async () => {
     said.textContent = 'Selected. Copy it with your keyboard.';
   }
 });
-
-// The footer mark is cut once it comes into view.
-if ('IntersectionObserver' in window) {
-  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -8% 0px' });
-  document.documentElement.classList.add('js');
-  document.querySelectorAll('.blocks').forEach((n) => seen.observe(n));
-}
-
-const burger = document.querySelector('.burger'), nav = $('nav');
-const menu = (open) => { burger.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open); };
-burger.addEventListener('click', () => menu(burger.getAttribute('aria-expanded') !== 'true'));
-nav.addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); } });

@@ -1,0 +1,26 @@
+{{HEAD}}
+<body>
+{{HEADER}}
+
+<main id="main">
+  <section class="page-head">
+    <h1>All <span id="word-count">{{WORD_COUNT}}</span> words are older than ChatGPT</h1>
+    <div><p class="lead">These are the words people get accused over. Each one is shown with its first known use, from the Merriam-Webster dictionary. An early date can be for an older meaning: to delve first meant to dig.</p></div>
+  </section>
+  <div class="ages" id="ages">
+{{AGES}}
+  </div>
+  <section class="limits"><div>
+    <h2>This list updates itself</h2>
+    <div class="tiles">
+      <div><h3>Every Monday</h3><p>Chisel reads the public guide to the signs of AI writing and updates its rules. This list follows them. Last checked on <span id="checked">{{CHECKED}}</span>.</p></div>
+      <div class="green"><h3>New words need proof</h3><p>A new word joins only if Chisel finds it in writing by people from before 2022. Until a person has looked up its date, it says “before 2022”.</p></div>
+      <div class="pink"><h3>Old words can leave</h3><p>When a word is no longer used as a sign of AI, the rules drop it, and it goes from this page too.</p></div>
+    </div>
+  </div></section>
+  <section class="last"><p>Used one of these? So did everyone&nbsp;else</p><a class="btn" href="/check/">Check a draft</a></section>
+</main>
+
+{{FOOTER}}
+</body>
+</html>
