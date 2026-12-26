@@ -8,6 +8,7 @@ export * from './types.js';
 export { lint, countWords, DEFAULT_INCLUDE, type LintOptions } from './rules.js';
 export { judge, judgePrompt, locate, JUDGE_SIGNS, type Model, type JudgeResult, type JudgeFlag, type JudgeRequest } from './judge.js';
 export { applyFixes, rewrite, factsPreserved, factsOf, type RewriteResult, type AppliedFix, type Preservation } from './fix.js';
+export { findEmDashes, removeEmDashes, type DashEdit, type DashOptions } from './dashes.js';
 export { verifyPack, validatePack, hashPack, canonical, packInfo, refreshPack, loadStored, type PackStorage, type RefreshResult } from './pack.js';
 export { profileFindings, mergeProfiles, type Profile, type ProfileConstruction } from './profile.js';
 export { marketingStyle, MARKETING_BANNED, NO_LONG_DASHES, americanReaders, punctuationCheck, type MarketingStyleOptions, type AmericanReadersOptions } from './styles.js';

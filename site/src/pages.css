@@ -58,8 +58,8 @@ textarea::placeholder { color: #6b5d5a; opacity: 1; }
 .switches input:checked { background: #2c7a5f; }
 .switches input:checked::after { transform: translateX(26px); }
 .summary { font: 400 clamp(27px, 2.4vw, 36px)/1.12 var(--serif); letter-spacing: -0.02em; }
-.tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.tally li { border-radius: var(--field); padding: 16px; font-weight: 600; font-size: var(--note); line-height: 1.35; }
+.tally { container-type: inline-size; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tally li { border-radius: var(--field); padding: 16px 12px; font-weight: 600; font-size: clamp(12px, 3.4cqi, var(--note)); line-height: 1.35; }
 .tally b { display: block; margin-bottom: 6px; font: 400 clamp(46px, 4.6vw, 72px)/0.95 var(--serif); letter-spacing: -0.04em; font-variant-numeric: lining-nums; }
 .tally span { display: block; font-weight: 400; }
 .t-unambiguous { background: #b8230f; color: #fff; } .t-strong { background: #ffd21f; } .t-weak { background: #cdd8f5; }
@@ -221,7 +221,7 @@ pre code { font-size: 15px; line-height: 1.75; }
 @media (max-width: 640px) {
   .field { grid-template-columns: minmax(0, 1fr); }
   textarea { min-height: 280px; }
-  .tally li { padding: 12px 10px; font-size: 13px; letter-spacing: -0.02em; }
+  .tally li { padding: 12px 10px; font-size: clamp(11.5px, 4cqi, 13px); letter-spacing: -0.02em; }
   .poster { position: static; } .poster .face { max-width: 300px; margin: 0 auto; } .about { margin: 16px auto 0; max-width: 300px; text-align: center; }
   .chart { margin-inline: -8px; }
   .chart svg.wide { display: none; } .chart svg.narrow { display: block; }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 (2026-12-26)
+
+**Take every em dash out.** `removeEmDashes(text)` finds each one, however it is typed, and puts in what the sentence needs: commas around an aside, brackets when the aside has commas of its own, a colon after a label or before a list, a full stop between two sentences, "to" between two figures. No word is changed. Code and links are left alone. `findEmDashes(text)` lists them and changes nothing. On the command line it is `chisel dashes FILE`, with `--fix` to write the change. The checker at chisel.extrafemi.com/check/ has a button for it.
+
+- The ordinary fixes (`applyFixes`, `--fix`) use the same choice. They used to put a comma everywhere.
+- An em dash is still a weak sign. Taking it out is a choice of style and says nothing about who wrote the text.
+
 ## 0.5.0 (2026-12-25)
 
 **Check against your own writing.** `learnFrom(text)` reads something the same person wrote before and returns the listed words and habits found in it. Pass that to `lint(text, { own })`, or use `--own FILE`, and they still show but never count towards a strong mark. Only list words and rule ids are kept, never the writing. It needs at least 150 words, refuses writing with chat leftovers in it, and never excuses an unambiguous sign. The checker at chisel.extrafemi.com/check/ has a panel for it.

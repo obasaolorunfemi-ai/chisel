@@ -10,7 +10,7 @@ Chisel is **a few separate checks, not one**, in the way Assay is. Each has its 
 |---|---|---|---|---|
 | **rules** | finds the signs a rule can see: chat leftovers, placeholders, tracking tags, stock phrases, "serves as", "not just X but Y", AI vocabulary in density | no | no | `@extrafemi-ai/chisel` or `/rules` |
 | **judge** | finds the signs a rule cannot see, such as "this matters" with no reason given. You supply the model. Every flag must quote the text, and Chisel checks the quote is there | yours | no | `/judge` |
-| **fix** | mechanical fixes only (a tracking tag, a leftover marker, "serves as a" to "is a", a long dash to a comma). An optional rewrite is checked so no number, link, DOI or name was added or lost | yours | no | `/fix` |
+| **fix** | mechanical fixes only (a tracking tag, a leftover marker, "serves as a" to "is a", an em dash to the punctuation the sentence needs). An optional rewrite is checked so no number, link, DOI or name was added or lost | yours | no | `/fix` |
 | **profile** | your house style as data: banned phrases, and constructions allowed a fixed number of times | no | no | `/profile` |
 | **pack** | the rules as versioned, dated, hashed data, refreshed without a new release | no | the pack only | `/pack` |
 
@@ -75,7 +75,19 @@ const profile = marketingStyle({ banned: ['synergy'], antithesisCap: 1, fx: fals
 lint(draft, { profile });
 ```
 
-To ban long dashes outright, use `marketingStyle({ noLongDashes: true })`, or `--no-long-dashes` on the command line.
+### Em dashes
+
+```js
+import { findEmDashes, removeEmDashes } from '@extrafemi-ai/chisel';
+
+removeEmDashes('The bus was late — we walked home.').text;             // The bus was late. We walked home.
+removeEmDashes('My brothers — Ade, Tunde and Femi — came home.').text; // My brothers (Ade, Tunde and Femi) came home.
+findEmDashes(draft); // where each one is and what should replace it; nothing is changed
+```
+
+`chisel dashes FILE` does the same on the command line, and `--fix` writes the change. The sentence decides what goes in: a comma, a colon, a full stop, brackets, or "to" between figures. Words are never changed. It works from patterns, so read the changed sentences again.
+
+To mark every long dash as a break of house style, use `marketingStyle({ noLongDashes: true })`, or `--no-long-dashes` on the command line.
 
 `marketingStyle` exists so a team moving a hard coded banned list into Chisel starts with the same coverage and not an empty profile. Before it shipped, a parity run over 966 sentences found no difference from the hard coded checks it replaces, apart from a phrase buried inside a longer word, which Chisel does not flag. `mergeProfiles` joins styles. On the command line, `--profile marketing` uses the built in style.
 

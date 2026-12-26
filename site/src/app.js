@@ -1,7 +1,7 @@
 // The checker and the developer page. Each part runs only where its elements are. The checker uses the same library people install,
 // and nothing typed or opened in it is sent anywhere.
 import '/menu.js';
-import { lint, applyFixes, marketingStyle, americanReaders, punctuationCheck, createDismissals, dismissalFor, learnFrom, parseOwn, usedBefore, refreshPack, DEFAULT_PACK } from '/lib/index.js';
+import { lint, applyFixes, findEmDashes, removeEmDashes, marketingStyle, americanReaders, punctuationCheck, createDismissals, dismissalFor, learnFrom, parseOwn, usedBefore, refreshPack, DEFAULT_PACK } from '/lib/index.js';
 
 const $ = (id) => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -14,7 +14,7 @@ const el = (tag, props = {}, ...kids) => {
 // The checker, on /check/
 if ($('draft')) {
   const draft = $('draft'), marked = $('marked'), notes = $('notes'), summary = $('summary');
-  const fix = $('fix'), restore = $('restore'), clear = $('clear'), house = $('house'), american = $('american'), punctuation = $('punctuation'), english = $('variety');
+  const fix = $('fix'), undash = $('undash'), restore = $('restore'), clear = $('clear'), house = $('house'), american = $('american'), punctuation = $('punctuation'), english = $('variety');
   const switches = [...document.querySelectorAll('.switches input')];
   const RANK = { unambiguous: 3, strong: 2, weak: 1 };
   const LABEL = { unambiguous: 'Unambiguous', strong: 'Strong', weak: 'Weak' };
@@ -120,6 +120,9 @@ if ($('draft')) {
     if (!findings.length) notes.replaceChildren(el('li', { className: 'none' }, text.trim() ? 'Nothing to explain. A clean result does not mean a person wrote it.' : 'Reasons appear here once there is writing to check.'));
 
     fix.disabled = applyFixes(text, report, pack).applied.length === 0;
+    const dashes = findEmDashes(text, { format: 'plain' }).length;
+    undash.disabled = !dashes;
+    undash.textContent = !dashes ? 'No em dashes' : `Remove ${dashes.toLocaleString('en-GB')} em ${dashes === 1 ? 'dash' : 'dashes'}`;
   };
 
   // Evidence for the writer, looked up in the pack: whose news had this word before ChatGPT existed.
@@ -230,7 +233,16 @@ if ($('draft')) {
     const result = applyFixes(draft.value, check(), pack);
     if (result.applied.length) replace(result.text);
   });
+  // Every em dash goes, also the ones marked as normal. The sentence decides what takes its place.
+  undash.addEventListener('click', () => {
+    const { text, removed } = removeEmDashes(draft.value, { format: 'plain' });
+    if (!removed.length) return;
+    replace(text);
+    $('copied').textContent = `${removed.length === 1 ? 'The em dash is' : `All ${removed.length.toLocaleString('en-GB')} em dashes are`} gone. Read ${removed.length === 1 ? 'that sentence' : 'those sentences'} once more before you use ${removed.length === 1 ? 'it' : 'them'}.`;
+    restore.focus({ preventScroll: true });
+  });
   restore.addEventListener('click', () => {
+    $('copied').textContent = '';
     if (before === null) return;
     draft.value = before;
     before = null;

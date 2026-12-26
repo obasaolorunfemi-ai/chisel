@@ -2,6 +2,7 @@
    that cannot change what the text says. `rewrite` asks a model to reword the flagged passages, and is opt in: the result is checked so that
    no number, link, DOI or name was added or lost, then linted again. If the check fails the original text comes back, with the reason. Nothing is silent. */
 import { DEFAULT_PACK } from './defaultpack.js';
+import { findEmDashes, type DashEdit } from './dashes.js';
 import { lint, type LintOptions } from './rules.js';
 import type { Finding, Report, Rule, Rulepack } from './types.js';
 import type { Model } from './judge.js';
@@ -31,11 +32,27 @@ export function applyFixes(text: string, report: Pick<Report, 'findings'>, pack:
   const applied: AppliedFix[] = [], skipped: Finding[] = [];
   const todo = [...report.findings].filter((f) => f.origin === 'rule').sort((a, b) => b.start - a.start);
   let out = text, floor = Infinity;
+  // A dash is fixed by what the sentence around it needs. An aside in brackets needs both of its dashes, so if one was left out it gets a comma.
+  const isDash = (t: string) => /^[ \t]*(?:—|–|--)[ \t]*$/.test(t);
+  const marked = todo.filter((f) => isDash(f.text));
+  const dashes = marked.length ? findEmDashes(text, { format: 'plain' }) : [];
+  const dashAt = (f: Finding): DashEdit | undefined => dashes.find((d) => d.start < f.end && f.start < d.end);
+  const chosen = new Set(marked.map(dashAt));
+  dashes.forEach((d, i) => { if (d.after === ' (' && !(chosen.has(d) && chosen.has(dashes[i + 1]))) { d.after = ', '; dashes[i + 1]!.after = ', '; } });
   for (const f of todo) {
     const rule = rules.get(f.ruleId);
     const hit = out.slice(f.start, f.end);
     let to = rule && hit === f.text ? replacement(rule, hit) : null;
     let end = f.end;
+    const dash = to !== null && isDash(hit) ? dashAt(f) : undefined;
+    if (to !== null && isDash(hit)) {
+      if (!dash || dash.end > floor) { skipped.push(f); continue; }
+      const rest = out.slice(dash.end);
+      out = out.slice(0, dash.start) + dash.after + (dash.capital ? rest.charAt(0).toUpperCase() + rest.slice(1) : rest);
+      floor = dash.start;
+      applied.push({ ruleId: f.ruleId, before: dash.before, after: dash.after, start: dash.start, end: dash.end });
+      continue;
+    }
     // Removing the first query parameter ("?utm_source=x&id=7") must leave "?id=7", not "&id=7".
     if (to === '' && rule?.fix?.kind === 'strip-query-param' && hit.startsWith('?') && out[end] === '&') { to = '?'; end += 1; }
     if (to === null || end > floor) { skipped.push(f); continue; }

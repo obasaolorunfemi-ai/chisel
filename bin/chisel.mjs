@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // The command line.
 //   chisel lint FILE [FILE ...] [--format plain|markdown] [--profile FILE.json] [--variety NAME] [--as-of YYYY-MM] [--include retired,candidate] [--json] [--fix]
+//   chisel dashes FILE [FILE ...] [--format plain|markdown] [--fix] [--json]    find every em dash, and take them out with --fix
 //   chisel pack                    which rulepack is in use, how old it is, and what it was built from
 //   chisel update                  fetch the newest rules now
 // The rules update themselves: at most once a day the newest pack is fetched and kept in ~/.cache/chisel. Your text is never sent.
@@ -8,13 +9,14 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { createRequire } from 'node:module';
-import { lint, applyFixes, DEFAULT_PACK, packInfo, loadStored, refreshPack, OFFICIAL_PACK_URL, NO_LONG_DASHES, mergeProfiles, learnFrom } from '../dist/index.js';
+import { lint, applyFixes, DEFAULT_PACK, packInfo, loadStored, refreshPack, OFFICIAL_PACK_URL, NO_LONG_DASHES, mergeProfiles, learnFrom, findEmDashes, removeEmDashes } from '../dist/index.js';
 import { fileStorage } from '../dist/node.js';
 
 const pkg = createRequire(import.meta.url)('../package.json');
 const HELP = `chisel ${pkg.version}: a plain writing linter for AI assisted text
 
   chisel lint FILE... [--format plain|markdown] [--profile FILE] [--variety NAME] [--own FILE] [--no-long-dashes] [--as-of YYYY-MM] [--include STATUS,...] [--offline] [--fix] [--json]
+  chisel dashes FILE... [--format plain|markdown] [--fix] [--json]
   chisel pack
   chisel update
 
@@ -28,6 +30,8 @@ const HELP = `chisel ${pkg.version}: a plain writing linter for AI assisted text
   --offline    use only the rules that came with this version, and fetch nothing (also CHISEL_OFFLINE=1)
   --fix        write the mechanical fixes back to the file (tracking tags, leftover markers, showy verbs, long dashes). Nothing else is changed.
   --json       print the raw report
+
+  chisel dashes shows every em dash and what should replace it. With --fix it writes the change: a comma, a colon, a full stop or brackets, as the sentence needs. Code and links are left alone. Exit code 1 while any are left.
 
 A sign is a reason to read the wording again. It is not a finding about who wrote the text, and Chisel gives no score.
 The rules update themselves, at most once a day. Only the rules are fetched. Your text never leaves your machine.
@@ -67,6 +71,26 @@ if (cmd === 'pack') {
     console.log(`${i.name} ${i.version}: ${i.rules} rules, built ${i.generatedAt.slice(0, 10)} (${i.ageDays} days ago${i.stale ? ', stale' : ''})\n${i.hash}\n\n${kinds ? `Kinds of English measured (--variety):\n${kinds}\n\n` : ''}${pack.attribution}\n\n${pack.caveats.map((c) => `  ${c}`).join('\n')}`);
   }
   process.exit(0);
+}
+if (cmd === 'dashes') {
+  if (!files.length) die('give at least one file.');
+  const format = v.format === 'plain' ? 'plain' : 'markdown', found = [];
+  let left = 0;
+  for (const f of files) {
+    let text;
+    try { text = readFileSync(f, 'utf8'); } catch (e) { die(`cannot read ${f}: ${e.code ?? e.message}`); }
+    const { text: clean, removed } = removeEmDashes(text, { format });
+    if (v.fix && removed.length) writeFileSync(f, clean);
+    left += v.fix ? findEmDashes(clean, { format }).length : removed.length;
+    if (v.json) { found.push({ file: f, fixed: !!v.fix, dashes: removed }); continue; }
+    console.log(`${f}: ${removed.length} em ${removed.length === 1 ? 'dash' : 'dashes'} ${v.fix ? 'removed' : 'found'}`);
+    for (const d of removed) {
+      const line = text.slice(0, d.start).split('\n').length, near = (a, b) => text.slice(a, b).replace(/\s+/g, ' ');
+      console.log(`  ${f}:${line}  ${near(Math.max(0, d.start - 30), d.start)}[${d.before.trim()} becomes ${JSON.stringify(d.after)}]${near(d.end, d.end + 30)}`);
+    }
+  }
+  if (v.json) console.log(JSON.stringify(found.length === 1 ? found[0] : found, null, 2));
+  process.exit(left ? 1 : 0);
 }
 if (cmd !== 'lint') die(`unknown command "${cmd}". Try chisel --help.`);
 if (!files.length) die('give at least one file.');
