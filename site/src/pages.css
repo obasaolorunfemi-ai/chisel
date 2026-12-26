@@ -75,6 +75,9 @@ textarea::placeholder { color: #6b5d5a; opacity: 1; }
 .mine-list { padding: 0 20px; }
 .mine-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
 .mine-list li > span { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.log-list li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--line); }
+.log-list strong { font-weight: 600; }
+.log-list span { font-size: var(--note); }
 .mine-all { padding: 8px 20px 20px; }
 .limits h2 { max-width: 17ch; }
 

@@ -139,6 +139,27 @@ Listed words and habits found in the earlier writing still show, but only as wea
 
 `usedBefore('crucial')` returns the kinds of English whose news from before 2022 has the word, with the counts.
 
+## A history of corrections
+
+Which corrections do people keep, and which do they undo? `createHistory` counts them. It is off unless you make one.
+
+```js
+import { createChisel, createHistory, historyTotals } from '@extrafemi-ai/chisel';
+import { fileItems } from '@extrafemi-ai/chisel/node'; // in a browser, pass localStorage
+
+const history = createHistory({ storage: fileItems('chisel-history.json') });
+const chisel = createChisel({ history });
+
+const { text, batch } = chisel.applyFixes(draft, chisel.lint(draft));
+batch.settle(textThePersonSaved); // counts each correction as kept, changed or undone
+batch.undo();                     // or: they took them all back
+historyTotals(history.rows);      // [{ rule, change: 'em dash to comma', made, kept, changed, undone, normal }]
+```
+
+A row holds the rule, the kind of change, the kind of English chosen and the month, with counts. It never holds the wording, the document, the day or the person. Chisel never sends it anywhere. Rule names are stored, so do not put anything private in the name of a house style. `settle` compares about ten characters on each side of a correction, so an edit right next to one counts as changed. If you keep a history for other people, tell them.
+
+The counts are a reason to look at a rule, not a vote: people accept fixes out of habit, and a few busy users can outweigh everyone else. Nothing changes a rule by itself.
+
 ## Normal for me
 
 A writer can say a mark is normal for them, and it stays off for them. Nothing is sent anywhere, and the rules do not change for anyone else.

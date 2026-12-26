@@ -1,6 +1,6 @@
 {
   "name": "@extrafemi-ai/chisel",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "A plain writing linter for AI assisted text. Finds the signs of machine written prose with versioned, dated rules, checks that every flag quotes the text, and never reports a human score.",
   "license": "MIT",
   "repository": {
@@ -21,6 +21,7 @@
     "./judge": { "types": "./dist/judge.d.ts", "import": "./dist/judge.js" },
     "./fix": { "types": "./dist/fix.d.ts", "import": "./dist/fix.js" },
     "./dashes": { "types": "./dist/dashes.d.ts", "import": "./dist/dashes.js" },
+    "./history": { "types": "./dist/history.d.ts", "import": "./dist/history.js" },
     "./pack": { "types": "./dist/pack.d.ts", "import": "./dist/pack.js" },
     "./profile": { "types": "./dist/profile.d.ts", "import": "./dist/profile.js" },
     "./styles": { "types": "./dist/styles.d.ts", "import": "./dist/styles.js" },

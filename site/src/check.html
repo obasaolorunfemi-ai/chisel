@@ -83,6 +83,19 @@
         <ul class="mine-list" id="mine-list"></ul>
         <p class="mine-all"><button type="button" class="btn line slim" id="mine-clear">Forget them all</button></p>
       </details>
+      <details class="drop settings" id="log">
+        <summary><strong>What Chisel corrected</strong><span id="log-count"></span></summary>
+        <div class="own">
+          <p>Chisel counts the corrections it makes for you, and whether you kept them, changed them or undid them. It keeps the kind of correction, the English you chose and the month. It never keeps your writing. The counts stay in this browser and are not sent anywhere.</p>
+          <ul class="log-list" id="log-list"></ul>
+          <div class="tools">
+            <button type="button" class="btn slim" id="log-save">Download as a spreadsheet</button>
+            <button type="button" class="btn line slim" id="log-clear">Delete it</button>
+            <button type="button" class="btn line slim" id="log-turn">Stop counting</button>
+          </div>
+          <p class="meta" id="log-said" role="status"></p>
+        </div>
+      </details>
     </section>
   </div>
 

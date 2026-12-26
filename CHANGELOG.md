@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 (2026-12-26)
+
+**A history of corrections.** `createHistory()` counts the corrections Chisel makes and what became of them: kept, changed to something else, or undone. It holds the rule, the kind of change, the kind of English chosen and the month. It never holds the wording, the document or the day, Chisel never sends it anywhere, and it never changes a rule. It is off in the package unless you create one and pass it to `createChisel({ history })`. The checker at chisel.extrafemi.com/check/ keeps one in the visitor's own browser, where they can see it, download it, delete it or turn it off.
+
+- `fileItems(path)` in `@extrafemi-ai/chisel/node` keeps a history, or dismissals, in a file.
+
 ## 0.6.0 (2026-12-26)
 
 **Take every em dash out.** `removeEmDashes(text)` finds each one, however it is typed, and puts in what the sentence needs: commas around an aside, brackets when the aside has commas of its own, a colon after a label or before a list, a full stop between two sentences, "to" between two figures. No word is changed. Code and links are left alone. `findEmDashes(text)` lists them and changes nothing. On the command line it is `chisel dashes FILE`, with `--fix` to write the change. The checker at chisel.extrafemi.com/check/ has a button for it.

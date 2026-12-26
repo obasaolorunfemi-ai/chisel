@@ -1,7 +1,7 @@
 // The checker and the developer page. Each part runs only where its elements are. The checker uses the same library people install,
 // and nothing typed or opened in it is sent anywhere.
 import '/menu.js';
-import { lint, applyFixes, findEmDashes, removeEmDashes, marketingStyle, americanReaders, punctuationCheck, createDismissals, dismissalFor, learnFrom, parseOwn, usedBefore, refreshPack, DEFAULT_PACK } from '/lib/index.js';
+import { lint, applyFixes, findEmDashes, removeEmDashes, marketingStyle, americanReaders, punctuationCheck, createDismissals, dismissalFor, createHistory, historyTotals, historyCsv, learnFrom, parseOwn, usedBefore, refreshPack, DEFAULT_PACK } from '/lib/index.js';
 
 const $ = (id) => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -25,6 +25,10 @@ if ($('draft')) {
   let storage;
   try { storage = localStorage; } catch { /* blocked */ }
   const mine = createDismissals({ storage });
+  // How many corrections were made and what became of them. Counts only, in this browser only.
+  const log = createHistory({ storage });
+  let batch = null;
+  const settle = () => { batch?.settle(draft.value); renderLog(); };
   // What the person's own earlier writing showed: list words and rule names only, never the writing itself.
   const OWN = 'chisel:own';
   let own = null;
@@ -145,6 +149,8 @@ if ($('draft')) {
     b.addEventListener('click', () => {
       const at = [...notes.children].indexOf(b.closest('li'));
       mine.add(f);
+      log.normal(f.ruleId, { variety: english.value });
+      renderLog();
       render();
       renderMine();
       $('mine-said').textContent = `${nameOf(d)} will not be marked again${mine.kept ? ' in this browser' : ' until you close this page'}.`;
@@ -175,6 +181,39 @@ if ($('draft')) {
     renderMine();
     $('mine-said').textContent = 'Forgotten. Everything will be marked again.';
     $('h-why').focus({ preventScroll: true });
+  });
+  // What Chisel corrected, most used first.
+  const renderLog = () => {
+    const rows = historyTotals(log.rows), made = rows.reduce((n, r) => n + r.made, 0), n = (x) => x.toLocaleString('en-GB');
+    $('log-count').textContent = `${made ? `${n(made)} ${made === 1 ? 'correction' : 'corrections'} counted in this browser.` : 'Nothing counted yet.'}${log.on ? '' : ' Counting is off.'}`;
+    $('log-list').replaceChildren(...rows.map((r) => {
+      const known = r.kept + r.changed + r.undone, open = r.made - known;
+      const said = r.change ? [`${n(r.made)} made`, r.kept && `${n(r.kept)} kept`, r.changed && `${n(r.changed)} changed by you`, r.undone && `${n(r.undone)} undone`, open > 0 && known > 0 && `${n(open)} not known yet`] : [`Marked as normal for you ${r.normal === 1 ? 'once' : `${n(r.normal)} times`}`];
+      const name = r.change.startsWith('em dash') ? r.change : `${plain(signOf(r.rule))}${r.change ? `: ${r.change}` : ''}`;
+      return el('li', {}, el('strong', {}, name.charAt(0).toUpperCase() + name.slice(1)), el('span', {}, `${said.filter(Boolean).join(', ')}.`));
+    }));
+    $('log-save').hidden = $('log-clear').hidden = !log.rows.length;
+    $('log-turn').textContent = log.on ? 'Stop counting' : 'Start counting';
+  };
+  $('log-save').addEventListener('click', () => {
+    settle();
+    const a = el('a', { href: URL.createObjectURL(new Blob([historyCsv(log.rows)], { type: 'text/csv' })), download: 'chisel-corrections.csv' });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+    $('log-said').textContent = 'Saved to your device as chisel-corrections.csv.';
+  });
+  $('log-clear').addEventListener('click', () => {
+    batch = null;
+    log.clear();
+    renderLog();
+    $('log-said').textContent = 'Deleted.';
+    $('log-turn').focus({ preventScroll: true });
+  });
+  $('log-turn').addEventListener('click', () => {
+    log.turn(!log.on);
+    if (!log.on) batch = null;
+    renderLog();
+    $('log-said').textContent = log.on ? 'Chisel will count its corrections from now on.' : 'Nothing more will be counted. What was counted stays until you delete it.';
   });
   // Checking against the person's own earlier writing. It is read here, the marked words in it are kept, and the writing is let go.
   const sample = $('own-text');
@@ -209,16 +248,37 @@ if ($('draft')) {
   addEventListener('hashchange', openOwn);
 
   // Another tab changed the list.
-  addEventListener('storage', (e) => { if (e.key === 'chisel:dismissed' || e.key === null) { mine.reload(); render(); renderMine(); }
+  addEventListener('storage', (e) => { if (e.key === 'chisel:history' || e.key === null) { log.reload(); renderLog(); }
+     if (e.key === 'chisel:dismissed' || e.key === null) { mine.reload(); render(); renderMine(); }
     if (e.key === OWN || e.key === null) { try { own = parseOwn(storage.getItem(OWN)); } catch { own = null; } render(); renderOwn(); } });
 
-  // Every change can be undone once: the text before it is kept.
-  const replace = (next) => {
+  // Every change can be undone once: the text before it is kept. Corrections are counted, and those made before are looked at one last time.
+  const replace = (next, corrections = []) => {
+    settle();
+    batch = corrections.length ? log.record(corrections, next, { variety: english.value }) : null;
+    renderLog();
     before = draft.value;
-    draft.value = next;
+    draft.value = last = next;
     restore.hidden = false;
     render();
   };
+
+  // A new draft put over the corrected one says nothing about the corrections, so they are judged by the text just before it.
+  let last = draft.value;
+  const sameDraft = (a, b) => {
+    const most = Math.min(a.length, b.length);
+    let head = 0, tail = 0;
+    while (head < most && a[head] === b[head]) head++;
+    while (tail < most - head && a[a.length - 1 - tail] === b[b.length - 1 - tail]) tail++;
+    return head + tail >= a.length / 4;
+  };
+  draft.addEventListener('input', () => {
+    if (batch && !sameDraft(last, draft.value)) { batch.settle(last); batch = null; renderLog(); }
+    last = draft.value;
+  });
+  // Leaving the page is the last sight of the corrected text.
+  addEventListener('pagehide', settle);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) settle(); });
 
   let timer;
   draft.addEventListener('input', () => {
@@ -231,20 +291,23 @@ if ($('draft')) {
   english.addEventListener('change', render);
   fix.addEventListener('click', () => {
     const result = applyFixes(draft.value, check(), pack);
-    if (result.applied.length) replace(result.text);
+    if (result.applied.length) replace(result.text, result.applied);
   });
   // Every em dash goes, also the ones marked as normal. The sentence decides what takes its place.
   undash.addEventListener('click', () => {
     const { text, removed } = removeEmDashes(draft.value, { format: 'plain' });
     if (!removed.length) return;
-    replace(text);
+    replace(text, removed);
     $('copied').textContent = `${removed.length === 1 ? 'The em dash is' : `All ${removed.length.toLocaleString('en-GB')} em dashes are`} gone. Read ${removed.length === 1 ? 'that sentence' : 'those sentences'} once more before you use ${removed.length === 1 ? 'it' : 'them'}.`;
     restore.focus({ preventScroll: true });
   });
   restore.addEventListener('click', () => {
     $('copied').textContent = '';
     if (before === null) return;
-    draft.value = before;
+    batch?.undo();
+    batch = null;
+    renderLog();
+    draft.value = last = before;
     before = null;
     restore.hidden = true;
     render();
@@ -262,6 +325,7 @@ if ($('draft')) {
     $('copied').textContent = `Opened ${file.name}.`;
   });
   $('copy-text').addEventListener('click', async () => {
+    settle();
     try {
       await navigator.clipboard.writeText(draft.value);
       $('copied').textContent = 'Copied your writing.';
@@ -273,6 +337,7 @@ if ($('draft')) {
 
   render();
   renderMine();
+  renderLog();
   renderOwn();
   openOwn();
 
