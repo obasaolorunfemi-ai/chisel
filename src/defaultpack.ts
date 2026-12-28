@@ -4,8 +4,8 @@ import type { Rulepack } from './types.js';
 export const DEFAULT_PACK: Rulepack = {
   "schema": 1,
   "name": "chisel-default",
-  "version": "2026.12.25.2",
-  "generatedAt": "2026-12-25T16:58:00.000Z",
+  "version": "2026.12.28",
+  "generatedAt": "2026-12-28T16:55:46.814Z",
   "sources": [
     {
       "name": "Wikipedia: Signs of AI writing",
@@ -19,6 +19,11 @@ export const DEFAULT_PACK: Rulepack = {
     {
       "name": "Aboudjem/humanizer-skill, pattern catalogue (MIT)",
       "retrieved": "2026-12-08"
+    },
+    {
+      "name": "Wikipedia: Signs of AI writing, watched weekly",
+      "revision": 1392685228,
+      "retrieved": "2026-12-28"
     }
   ],
   "models": [
@@ -1339,7 +1344,9 @@ export const DEFAULT_PACK: Rulepack = {
       "kind": "words",
       "match": [
         "in connection to",
-        "reflects broader"
+        "reflects broader",
+        "remarkably large",
+        "remarkably small"
       ],
       "severity": "weak",
       "status": "rising",
@@ -1480,5 +1487,5 @@ export const DEFAULT_PACK: Rulepack = {
       "evidence": "Measured 2026-12-25 on 92 passages from 88 news articles (2018 to 2021) in TheCable, The Guardian Nigeria, Premium Times, Nairametrics. Ordinary there: \"robust\" in 5.4%, \"crucial\" in 3.3%."
     }
   },
-  "hash": "sha256:094908819a666ac516d4cfe33d695b4805cb480ac21e8038d9d770e695a4a036"
+  "hash": "sha256:7c146fbecc85584d08875c5c05c6dbba421d7574f351531d4f6c42d745ed3460"
 } as unknown as Rulepack;

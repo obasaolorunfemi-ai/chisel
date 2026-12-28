@@ -1,6 +1,6 @@
 {
  "note": "Words the rules list, with the first known use of each. \"year\" was read by a person on merriam-webster.com; \"entry\" is the dictionary entry when it differs. A word with \"found\" and no year was added by the weekly job (scripts/word-list.mjs) because it is in writing from before 2022. \"quote\" is a real sentence with the word in it, checked word for word against the page it links to. \"form\" is the spelling used there. It is an early or well known use, not always the first.",
- "checkedAt": "2026-12-25T00:00:00.000Z",
+ "checkedAt": "2026-12-28T16:55:52.370Z",
  "words": [
   {
    "word": "delve",
