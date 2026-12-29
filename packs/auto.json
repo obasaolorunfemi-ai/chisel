@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-21T15:44:55.715Z",
-  "guideRevision": 1391471667,
+  "checkedAt": "2026-12-28T16:55:46.814Z",
+  "guideRevision": 1392685228,
   "phrases": [
     {
       "phrase": "in connection to",
@@ -10,6 +10,16 @@
     {
       "phrase": "reflects broader",
       "added": "2026-12-08",
+      "rate": 0
+    },
+    {
+      "phrase": "remarkably large",
+      "added": "2026-12-28",
+      "rate": 0
+    },
+    {
+      "phrase": "remarkably small",
+      "added": "2026-12-28",
       "rate": 0
     }
   ],
@@ -33,6 +43,14 @@
     {
       "phrase": "such as",
       "rate": 0.573
+    },
+    {
+      "phrase": "efficiently",
+      "rate": 0.04
+    },
+    {
+      "phrase": "quickly",
+      "rate": 0.253
     }
   ]
 }
