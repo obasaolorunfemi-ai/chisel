@@ -3,6 +3,12 @@
 export const NEWS = [
   {
     date: 'December 2026', source: 'XDA Developers',
+    title: 'Recorded saying it, still called AI',
+    text: 'A journalist recorded themselves speaking an unscripted introduction. Pangram called the transcript 100% AI. Its maker says dictation apps use AI, so it would not usually count that as an error.',
+    url: 'https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/',
+  },
+  {
+    date: 'December 2026', source: 'XDA Developers',
     title: 'Change one year, lose 61 points',
     text: 'Changing a single year in a human article moved Pangram from 74.66% AI to 13.61%. The same text scored differently on two versions of the tool.',
     url: 'https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/',
